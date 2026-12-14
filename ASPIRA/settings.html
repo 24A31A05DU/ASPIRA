@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings | ASPIRA</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+<style>
+.settings-container { max-width: 850px; margin: auto; }
+.settings-card { padding: 22px; margin: 18px 0; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-card); }
+.settings-card h2 { margin-top: 0; font-size: 18px; }
+.settings-form { display: grid; gap: 14px; max-width: 520px; }
+.settings-form label { display: grid; gap: 7px; color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+.settings-form input { padding: 11px 12px; border: 1px solid var(--border-light); border-radius: 9px; background: var(--bg-secondary); color: var(--text-main); font: inherit; }
+.settings-form button { justify-self: start; padding: 10px 16px; border: 0; border-radius: 9px; background: linear-gradient(135deg,var(--primary),var(--secondary)); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.setting-toggle { display: flex; align-items: center; gap: 10px; color: var(--text-secondary); }
+.setting-toggle input { accent-color: var(--primary); }
+.settings-status { min-height: 1.4em; color: #86efac; }
+</style>
+<link rel="stylesheet" href="aspira.css">
+</head>
+<body>
+<div class="app-page">
+<aside class="sidebar">
+<div class="sidebar-brand">ASPIRA</div>
+<nav>
+<a href="dashboard.html">Dashboard</a>
+<a href="profile.html">Profile</a>
+<a href="skills.html">Skills</a>
+<a href="certifications.html">Certifications</a>
+<a href="projects.html">Projects</a>
+<a href="activities.html">Activities</a>
+<a href="interests.html">Interests</a>
+<a href="Carrer-goals.html">Career Goal</a>
+<a href="company-roadmaps.html">Company Roadmaps</a>
+<a href="progress.html">Progress</a>
+<a class="active" href="settings.html" aria-current="page">Settings</a>
+</nav>
+</aside>
+<main class="app-main">
+<div class="settings-container">
+<header>
+<span class="eyebrow">ASPIRA / PREFERENCES</span>
+<h1>Settings</h1>
+<p>Choose how ASPIRA displays your profile and learning reminders.</p>
+</header>
+<section class="settings-card">
+<h2>Display profile</h2>
+<form class="settings-form" id="profileSettings">
+<label for="displayName">Display name
+<input id="displayName" maxlength="100" autocomplete="name" required>
+</label>
+<label for="collegeName">College / University
+<input id="collegeName" maxlength="150" autocomplete="organization">
+</label>
+<label for="departmentName">Department
+<input id="departmentName" maxlength="120">
+</label>
+<label for="specializationName">Specialization
+<input id="specializationName" maxlength="120" placeholder="e.g. Artificial Intelligence">
+</label>
+<label for="studentYear">Current year
+<input id="studentYear" maxlength="40">
+</label>
+<label for="studentSemester">Current semester
+<input id="studentSemester" maxlength="40">
+</label>
+<label for="studentIntro">Short introduction
+<textarea id="studentIntro" maxlength="500" placeholder="Tell students about yourself"></textarea>
+</label>
+<label for="profilePicture">Profile picture
+<input id="profilePicture" type="file" accept="image/*">
+</label>
+<label for="careerDirection">Career direction
+<input id="careerDirection" maxlength="120" placeholder="e.g. Software Engineer">
+</label>
+<button type="submit">Save settings</button>
+<div class="settings-status" id="settingsStatus" role="status"></div>
+</form>
+</section>
+<section class="settings-card">
+<h2>Learning reminder</h2>
+<label class="setting-toggle">
+<input id="dailyReminderEnabled" type="checkbox">
+Show a reminder on the dashboard when today's learning update is missing
+</label>
+<p class="track-note">The reminder appears when you open your dashboard; this static site does not send background notifications.</p>
+</section>
+</div>
+</main>
+</div>
+<script src="app-shell.js"></script>
+<script>
+(function () {
+    "use strict";
+    let data = window.ASPIRAProfileStore.load();
+
+    if (!data.user || typeof data.user !== "object") data.user = {};
+    const nameField = document.getElementById("displayName");
+    const collegeField = document.getElementById("collegeName");
+    const departmentField = document.getElementById("departmentName");
+    const specializationField = document.getElementById("specializationName");
+    const yearField = document.getElementById("studentYear");
+    const semesterField = document.getElementById("studentSemester");
+    const introField = document.getElementById("studentIntro");
+    const pictureField = document.getElementById("profilePicture");
+    const goalField = document.getElementById("careerDirection");
+    const reminderField = document.getElementById("dailyReminderEnabled");
+    const status = document.getElementById("settingsStatus");
+
+    nameField.value = data.user.name || "";
+    collegeField.value = data.user.college || "";
+    departmentField.value = data.user.department || data.user.dept || "";
+    specializationField.value = data.user.specialization || "";
+    yearField.value = data.user.year || "";
+    semesterField.value = data.user.semester ||
+        (data.academic && data.academic.semester) || "";
+    goalField.value = data.careerGoal || "";
+    introField.value = data.user.introduction || "";
+    reminderField.checked = data.dailyReminderEnabled !== false;
+
+    document.getElementById("profileSettings").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = nameField.value.trim();
+        if (!name) {
+            alert("Enter the display name you want ASPIRA to use.");
+            return;
+        }
+
+        data.user.name = name;
+        data.user.college = collegeField.value.trim();
+        data.user.department = departmentField.value.trim();
+        data.user.specialization = specializationField.value.trim();
+        data.user.year = yearField.value.trim();
+        data.user.semester = semesterField.value.trim();
+        data.user.introduction = introField.value.trim();
+        data.careerGoal = goalField.value.trim();
+        data.dailyReminderEnabled = reminderField.checked;
+        const saveSettings = function () {
+            try {
+                window.ASPIRAProfileStore.save(data);
+                status.textContent = "Settings saved.";
+            } catch (error) {
+                console.error("Unable to save profile settings:", error);
+                status.textContent = "Could not save settings. Please try again.";
+            }
+        };
+        const picture = pictureField.files[0];
+        if (picture) {
+            if (picture.size > 2 * 1024 * 1024) {
+                status.textContent = "The profile picture must be 2 MB or smaller.";
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function () {
+                data.user.profilePicture = typeof reader.result === "string" ? reader.result : "";
+                saveSettings();
+            };
+            reader.onerror = function () {
+                status.textContent = "Could not read the profile picture.";
+            };
+            reader.readAsDataURL(picture);
+        } else {
+            saveSettings();
+        }
+    });
+
+    reminderField.addEventListener("change", function () {
+        data.dailyReminderEnabled = reminderField.checked;
+        try {
+            window.ASPIRAProfileStore.save(data);
+            status.textContent = "Reminder preference saved.";
+        } catch (error) {
+            console.error("Unable to save reminder preference:", error);
+            status.textContent = "Could not save the reminder preference.";
+        }
+    });
+})();
+</script>
+</body>
+</html>

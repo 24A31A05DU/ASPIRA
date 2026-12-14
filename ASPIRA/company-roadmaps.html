@@ -1,0 +1,3061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Roadmaps | ASPIRA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="aspira.css">
+    <style>
+        .company-page {
+            max-width: 1080px;
+        }
+
+        .career-selector {
+            margin: 20px 0;
+            padding: clamp(20px, 3vw, 28px);
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .career-selector h2,
+        .career-selector h3 {
+            color: var(--text-primary);
+        }
+
+        .career-selector > p,
+        .career-step > p {
+            max-width: 760px;
+            margin: 7px 0 16px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .career-search {
+            width: 100%;
+            min-height: 44px;
+            margin: 12px 0;
+            padding: 10px 13px;
+            border: 1px solid #dfe3ef;
+            border-radius: 11px;
+            background: #fff;
+            color: var(--text-primary);
+            font: inherit;
+        }
+
+        .career-directory,
+        .career-roles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .directory-company,
+        .directory-role {
+            min-height: 66px;
+            padding: 12px;
+            border: 1px solid #e6e7f2;
+            border-radius: 12px;
+            background: #fff;
+            color: var(--text-primary);
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .directory-company:hover,
+        .directory-role:hover,
+        .directory-company[aria-pressed="true"],
+        .directory-role[aria-pressed="true"] {
+            border-color: #7669df;
+            background: #f5f3ff;
+            box-shadow: 0 0 0 2px rgba(118,105,223,.12);
+        }
+
+        .directory-company strong,
+        .directory-role strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .directory-company span,
+        .directory-role span {
+            display: block;
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .company-initial {
+            display: inline-grid !important;
+            width: 25px;
+            height: 25px;
+            margin: 0 8px 0 0 !important;
+            place-items: center;
+            border-radius: 8px;
+            background: #efedff;
+            color: #564ac7 !important;
+            font-size: 12px !important;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+
+        .career-step {
+            margin-top: 22px;
+        }
+
+        .career-step[hidden] {
+            display: none;
+        }
+
+        .career-roles-category {
+            grid-column: 1 / -1;
+            margin: 10px 0 0;
+            color: #514bd0;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .skill-analysis {
+            display: grid;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .skill-group {
+            padding: 14px;
+            border: 1px solid #e6e7f2;
+            border-radius: 13px;
+            background: #fbfbff;
+        }
+
+        .skill-group h4 {
+            margin-bottom: 8px;
+            color: #514bd0;
+            font-size: 13px;
+        }
+
+        .required-skill {
+            display: grid;
+            grid-template-columns: minmax(120px, 1fr) minmax(120px, .7fr) minmax(125px, .8fr);
+            align-items: center;
+            gap: 10px;
+            padding: 9px 0;
+            border-top: 1px solid #edecf5;
+            font-size: 12px;
+        }
+
+        .required-skill label {
+            display: grid;
+            gap: 4px;
+            color: var(--text-secondary);
+            font-size: 10px;
+        }
+
+        .skill-current-state {
+            display: block;
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 10px;
+        }
+
+        .skill-level-meter {
+            height: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #e9e9f4;
+        }
+
+        .skill-level-meter span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #5f63dc, #9a65e8);
+        }
+
+        .skill-tier {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 3px 6px;
+            border-radius: 99px;
+            background: #efedff;
+            color: #514bd0;
+            font-size: 9px;
+            font-weight: 750;
+        }
+
+        .required-skill select {
+            min-height: 34px;
+            padding: 5px 8px;
+            border: 1px solid #dfe3ef;
+            border-radius: 8px;
+            background: #fff;
+            color: var(--text-primary);
+            font: inherit;
+            font-size: 11px;
+        }
+
+        .career-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .career-metric {
+            padding: 13px;
+            border: 1px solid #e8e7f3;
+            border-radius: 12px;
+            background: #faf9ff;
+        }
+
+        .career-metric strong {
+            display: block;
+            color: #514bd0;
+            font-size: 21px;
+        }
+
+        .career-metric span {
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .career-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .career-actions a,
+        .career-actions button {
+            display: inline-flex;
+            min-height: 42px;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
+            border: 0;
+            border-radius: 10px;
+            background: linear-gradient(120deg, #4a56d8, #8159e9);
+            color: #fff;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 750;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .career-actions .secondary {
+            border: 1px solid #dfe3ef;
+            background: #fff;
+            color: #514bd0;
+        }
+
+        .career-note {
+            margin-top: 10px;
+            color: var(--text-secondary);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .company-controls {
+            display: none;
+        }
+
+        .company-hero {
+            padding: clamp(24px, 4vw, 40px);
+            border: 1px solid #dedffd;
+            border-radius: 23px;
+            background:
+                radial-gradient(circle at 90% 15%, rgba(255,255,255,.82), transparent 13rem),
+                linear-gradient(120deg, #eff1ff, #f8f4ff 65%, #f1edff);
+        }
+
+        .company-hero h1 {
+            margin-top: 6px;
+            font-size: clamp(2rem, 4vw, 2.65rem);
+            letter-spacing: -.05em;
+        }
+
+        .company-hero > p {
+            max-width: 680px;
+            margin-top: 9px;
+            color: #606b84;
+        }
+
+        .company-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-top: 23px;
+        }
+
+        .company-controls label {
+            display: grid;
+            gap: 7px;
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        .company-controls input {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 13px;
+            border: 1px solid #dfe3ef;
+            border-radius: 11px;
+            background: #fff;
+            color: var(--text-primary);
+            font: inherit;
+        }
+
+        .company-controls select {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 13px;
+            border: 1px solid #dfe3ef;
+            border-radius: 11px;
+            background: #fff;
+            color: var(--text-primary);
+            font: inherit;
+        }
+
+        .study-days {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .study-days label {
+            display: flex;
+            grid-auto-flow: column;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 10px;
+            border: 1px solid #dfe3ef;
+            border-radius: 9px;
+            background: #fff;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .study-days input {
+            width: 15px;
+            min-height: 15px;
+            accent-color: #514bd0;
+        }
+
+        .company-controls .study-preferences {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            padding: 16px;
+            border: 1px solid #e6e7f2;
+            border-radius: 14px;
+            background: rgba(255,255,255,.7);
+        }
+
+        .study-preferences .study-days-field {
+            grid-column: 1 / -1;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        .study-days-field legend {
+            margin-bottom: 7px;
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        .study-times-field {
+            display: grid;
+            gap: 7px;
+            grid-column: 1 / -1;
+        }
+
+        .study-times-field > strong {
+            color: var(--text-primary);
+            font-size: 12px;
+        }
+
+        .study-times-field > p {
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .study-times {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+        }
+
+        .study-times label {
+            display: grid;
+            gap: 6px;
+            padding: 11px;
+            border: 1px solid #e6e7f2;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .study-times input {
+            width: 100%;
+            min-height: 38px;
+            border: 1px solid #dfe3ef;
+            border-radius: 8px;
+            background: #fff;
+            color: var(--text-primary);
+            font: inherit;
+        }
+
+        .study-reminder {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            grid-column: 1 / -1;
+            color: var(--text-primary);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .study-reminder input {
+            margin-top: 2px;
+            accent-color: #514bd0;
+        }
+
+        #reminderStatus {
+            grid-column: 1 / -1;
+            color: var(--text-secondary);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .company-generate {
+            grid-column: 1 / -1;
+            min-height: 44px;
+            align-self: end;
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 11px;
+            color: #fff;
+            background: linear-gradient(120deg, #4a56d8, #8159e9);
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        .company-summary,
+        .company-phase {
+            margin-top: 20px;
+            padding: clamp(20px, 3vw, 27px);
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            background: rgba(255,255,255,.96);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .company-summary-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .company-summary h2,
+        .company-phase h2 {
+            font-size: 18px;
+            letter-spacing: -.025em;
+        }
+
+        .company-summary p,
+        .company-phase > p {
+            margin-top: 6px;
+            font-size: 12px;
+        }
+
+        .company-progress {
+            flex: 0 0 auto;
+            color: #514bd0;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .company-progress-track {
+            height: 9px;
+            margin-top: 15px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #eeeff8;
+        }
+
+        .company-progress-track span {
+            display: block;
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #5862df, #9a65e8);
+            transition: width .25s ease;
+        }
+
+        .company-skills {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .company-skill {
+            display: flex;
+            gap: 11px;
+            padding: 15px;
+            border: 1px solid #e6e8f2;
+            border-radius: 14px;
+            background: #fcfcff;
+            transition: border-color .2s ease, background .2s ease;
+        }
+
+        .company-skill label {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 11px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .company-skill.is-done {
+            border-color: #cde8d8;
+            background: #f5fbf7;
+        }
+
+        .company-skill input {
+            flex: 0 0 auto;
+            width: 17px;
+            height: 17px;
+            margin-top: 2px;
+            accent-color: #4a56d8;
+        }
+
+        .company-skill h3 {
+            font-size: 13px;
+        }
+
+        .company-skill p {
+            margin-top: 4px;
+            font-size: 11px;
+            line-height: 1.55;
+        }
+
+        .company-skill small {
+            display: block;
+            margin-top: 8px;
+            color: #514bd0;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .company-topic-learning {
+            display: grid;
+            gap: 7px;
+            margin: 8px 0 2px;
+            padding: 10px;
+            border: 1px solid #e8e7f7;
+            border-radius: 9px;
+            background: #fff;
+            color: #58647c;
+            font-size: 11px;
+            line-height: 1.55;
+        }
+
+        .company-topic-learning strong {
+            color: #343e86;
+        }
+
+        .company-disclaimer {
+            margin-top: 17px;
+            padding: 13px 15px;
+            border: 1px solid #eee4c6;
+            border-radius: 12px;
+            background: #fffcf2;
+            color: #765d1f;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .weekly-schedule {
+            width: 100%;
+            margin-top: 14px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .weekly-schedule-wrap {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .weekly-plan {
+            margin-top: 12px;
+            overflow: hidden;
+            border: 1px solid #e6e8f2;
+            border-radius: 13px;
+            background: #fff;
+        }
+
+        .weekly-plan > summary {
+            padding: 14px 16px;
+            color: #343e86;
+            background: #f7f7ff;
+            font-size: 13px;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        .weekly-plan[open] > summary {
+            border-bottom: 1px solid #e6e8f2;
+        }
+
+        .weekly-plan .weekly-schedule {
+            margin-top: 0;
+        }
+
+        .weekly-schedule th,
+        .weekly-schedule td {
+            padding: 11px 12px;
+            border-bottom: 1px solid #e8eaf2;
+            vertical-align: top;
+        }
+
+        .weekly-schedule th {
+            color: #514bd0;
+            font-size: 11px;
+        }
+
+        .weekly-schedule td {
+            color: #58647c;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .weekly-schedule td:nth-child(5),
+        .weekly-schedule td:nth-child(6) {
+            min-width: 230px;
+        }
+
+        .weekly-schedule td:nth-child(4) {
+            min-width: 170px;
+        }
+
+        .weekly-schedule td strong,
+        .weekly-schedule td span {
+            display: block;
+        }
+
+        .weekly-schedule td span {
+            margin-top: 5px;
+            color: #737d92;
+            font-size: 11px;
+        }
+
+        .company-skill-topics {
+            display: grid;
+            gap: 7px;
+            margin: 11px 0 0;
+            padding-left: 18px;
+            color: #58647c;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .company-skill-topics strong {
+            color: #343e86;
+        }
+
+        .company-topic > span {
+            display: grid;
+            gap: 4px;
+        }
+
+        .company-topic > span > span {
+            color: #58647c;
+        }
+
+        .company-video-link {
+            display: inline-block;
+            margin: 7px 0 2px 25px;
+            color: #514bd0;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .company-topic {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 8px;
+            align-items: start;
+        }
+
+        .company-topic input {
+            margin-top: 3px;
+            accent-color: #4a56d8;
+        }
+
+        .company-assessment {
+            display: grid;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .company-assessment-question {
+            padding: 14px;
+            border: 1px solid #e6e8f2;
+            border-radius: 12px;
+        }
+
+        .company-assessment-question legend {
+            padding: 0 4px;
+            color: #343e86;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .company-assessment-question label {
+            display: flex;
+            gap: 8px;
+            margin-top: 9px;
+            color: #58647c;
+            font-size: 12px;
+        }
+
+        .company-assessment-question input {
+            accent-color: #4a56d8;
+        }
+
+        .company-assessment-result {
+            color: #343e86;
+            font-weight: 700;
+        }
+
+        .company-assessment-submit {
+            justify-self: start;
+            min-height: 42px;
+            padding: 9px 15px;
+            border: 0;
+            border-radius: 10px;
+            color: #fff;
+            background: linear-gradient(120deg, #4a56d8, #8159e9);
+            font: inherit;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        .company-status {
+            min-height: 1.6em;
+            margin-top: 12px;
+            font-size: 12px;
+        }
+
+        .company-status[data-state="error"] {
+            color: #b42318;
+        }
+
+        .company-hero .company-controls {
+            display: none;
+        }
+
+        @media (max-width: 680px) {
+            .company-skills {
+                grid-template-columns: 1fr;
+            }
+
+            .company-summary-header {
+                align-items: center;
+            }
+
+            .required-skill {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .required-skill > strong {
+                grid-column: 1 / -1;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-page">
+    <aside class="sidebar">
+        <nav class="sidebar-nav" aria-label="Main navigation"></nav>
+    </aside>
+    <main class="app-main company-page">
+        <header class="company-hero">
+            <span class="eyebrow">PREPARE WITH A CLEAR TARGET</span>
+            <h1>Build Your Career Around Your Dream Company</h1>
+            <p>Choose your dream company and job role. ASPIRA will compare role-based industry skills with your profile and connect your learning plan to the existing Courses experience.</p>
+            <div class="company-controls">
+                <label for="companyInput">Dream company
+                    <input id="companyInput" type="text" maxlength="120" list="companySuggestions" placeholder="e.g. Microsoft" required>
+                    <datalist id="companySuggestions">
+                        <option value="Google"></option>
+                        <option value="Microsoft"></option>
+                        <option value="Amazon"></option>
+                        <option value="Apple"></option>
+                        <option value="Meta"></option>
+                        <option value="NVIDIA"></option>
+                        <option value="Adobe"></option>
+                        <option value="TCS"></option>
+                        <option value="Infosys"></option>
+                        <option value="Wipro"></option>
+                        <option value="Accenture"></option>
+                        <option value="Cognizant"></option>
+                        <option value="IBM"></option>
+                        <option value="Deloitte"></option>
+                    </datalist>
+                </label>
+                <label for="preparationDays">Preparation duration (days)
+                    <input id="preparationDays" type="number" min="7" max="365" value="90" required>
+                </label>
+                <label for="targetCompletionDate">Target completion date
+                    <input id="targetCompletionDate" type="date" required>
+                </label>
+                <label for="roleInput">Target role
+                    <input id="roleInput" type="text" maxlength="120" list="roleSuggestions" placeholder="Choose a role or enter another" required>
+                    <datalist id="roleSuggestions"></datalist>
+                </label>
+                <label for="interestInput">Optional personal interest
+                    <input id="interestInput" type="text" maxlength="180" placeholder="Only add this if you want to">
+                </label>
+                <div class="study-preferences">
+                    <fieldset class="study-days-field">
+                        <legend>Choose your study days</legend>
+                        <span class="study-days" role="group" aria-label="Choose your study days">
+                            <label><input type="checkbox" name="studyDay" value="Monday"> Mon</label>
+                            <label><input type="checkbox" name="studyDay" value="Tuesday"> Tue</label>
+                            <label><input type="checkbox" name="studyDay" value="Wednesday"> Wed</label>
+                            <label><input type="checkbox" name="studyDay" value="Thursday"> Thu</label>
+                            <label><input type="checkbox" name="studyDay" value="Friday"> Fri</label>
+                            <label><input type="checkbox" name="studyDay" value="Saturday"> Sat</label>
+                            <label><input type="checkbox" name="studyDay" value="Sunday"> Sun</label>
+                        </span>
+                    </fieldset>
+                    <label for="sessionMinutesInput">Study time per selected day
+                        <select id="sessionMinutesInput">
+                            <option value="30">0.5 hours per day</option>
+                            <option value="60" selected>1 hour per day</option>
+                            <option value="90">1.5 hours per day</option>
+                            <option value="120">2 hours per day</option>
+                            <option value="180">3 hours per day</option>
+                            <option value="240">4 hours per day</option>
+                            <option value="300">5 hours per day</option>
+                            <option value="360">6 hours per day</option>
+                        </select>
+                    </label>
+                    <div class="study-times-field">
+                        <strong>Set the start time for each selected day</strong>
+                        <p>Each study day can have its own session time.</p>
+                        <div id="studyTimes" class="study-times"></div>
+                    </div>
+                    <label class="study-reminder">
+                        <input id="studyReminderEnabled" type="checkbox">
+                        <span>Enable browser reminders at these times while ASPIRA is open.</span>
+                    </label>
+                    <p id="reminderStatus" role="status">Reminders use your device's local time. Your saved timetable remains available even when notifications are unavailable.</p>
+                </div>
+                <button class="company-generate" id="generateCompanyPlan" type="button">Generate my roadmap &amp; timetable</button>
+            </div>
+        </header>
+
+        <section class="career-selector" aria-labelledby="careerSelectorTitle">
+            <h2 id="careerSelectorTitle">Choose your career target</h2>
+            <p>Select a company from the directory, then choose a role. Recommendations below are common industry expectations for the role, not verified or guaranteed requirements from the selected company.</p>
+            <div class="career-step" id="companyStep">
+                <h3>Step 1: Select your dream company</h3>
+                <label for="companySearch">Search the A–Z directory</label>
+                <input class="career-search" id="companySearch" type="search" placeholder="Search companies by name" autocomplete="off">
+                <div class="career-directory" id="companyDirectory" aria-label="Company directory"></div>
+            </div>
+            <div class="career-step" id="roleStep" hidden>
+                <h3 id="roleStepTitle">Step 2: Select your dream job role</h3>
+                <label for="roleSearch">Search roles</label>
+                <input class="career-search" id="roleSearch" type="search" placeholder="Search roles by name" autocomplete="off">
+                <div class="career-roles" id="roleDirectory" aria-label="Available job roles"></div>
+            </div>
+            <div class="career-step" id="careerAnalysis" hidden>
+                <h3 id="careerTargetTitle">Your Career Target</h3>
+                <p id="careerTargetDescription">Review skills commonly used in this role and assess your current level.</p>
+                <div class="career-actions">
+                    <a id="recommendedCourseLink" href="courses.html">Explore a matching course</a>
+                    <button id="generateCareerRoadmap" type="button">Generate my personalized roadmap</button>
+                    <button id="changeCareerGoal" class="secondary" type="button">Change career goal</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="company-summary" aria-labelledby="roadmapTitle">
+            <div class="company-summary-header">
+                <div>
+                    <h2 id="roadmapTitle">Your roadmap progress</h2>
+                    <p id="roadmapIntro">Complete items in your generated plan to track your progress.</p>
+                </div>
+                <strong class="company-progress" id="progressLabel">0%</strong>
+            </div>
+            <div class="company-progress-track" role="progressbar" aria-label="Company roadmap completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="progressFill"></span>
+            </div>
+            <p class="company-status" id="companyStatus" role="status" aria-live="polite"></p>
+        </section>
+
+        <div id="companyRoadmap"></div>
+        <p class="company-disclaimer">This offline starter roadmap uses common skills for the selected role; it does not verify company-specific or current hiring criteria. Check the target company's current official job listings before deciding what to learn.</p>
+    </main>
+</div>
+<script src="certificate.js"></script>
+<script src="learning-catalog.js"></script>
+<script src="app-shell.js"></script>
+<script>
+"use strict";
+
+const profile = window.ASPIRAProfileStore.load();
+const interestInput = document.getElementById("interestInput");
+const companyInput = document.getElementById("companyInput");
+const roleInput = document.getElementById("roleInput");
+const roleSuggestions = document.getElementById("roleSuggestions");
+const preparationDaysInput = document.getElementById("preparationDays");
+const targetCompletionDateInput = document.getElementById("targetCompletionDate");
+const sessionMinutesInput = document.getElementById("sessionMinutesInput");
+const studyReminderInput = document.getElementById("studyReminderEnabled");
+const reminderStatus = document.getElementById("reminderStatus");
+const studyTimesContainer = document.getElementById("studyTimes");
+const roadmapContainer = document.getElementById("companyRoadmap");
+const progressFill = document.getElementById("progressFill");
+const progressLabel = document.getElementById("progressLabel");
+const progressTrack = document.querySelector(".company-progress-track");
+const statusMessage = document.getElementById("companyStatus");
+const generateButton = document.getElementById("generateCompanyPlan");
+let reminderTimeout = null;
+
+const commonJobRoles = [
+    "Software Engineer", "Frontend Developer", "Backend Developer", "Full Stack Developer",
+    "Data Analyst", "Data Scientist", "Machine Learning Engineer", "Cloud Engineer",
+    "DevOps Engineer", "Cybersecurity Analyst", "UX Designer", "Product Manager",
+    "Business Analyst", "Electrical Engineer", "Embedded Systems Engineer",
+    "Mechanical Design Engineer", "Civil Engineer", "Marketing Analyst"
+];
+
+const companyJobRoles = [
+    { matches: /google|alphabet/i, roles: ["Software Engineer", "Site Reliability Engineer", "Data Engineer", "Machine Learning Engineer", "Cloud Engineer", "UX Designer", "Security Engineer"] },
+    { matches: /microsoft|linkedin/i, roles: ["Software Engineer", "Cloud Engineer", "Security Engineer", "Data Scientist", "Product Manager", "UX Designer", "Technical Program Manager"] },
+    { matches: /amazon|aws/i, roles: ["Software Development Engineer", "Cloud Support Engineer", "Solutions Architect", "Data Engineer", "Security Engineer", "UX Designer", "Operations Analyst"] },
+    { matches: /apple/i, roles: ["Software Engineer", "Hardware Engineer", "Embedded Systems Engineer", "Design Engineer", "Machine Learning Engineer", "Product Designer", "Quality Engineer"] },
+    { matches: /meta|facebook|instagram|whatsapp/i, roles: ["Software Engineer", "Machine Learning Engineer", "Data Scientist", "Security Engineer", "Product Designer", "Product Manager", "Site Reliability Engineer"] },
+    { matches: /nvidia/i, roles: ["Software Engineer", "GPU Engineer", "Embedded Systems Engineer", "Machine Learning Engineer", "Hardware Engineer", "Developer Tools Engineer"] },
+    { matches: /adobe/i, roles: ["Software Engineer", "UX Designer", "Product Designer", "Data Scientist", "Cloud Engineer", "Quality Engineer"] },
+    { matches: /tata consultancy services|\btcs\b/i, roles: ["Software Developer", "Systems Engineer", "Data Analyst", "Business Analyst", "Cloud Engineer", "Cybersecurity Analyst", "Consultant"] },
+    { matches: /infosys/i, roles: ["Systems Engineer", "Software Developer", "Data Analyst", "Business Analyst", "Cloud Engineer", "Cybersecurity Analyst", "Consultant"] },
+    { matches: /wipro|accenture|cognizant|deloitte/i, roles: ["Software Developer", "Data Analyst", "Business Analyst", "Cloud Engineer", "Cybersecurity Analyst", "Consultant", "Project Coordinator"] },
+    { matches: /ibm/i, roles: ["Software Engineer", "Cloud Engineer", "Data Scientist", "Cybersecurity Analyst", "Systems Engineer", "Consultant"] }
+];
+
+const companyDirectory = [
+    ["ABB", "Engineering and automation"], ["Accenture", "Consulting and technology"],
+    ["Adobe", "Creative software"], ["Airbnb", "Travel technology"], ["Akamai", "Cloud and cybersecurity"],
+    ["Alibaba", "E-commerce and cloud"], ["Amazon", "Technology and commerce"], ["AMD", "Semiconductors"],
+    ["Apple", "Consumer technology"], ["Atlassian", "Collaboration software"],
+    ["Bajaj Auto", "Automotive"], ["Bosch", "Engineering and manufacturing"],
+    ["Broadcom", "Semiconductors and infrastructure software"], ["BYD", "Automotive and clean energy"],
+    ["Capgemini", "Consulting and technology"], ["Canon", "Imaging and technology"],
+    ["Cisco", "Networking and security"], ["Citi", "Financial services"], ["Cognizant", "IT services"],
+    ["Coinbase", "Financial technology"], ["Coca-Cola", "Consumer goods"], ["CrowdStrike", "Cybersecurity"],
+    ["Deloitte", "Consulting"], ["Dell Technologies", "Technology hardware"], ["Disney", "Media and entertainment"],
+    ["Dropbox", "Cloud collaboration"], ["eBay", "E-commerce"], ["Ericsson", "Telecommunications"],
+    ["EY", "Professional services"], ["FedEx", "Logistics"], ["Flipkart", "E-commerce"],
+    ["GE Aerospace", "Engineering and aerospace"], ["Google", "Technology and software"],
+    ["Goldman Sachs", "Financial services"], ["HCLTech", "IT services"], ["HP", "Technology hardware"],
+    ["Huawei", "Telecommunications and technology"], ["IBM", "Enterprise technology"],
+    ["Indeed", "Employment technology"], ["Infosys", "IT services"], ["Intel", "Semiconductors"],
+    ["Jio Platforms", "Telecommunications and technology"], ["JPMorgan Chase", "Financial services"],
+    ["KPMG", "Professional services"], ["Kyndryl", "IT infrastructure services"],
+    ["L&T", "Engineering and construction"], ["Lenovo", "Technology hardware"],
+    ["Mahindra", "Automotive and engineering"], ["Mastercard", "Financial technology"],
+    ["Meta", "Technology and social platforms"], ["Microsoft", "Technology and software"],
+    ["Netflix", "Media and technology"], ["Nokia", "Telecommunications"], ["NVIDIA", "Semiconductors and AI"],
+    ["OpenAI", "Artificial intelligence"], ["Oracle", "Enterprise software"],
+    ["PayPal", "Financial technology"], ["PwC", "Professional services"],
+    ["Qualcomm", "Semiconductors"], ["Reliance Industries", "Energy, retail, and telecommunications"],
+    ["Salesforce", "Enterprise cloud software"], ["Samsung", "Consumer technology"],
+    ["ServiceNow", "Enterprise software"], ["Siemens", "Engineering and technology"],
+    ["Spotify", "Media and technology"], ["Tata Motors", "Automotive"], ["TCS", "IT services"],
+    ["Tech Mahindra", "IT services"], ["Tesla", "Automotive and clean energy"],
+    ["Uber", "Mobility technology"], ["Visa", "Financial technology"], ["Vodafone", "Telecommunications"],
+    ["Walmart Global Tech", "Retail technology"], ["Warner Bros. Discovery", "Media and entertainment"],
+    ["Wipro", "IT services"], ["Xerox", "Workplace technology"], ["Yahoo", "Internet technology"],
+    ["Zoho", "Business software"], ["Zomato", "Food technology"], ["ZS", "Consulting and technology"]
+].sort(function (left, right) { return left[0].localeCompare(right[0]); });
+
+const roleGroups = [
+    ["Software Development", [
+        ["Frontend Developer", "Build accessible, responsive user interfaces."],
+        ["Backend Developer", "Design server-side services, APIs, and data workflows."],
+        ["Full Stack Developer", "Connect web interfaces, services, and persistence."],
+        ["Software Engineer", "Design, implement, test, and maintain software."],
+        ["Application Developer", "Build and support user-focused applications."],
+        ["Java Developer", "Create applications and services using Java."],
+        ["Python Developer", "Build software and automation with Python."]
+    ]],
+    ["Data and Artificial Intelligence", [
+        ["Data Analyst", "Query, validate, and explain data to support decisions."],
+        ["Data Scientist", "Use statistics and modeling to investigate data questions."],
+        ["Machine Learning Engineer", "Build and evaluate maintainable ML workflows."],
+        ["AI Engineer", "Integrate and evaluate AI capabilities responsibly."],
+        ["Data Engineer", "Build reliable data pipelines and storage workflows."]
+    ]],
+    ["Cloud and Infrastructure", [
+        ["Cloud Engineer", "Deploy and operate services with secure cloud foundations."],
+        ["DevOps Engineer", "Improve repeatable delivery, automation, and service operations."],
+        ["Site Reliability Engineer", "Improve reliability through monitoring and operational practices."],
+        ["Cloud Architect", "Plan secure, reliable cloud system designs."]
+    ]],
+    ["Security", [
+        ["Cybersecurity Analyst", "Monitor, investigate, and communicate defensive findings."],
+        ["Security Engineer", "Build and maintain protective controls and secure systems."],
+        ["Penetration Tester", "Assess systems only with explicit authorization and defined scope."]
+    ]],
+    ["Design and Product", [
+        ["UI Designer", "Create clear visual interfaces and reusable design patterns."],
+        ["UX Designer", "Research user needs and improve task-focused experiences."],
+        ["Product Designer", "Connect user research, interaction design, and product outcomes."],
+        ["Product Manager", "Coordinate product goals, customer needs, and delivery."]
+    ]],
+    ["Other Technical and Professional Roles", [
+        ["QA Engineer", "Plan and perform quality checks across software workflows."],
+        ["Automation Tester", "Design reliable automated checks for software behavior."],
+        ["Database Administrator", "Maintain secure, available, well-managed databases."],
+        ["Embedded Systems Engineer", "Build firmware and device software under hardware constraints."],
+        ["Network Engineer", "Design, configure, and troubleshoot computer networks."],
+        ["Business Analyst", "Translate stakeholder needs into clear requirements and measures."],
+        ["Mechanical Engineer", "Apply engineering design, materials, and validation methods."],
+        ["Electrical Engineer", "Design and review electrical systems with safety in mind."],
+        ["Civil Engineer", "Plan and assess infrastructure using engineering fundamentals."],
+        ["Marketing Analyst", "Measure campaign and audience outcomes with responsible analysis."]
+    ]]
+];
+
+const companyDirectoryElement = document.getElementById("companyDirectory");
+const companySearchInput = document.getElementById("companySearch");
+const roleStepElement = document.getElementById("roleStep");
+const roleDirectoryElement = document.getElementById("roleDirectory");
+const roleSearchInput = document.getElementById("roleSearch");
+const analysisElement = document.getElementById("careerAnalysis");
+let selectedCareerCompany = "";
+let selectedCareerRole = "";
+
+function renderCompanyDirectory() {
+    const query = companySearchInput.value.trim().toLowerCase();
+    companyDirectoryElement.replaceChildren();
+    companyDirectory.filter(function (entry) {
+        return !query || (entry[0] + " " + entry[1]).toLowerCase().includes(query);
+    }).forEach(function (entry) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "directory-company";
+        button.setAttribute("aria-pressed", entry[0] === selectedCareerCompany ? "true" : "false");
+        const title = document.createElement("strong");
+        const initial = document.createElement("span");
+        initial.className = "company-initial";
+        initial.textContent = entry[0].slice(0, 1).toUpperCase();
+        title.append(initial, document.createTextNode(entry[0]));
+        const industry = document.createElement("span");
+        industry.textContent = entry[1];
+        button.append(title, industry);
+        button.addEventListener("click", function () { chooseCareerCompany(entry[0]); });
+        companyDirectoryElement.appendChild(button);
+    });
+}
+
+function preferredRolesForCompany(company) {
+    const entry = companyJobRoles.find(function (item) { return item.matches.test(company); });
+    return entry ? entry.roles : [];
+}
+
+function renderRoleDirectory() {
+    const query = roleSearchInput.value.trim().toLowerCase();
+    const preferred = preferredRolesForCompany(selectedCareerCompany);
+    roleDirectoryElement.replaceChildren();
+    roleGroups.forEach(function (group) {
+        const matches = group[1].filter(function (role) {
+            return !query || (role[0] + " " + role[1]).toLowerCase().includes(query);
+        });
+        if (!matches.length) return;
+        const heading = document.createElement("h4");
+        heading.className = "career-roles-category";
+        heading.textContent = group[0];
+        roleDirectoryElement.appendChild(heading);
+        matches.forEach(function (role) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "directory-role";
+            button.setAttribute("aria-pressed", role[0] === selectedCareerRole ? "true" : "false");
+            const title = document.createElement("strong");
+            title.textContent = role[0];
+            const description = document.createElement("span");
+            description.textContent = role[1] +
+                (preferred.includes(role[0]) ? " · Suggested for " + selectedCareerCompany : "");
+            button.append(title, description);
+            button.addEventListener("click", function () { chooseCareerRole(role[0]); });
+            roleDirectoryElement.appendChild(button);
+        });
+    });
+}
+
+function requirementsForRole(role) {
+    const key = String(role || "").toLowerCase();
+    if (/front.?end|web developer/.test(key)) {
+        return [
+            ["Core technical skills", [["HTML and semantic structure", "Advanced"], ["CSS and responsive design", "Advanced"], ["JavaScript", "Advanced"], ["TypeScript", "Intermediate"], ["React or comparable UI framework", "Intermediate"], ["Browser and accessibility fundamentals", "Intermediate"]]],
+            ["Algorithms and problem solving", [["Programming logic and debugging", "Advanced"], ["Arrays, strings, and common algorithms", "Intermediate"]]],
+            ["Development tools", [["Git and GitHub", "Intermediate"], ["Browser developer tools and testing", "Intermediate"], ["REST APIs", "Intermediate"]]]
+        ];
+    }
+    if (/back.?end|software|application|java developer|python developer|full.?stack/.test(key)) {
+        return [
+            ["Programming fundamentals", [["Programming logic and problem solving", "Advanced"], ["One programming language", "Advanced"], ["Data structures and algorithms", "Intermediate"]]],
+            ["Core technical skills", [["API design and HTTP", "Intermediate"], ["Database design and SQL", "Intermediate"], ["Testing and debugging", "Intermediate"], ["Application security fundamentals", "Intermediate"]]],
+            ["Development tools", [["Git and collaboration", "Intermediate"], ["Command line and development workflow", "Intermediate"], ["Deployment fundamentals", "Beginner"]]]
+        ];
+    }
+    if (/data analyst|business analyst|marketing analyst/.test(key)) {
+        return [
+            ["Data and analytical skills", [["SQL and data querying", "Advanced"], ["Spreadsheets and data cleaning", "Advanced"], ["Descriptive statistics", "Intermediate"], ["Data visualization", "Intermediate"]]],
+            ["Tools and communication", [["Python or comparable analysis tool", "Intermediate"], ["Metric definition and validation", "Intermediate"], ["Communication of evidence and limitations", "Advanced"]]]
+        ];
+    }
+    if (/data scientist|machine learning|ai engineer|data engineer/.test(key)) {
+        return [
+            ["Data and programming", [["Python programming", "Advanced"], ["SQL and data modeling", "Intermediate"], ["Statistics and probability", "Intermediate"], ["Data preparation and validation", "Advanced"]]],
+            ["Role-specific technical skills", [["Modeling or data-pipeline fundamentals", "Intermediate"], ["Evaluation, testing, and monitoring", "Intermediate"], ["Responsible data and AI practice", "Intermediate"]]],
+            ["Tools and communication", [["Git and reproducible workflows", "Intermediate"], ["Clear technical communication", "Intermediate"]]]
+        ];
+    }
+    if (/cloud|devops|site reliability|network/.test(key)) {
+        return [
+            ["Infrastructure foundations", [["Linux and command line", "Advanced"], ["Networking and DNS", "Intermediate"], ["Scripting and automation", "Intermediate"]]],
+            ["Cloud and operations", [["Cloud platform fundamentals", "Intermediate"], ["Identity, access, and security", "Intermediate"], ["Monitoring and incident response", "Intermediate"], ["Containers and deployment workflows", "Intermediate"]]]
+        ];
+    }
+    if (/cyber|security|penetration/.test(key)) {
+        return [
+            ["Security foundations", [["Networking and operating-system fundamentals", "Intermediate"], ["Identity and access management", "Intermediate"], ["Secure configuration and patching", "Intermediate"]]],
+            ["Defensive practice", [["Security monitoring and log analysis", "Intermediate"], ["Threat modeling and risk", "Intermediate"], ["Incident response and evidence handling", "Intermediate"], ["Authorized testing and scope discipline", "Advanced"]]]
+        ];
+    }
+    if (/mechanical/.test(key)) {
+        return [
+            ["Engineering fundamentals", [["Engineering drawing and CAD", "Intermediate"], ["Materials and manufacturing", "Intermediate"], ["Mechanics and design fundamentals", "Advanced"]]],
+            ["Design and validation", [["Tolerances and design for manufacture", "Intermediate"], ["Testing, measurement, and analysis", "Intermediate"], ["Technical documentation and safety", "Intermediate"]]]
+        ];
+    }
+    if (/electrical|embedded/.test(key)) {
+        return [
+            ["Engineering fundamentals", [["Circuit analysis and electrical safety", "Advanced"], ["Digital systems or embedded fundamentals", "Intermediate"], ["Sensors, components, and datasheets", "Intermediate"]]],
+            ["Design and validation", [["Programming or control fundamentals", "Intermediate"], ["Testing and measurement", "Intermediate"], ["Technical documentation", "Intermediate"]]]
+        ];
+    }
+    if (/civil/.test(key)) {
+        return [
+            ["Engineering fundamentals", [["Engineering drawing and CAD/BIM", "Intermediate"], ["Materials and construction methods", "Intermediate"], ["Loads, measurement, and technical calculations", "Advanced"]]],
+            ["Design and delivery", [["Codes, quality, and safety awareness", "Intermediate"], ["Planning and documentation", "Intermediate"], ["Team and stakeholder communication", "Intermediate"]]]
+        ];
+    }
+    if (/designer|product manager/.test(key)) {
+        return [
+            ["Product and user skills", [["User research and problem framing", "Advanced"], ["Prototyping and iteration", "Intermediate"], ["Accessibility and usability testing", "Intermediate"]]],
+            ["Delivery and communication", [["Prioritization and product thinking", "Intermediate"], ["Evidence-based decisions", "Intermediate"], ["Stakeholder communication", "Advanced"]]]
+        ];
+    }
+    if (/qa|tester/.test(key)) {
+        return [
+            ["Quality foundations", [["Test design and boundary cases", "Advanced"], ["Software development lifecycle", "Intermediate"], ["Bug reporting and reproduction", "Advanced"]]],
+            ["Tools and automation", [["API and browser testing", "Intermediate"], ["Automation framework fundamentals", "Intermediate"], ["Version control and test data", "Intermediate"]]]
+        ];
+    }
+    return [
+        ["Programming and technical fundamentals", [["Programming logic and problem solving", "Intermediate"], ["Role-specific tools and workflows", "Intermediate"], ["Testing, validation, and quality", "Intermediate"]]],
+        ["Delivery and communication", [["Project planning and documentation", "Intermediate"], ["Analytical thinking and feedback", "Intermediate"]]]
+    ];
+}
+
+function findCourseForRole(role) {
+    const catalog = window.ASPIRALearningCatalog;
+    if (!catalog || !Array.isArray(catalog.careerPaths)) return null;
+    const key = String(role || "").toLowerCase();
+    const pathName = /front.?end|web developer/.test(key) ? "Web Development" :
+        /back.?end|software|application|java developer|python developer|full.?stack/.test(key) ? "Software Development" :
+        /data analyst|business analyst|marketing analyst/.test(key) ? "Data Analytics" :
+        /data scientist/.test(key) ? "Data Science" :
+        /machine learning/.test(key) ? "Machine Learning" :
+        /ai engineer/.test(key) ? "Artificial Intelligence" :
+        /cloud|devops|site reliability/.test(key) ? (/devops|site reliability/.test(key) ? "DevOps Engineering" : "Cloud Computing") :
+        /cyber|security|penetration/.test(key) ? "Cybersecurity" :
+        /ux|ui designer|product designer/.test(key) ? "UI/UX Design" :
+        /mechanical/.test(key) ? "CAD/CAM" :
+        /electrical/.test(key) ? "Electrical Design" :
+        /civil/.test(key) ? "Structural Engineering" :
+        /embedded/.test(key) ? "Embedded Systems" :
+        /qa|tester/.test(key) ? "Software Development" :
+        /product manager/.test(key) ? "Product Development" : "Software Development";
+    const path = catalog.careerPaths.find(function (entry) { return entry.title === pathName; });
+    if (!path) return null;
+    const result = catalog.findCourse(path.courseId);
+    return result ? { domain: result.domain, course: result.course } : null;
+}
+
+function renderCareerAnalysis() {
+    if (!selectedCareerCompany || !selectedCareerRole) return;
+    analysisElement.hidden = false;
+    document.getElementById("careerTargetTitle").textContent =
+        "Your Career Target: " + selectedCareerRole + " at " + selectedCareerCompany;
+    const course = findCourseForRole(selectedCareerRole);
+    const courseLink = document.getElementById("recommendedCourseLink");
+    if (course) {
+        courseLink.href = "courses.html?courseId=" + encodeURIComponent(course.course.id) +
+            "&domain=" + encodeURIComponent(course.domain);
+        courseLink.textContent = "Explore " + course.course.title + " in Courses";
+    } else {
+        courseLink.href = "courses.html";
+        courseLink.textContent = "Explore Courses";
+    }
+}
+
+function chooseCareerCompany(company) {
+    selectedCareerCompany = company;
+    companyInput.value = company;
+    selectedCareerRole = "";
+    roleInput.value = "";
+    roleStepElement.hidden = false;
+    analysisElement.hidden = true;
+    roleSearchInput.value = "";
+    updateRoleSuggestions();
+    renderCompanyDirectory();
+    renderRoleDirectory();
+    document.getElementById("roleStepTitle").textContent = "Step 2: Select a role for " + company;
+}
+
+function chooseCareerRole(role) {
+    selectedCareerRole = role;
+    roleInput.value = role;
+    renderRoleDirectory();
+    renderCareerAnalysis();
+    try {
+        profile.dreamCompany = selectedCareerCompany;
+        profile.dreamRole = selectedCareerRole;
+        if (!Array.isArray(profile.careerGoalHistory)) profile.careerGoalHistory = [];
+        const previous = profile.careerGoalHistory[profile.careerGoalHistory.length - 1];
+        if (!previous || previous.company !== selectedCareerCompany || previous.role !== selectedCareerRole) {
+            profile.careerGoalHistory.push({
+                company: selectedCareerCompany,
+                role: selectedCareerRole,
+                selectedAt: new Date().toISOString()
+            });
+        }
+        window.ASPIRAProfileStore.save(profile);
+    } catch (error) {
+        console.error("Unable to save the selected career goal:", error);
+        setStatus("The career goal could not be saved. Please select it again.", "error");
+    }
+}
+
+function updateRoleSuggestions() {
+    const company = companyInput.value.trim();
+    const companyRoles = companyJobRoles.find(function (entry) {
+        return entry.matches.test(company);
+    });
+    const roles = companyRoles ? companyRoles.roles : commonJobRoles;
+    roleSuggestions.replaceChildren();
+    roles.forEach(function (role) {
+        const option = document.createElement("option");
+        option.value = role;
+        roleSuggestions.appendChild(option);
+    });
+}
+
+function scheduleNextReminder(context) {
+    if (reminderTimeout !== null) {
+        window.clearTimeout(reminderTimeout);
+        reminderTimeout = null;
+    }
+    if (!context || !context.remindersEnabled ||
+        typeof window.Notification !== "function" ||
+        window.Notification.permission !== "granted") {
+        return;
+    }
+    const days = (context.studyDays || "").split(",").map(function (day) {
+        return day.trim();
+    }).filter(Boolean);
+    const dayNumbers = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const now = new Date();
+    const upcoming = [];
+    days.forEach(function (day) {
+        const dayNumber = dayNumbers.indexOf(day);
+        const startTime = context.sessionTimes && context.sessionTimes[day];
+        if (dayNumber < 0 || !startTime) return;
+        const parts = startTime.split(":").map(Number);
+        if (parts.length !== 2 || !Number.isFinite(parts[0]) || !Number.isFinite(parts[1])) return;
+        const offset = (dayNumber - ((now.getDay() + 6) % 7) + 7) % 7;
+        const next = new Date(now);
+        next.setDate(now.getDate() + offset);
+        next.setHours(parts[0], parts[1], 0, 0);
+        if (next <= now) next.setDate(next.getDate() + 7);
+        upcoming.push(next);
+    });
+    upcoming.sort(function (left, right) { return left - right; });
+    if (!upcoming.length) return;
+    const nextSession = upcoming[0];
+    reminderTimeout = window.setTimeout(function () {
+        try {
+            new window.Notification("ASPIRA learning reminder", {
+                body: "Time for your " + (context.targetRole || "career") +
+                    " learning session at " + (context.targetCompany || "ASPIRA") + "."
+            });
+        } catch (error) {
+            console.error("Unable to display the study reminder:", error);
+            reminderStatus.textContent = "Your timetable is saved, but this browser could not display a reminder.";
+        }
+        scheduleNextReminder(context);
+    }, Math.max(0, nextSession.getTime() - now.getTime()));
+}
+
+function updateReminderStatus(context) {
+    if (!context || !context.remindersEnabled) {
+        reminderStatus.textContent = "Reminders use your device's local time. Your saved timetable remains available even when notifications are unavailable.";
+        return;
+    }
+    if (typeof window.Notification !== "function") {
+        reminderStatus.textContent = "Your study schedule is saved. This browser does not support desktop notifications.";
+        return;
+    }
+    if (window.Notification.permission !== "granted") {
+        reminderStatus.textContent = "Your study schedule is saved, but browser notification permission is not enabled.";
+        return;
+    }
+    reminderStatus.textContent = "Browser reminders are scheduled for your selected days and times while ASPIRA is open.";
+}
+
+function toDateInputValue(date) {
+    return date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, "0") + "-" +
+        String(date.getDate()).padStart(2, "0");
+}
+const savedPreparation = profile.roadmapPreparation || {};
+preparationDaysInput.value = String(savedPreparation.durationDays || 90);
+targetCompletionDateInput.value = savedPreparation.targetDate ||
+    toDateInputValue(new Date(Date.now() + (Number(preparationDaysInput.value) * 86400000)));
+
+function setStatus(message, state) {
+    statusMessage.textContent = message;
+    statusMessage.dataset.state = state || "";
+}
+
+function getTrackKey(context) {
+    return [
+        context.interest,
+        context.targetCompany,
+        context.targetRole,
+        context.studyDays,
+        context.sessionMinutes,
+        JSON.stringify(context.sessionTimes)
+    ].map(function (value) {
+        return String(value || "").trim().toLowerCase();
+    }).join("|");
+}
+
+function getSelectedStudyDays() {
+    return Array.from(document.querySelectorAll('input[name="studyDay"]:checked'))
+        .map(function (input) {
+            return input.value;
+        });
+}
+
+function getStudyTimes() {
+    const times = {};
+    studyTimesContainer.querySelectorAll("input[data-study-day]").forEach(function (input) {
+        times[input.dataset.studyDay] = input.value;
+    });
+    return times;
+}
+
+function renderStudyTimes(savedTimes) {
+    const previousTimes = savedTimes || getStudyTimes();
+    studyTimesContainer.replaceChildren();
+    getSelectedStudyDays().forEach(function (day) {
+        const label = document.createElement("label");
+        const dayName = document.createElement("span");
+        dayName.textContent = day + " session starts";
+        const input = document.createElement("input");
+        input.type = "time";
+        input.required = true;
+        input.dataset.studyDay = day;
+        input.setAttribute("aria-label", day + " study session start time");
+        input.value = previousTimes[day] || "";
+        label.append(dayName, input);
+        studyTimesContainer.appendChild(label);
+    });
+}
+
+function getCompletedSkillTitles() {
+    const titles = [];
+    const generatedRoadmaps = profile.generatedCompanyRoadmaps;
+    if (generatedRoadmaps && typeof generatedRoadmaps === "object" && !Array.isArray(generatedRoadmaps)) {
+        Object.keys(generatedRoadmaps).forEach(function (key) {
+            const savedPlan = generatedRoadmaps[key];
+            if (!savedPlan || !savedPlan.roadmap ||
+                !Array.isArray(savedPlan.roadmap.phases) ||
+                !Array.isArray(savedPlan.completed)) {
+                return;
+            }
+            savedPlan.roadmap.phases.forEach(function (phase, phaseIndex) {
+                if (!phase || !Array.isArray(phase.skills)) {
+                    return;
+                }
+                phase.skills.forEach(function (skill, skillIndex) {
+                    const skillId = "phase-" + phaseIndex + "-skill-" + skillIndex;
+                    const topicIds = skill && Array.isArray(skill.topics)
+                        ? skill.topics.map(function (_topic, topicIndex) {
+                            return skillId + "-topic-" + topicIndex;
+                        })
+                        : [];
+                    const isComplete = savedPlan.completed.includes(skillId) ||
+                        (topicIds.length > 0 && topicIds.every(function (topicId) {
+                            return savedPlan.completed.includes(topicId);
+                        }));
+                    if (skill && typeof skill.title === "string" && isComplete) {
+                        titles.push(skill.title.trim());
+                    }
+                });
+            });
+        });
+    }
+
+    const catalog = profile.roadmapTopicCatalog;
+    const progress = profile.roadmapProgressByTrack;
+    if (catalog && typeof catalog === "object" &&
+        progress && typeof progress === "object") {
+        Object.keys(catalog).forEach(function (trackKey) {
+            const topics = catalog[trackKey];
+            const completedIds = Array.isArray(progress[trackKey]) ? progress[trackKey] : [];
+            if (!Array.isArray(topics)) {
+                return;
+            }
+            topics.forEach(function (topic) {
+                if (topic && typeof topic.title === "string" &&
+                    completedIds.includes(topic.id)) {
+                    titles.push(topic.title.trim());
+                }
+            });
+        });
+    }
+    return Array.from(new Set(titles.filter(Boolean))).slice(0, 12);
+}
+
+function syncCompletedRoadmapSkills(savedPlan) {
+    if (!savedPlan || !savedPlan.roadmap ||
+        !Array.isArray(savedPlan.roadmap.phases) ||
+        !Array.isArray(savedPlan.completed)) {
+        return false;
+    }
+    if (!Array.isArray(profile.skills)) profile.skills = [];
+    let updated = false;
+    savedPlan.roadmap.phases.forEach(function (phase, phaseIndex) {
+        if (!phase || !Array.isArray(phase.skills)) return;
+        phase.skills.forEach(function (roadmapSkill, skillIndex) {
+            const skillId = "phase-" + phaseIndex + "-skill-" + skillIndex;
+            const topics = Array.isArray(roadmapSkill.topics) ? roadmapSkill.topics : [];
+            const topicIds = topics.map(function (_topic, topicIndex) {
+                return skillId + "-topic-" + topicIndex;
+            });
+            const completed = topicIds.length
+                ? topicIds.every(function (topicId) { return savedPlan.completed.includes(topicId); })
+                : savedPlan.completed.includes(skillId);
+            if (!completed || !roadmapSkill.title) return;
+
+            let skill = profile.skills.find(function (item) {
+                const name = typeof item === "string"
+                    ? item
+                    : item && (item.name || item.title || item.skill);
+                return typeof name === "string" &&
+                    name.toLowerCase() === roadmapSkill.title.toLowerCase();
+            });
+            if (typeof skill === "string") {
+                const index = profile.skills.indexOf(skill);
+                skill = { name: skill, title: skill, learned: true, topics: [] };
+                profile.skills[index] = skill;
+            }
+            if (!skill) {
+                skill = {
+                    id: "roadmap-skill-" + Date.now().toString(36) + "-" +
+                        Math.random().toString(36).slice(2, 7),
+                    name: roadmapSkill.title,
+                    title: roadmapSkill.title,
+                    learned: true,
+                    dateAdded: new Date().toISOString(),
+                    topics: []
+                };
+                profile.skills.push(skill);
+                updated = true;
+            }
+            if (!Array.isArray(skill.topics)) skill.topics = [];
+            topics.forEach(function (topic, topicIndex) {
+                const title = topic && topic.title;
+                if (!title) return;
+                const exists = skill.topics.some(function (entry) {
+                    const existingTitle = typeof entry === "string"
+                        ? entry
+                        : entry && entry.title;
+                    return typeof existingTitle === "string" &&
+                        existingTitle.toLowerCase() === title.toLowerCase();
+                });
+                if (!exists) {
+                    skill.topics.push({
+                        id: "company-roadmap-topic-" + Date.now().toString(36) + "-" +
+                            Math.random().toString(36).slice(2, 7),
+                        title: title,
+                        sourceCompanyRoadmapId: profile.activeCompanyRoadmap || "",
+                        completedAt: new Date().toISOString()
+                    });
+                    updated = true;
+                }
+            });
+            skill.learned = true;
+            if (!Array.isArray(skill.sourceCompanyRoadmapIds)) {
+                skill.sourceCompanyRoadmapIds = [];
+            }
+            if (profile.activeCompanyRoadmap &&
+                !skill.sourceCompanyRoadmapIds.includes(profile.activeCompanyRoadmap)) {
+                skill.sourceCompanyRoadmapIds.push(profile.activeCompanyRoadmap);
+                updated = true;
+            }
+        });
+    });
+    return updated;
+}
+
+function updateProgress(skills, completed) {
+    const completedCount = skills.filter(function (skill) {
+        return completed.includes(skill.id);
+    }).length;
+    const percent = skills.length
+        ? Math.round(completedCount / skills.length * 100)
+        : 0;
+    progressLabel.textContent = percent + "%";
+    progressFill.style.width = percent + "%";
+    progressTrack.setAttribute("aria-valuenow", String(percent));
+    progressTrack.setAttribute("aria-valuetext", completedCount + " of " +
+        skills.length + " learning topics completed");
+}
+
+function getAssessmentQuestions(role) {
+    const roleKey = String(role || "").toLowerCase();
+    if (/software|developer|programmer|frontend|front-end|backend|back-end|full.?stack|web|mobile/.test(roleKey)) {
+        return [
+            { question: "What is the usual purpose of an HTTP GET request?", choices: ["Retrieve a resource", "Delete a resource", "Change a password automatically", "Compile source code"], answer: 0 },
+            { question: "Why should tests include boundary cases?", choices: ["They remove the need for user feedback", "They help reveal failures at input limits", "They guarantee zero defects", "They replace code review"], answer: 1 },
+            { question: "What does a version-control commit normally record?", choices: ["A database backup", "A deployment secret", "A snapshot of tracked changes", "A user login"], answer: 2 },
+            { question: "Where should a web application validate untrusted input?", choices: ["Only in the browser", "Only after a production incident", "Nowhere if it has a form", "On the server, with useful client-side checks as well"], answer: 3 },
+            { question: "What does the principle of least privilege recommend?", choices: ["Grant only the access needed for a task", "Share one administrator account", "Disable all logging", "Keep permissions permanent"], answer: 0 }
+        ];
+    }
+    if (/data scientist|data science|data analyst|business analyst|analytics|machine learning|machine-learning|ml engineer|artificial intelligence|\bai\b/.test(roleKey)) {
+        return [
+            { question: "When is the median often more representative than the mean?", choices: ["When every value is identical", "When a few extreme values skew the distribution", "When there are no observations", "When the data is unlabeled"], answer: 1 },
+            { question: "What does an INNER JOIN return?", choices: ["Every row from both tables", "Only rows from the left table", "Rows with matching join keys in both tables", "Only rows with missing keys"], answer: 2 },
+            { question: "What can you conclude from correlation alone?", choices: ["One variable caused the other", "The result is statistically significant", "The data has no confounders", "The variables move together in the observed data, not necessarily causally"], answer: 3 },
+            { question: "What is a responsible first step when data is missing?", choices: ["Inspect how and why values are missing", "Replace every value with zero", "Delete all affected rows without review", "Assume the missing values are random"], answer: 0 },
+            { question: "What makes a chart easier to interpret?", choices: ["Decorative effects on every series", "Clear labels and a scale suited to the comparison", "Removing units", "Using the same chart for every question"], answer: 1 }
+        ];
+    }
+    if (/ux|ui|product design|designer|visual design/.test(roleKey)) {
+        return [
+            { question: "What is a useful goal of a low-fidelity prototype?", choices: ["Test assumptions about a user flow early", "Prove the final visual design is perfect", "Replace all user research", "Measure backend performance"], answer: 0 },
+            { question: "What is a good usability-test practice?", choices: ["Tell participants which button to choose", "Observe people attempting realistic tasks", "Only test with the design team", "Ask leading questions"], answer: 1 },
+            { question: "Why check color contrast?", choices: ["To increase the number of screens", "To make all text decorative", "To help users read content, including users with low vision", "To replace keyboard navigation"], answer: 2 },
+            { question: "Which interview question is least leading?", choices: ["You liked the new screen, right?", "Was that feature easy?", "Wouldn't you use this daily?", "Tell me about the last time you tried to do this task"], answer: 3 },
+            { question: "What does a user flow describe?", choices: ["The steps a person takes to complete a task", "A list of brand colors", "Server response times", "A team's reporting structure"], answer: 0 }
+        ];
+    }
+    if (/cyber|security|soc analyst|penetration/.test(roleKey)) {
+        return [
+            { question: "What does least privilege mean for an account?", choices: ["Give only the access required for its work", "Give administrator access by default", "Disable multi-factor authentication", "Reuse the same password everywhere"], answer: 0 },
+            { question: "How should a defender prioritize a security update?", choices: ["Ignore the asset's exposure", "Consider severity, exposure, and available mitigations", "Wait until an incident occurs", "Apply updates without testing in any environment"], answer: 1 },
+            { question: "What is a sound first response to a suspicious alert?", choices: ["Delete all logs", "Announce a confirmed breach immediately", "Preserve evidence and follow the incident process", "Disable every account permanently"], answer: 2 },
+            { question: "When may security testing be performed?", choices: ["On any public system", "Whenever a tool is available", "If the tester does not save data", "In an environment you own or are explicitly authorized to test"], answer: 3 },
+            { question: "What does multi-factor authentication add?", choices: ["An additional independent proof of identity", "A shared team password", "A public user directory", "A replacement for patching"], answer: 0 }
+        ];
+    }
+    if (/cloud|devops|site reliability|platform engineer/.test(roleKey)) {
+        return [
+            { question: "What does DNS primarily help a client do?", choices: ["Encrypt every file", "Resolve a domain name to network records such as an IP address", "Replace a firewall", "Compile an application"], answer: 1 },
+            { question: "Why monitor service health?", choices: ["To remove the need for backups", "To guarantee there will be no outages", "To detect problems and inform response", "To expose credentials in logs"], answer: 2 },
+            { question: "What is a benefit of infrastructure as code?", choices: ["It eliminates review", "It hides configuration changes", "It prevents all misconfiguration", "It makes infrastructure changes reviewable and repeatable"], answer: 3 },
+            { question: "What is a secure default for service permissions?", choices: ["Grant only the permissions the service needs", "Use an administrator role", "Share credentials between services", "Never rotate credentials"], answer: 0 },
+            { question: "What does a health check help a platform do?", choices: ["Predict every future failure", "Determine whether a service instance is ready or healthy", "Replace application tests", "Increase storage capacity"], answer: 1 }
+        ];
+    }
+    return [
+        { question: "What should you do before choosing a solution to a problem?", choices: ["Define the user's need and the evidence available", "Select the most complex tool", "Assume the first idea is correct", "Skip constraints"], answer: 0 },
+        { question: "What makes a learning project easier to review?", choices: ["Hide the decisions made", "Document the goal, approach, and limitations", "Avoid showing results", "Use unexplained jargon"], answer: 1 },
+        { question: "What is a useful way to improve a first draft or prototype?", choices: ["Avoid feedback", "Only add more features", "Test it against the goal and revise using evidence", "Stop measuring outcomes"], answer: 2 },
+        { question: "How should you communicate a result?", choices: ["State assumptions as facts", "Omit uncertainty", "Use unexplained metrics", "Explain evidence, limitations, and next steps"], answer: 3 },
+        { question: "What does accessibility work aim to do?", choices: ["Reduce barriers so more people can use the experience", "Make every interface identical", "Remove user choice", "Replace usability testing"], answer: 0 }
+    ];
+}
+
+function findCompanyCertificate(trackKey) {
+    return Array.isArray(profile.certifications)
+        ? profile.certifications.find(function (certificate) {
+            return certificate &&
+                certificate.generatedByASPIRA === true &&
+                certificate.companyRoadmapKey === trackKey;
+        })
+        : null;
+}
+
+function renderFinalAssessment(savedPlan, allTopics, assessmentContainer) {
+    assessmentContainer.replaceChildren();
+    const section = document.createElement("section");
+    section.className = "company-phase";
+    const heading = document.createElement("h2");
+    heading.textContent = "Final course assessment";
+    section.appendChild(heading);
+    if (allTopics.some(function (topic) {
+        return !savedPlan.completed.includes(topic.id);
+    })) {
+        const locked = document.createElement("p");
+        locked.textContent = "Complete every learning topic above to unlock the final assessment and certificate.";
+        section.appendChild(locked);
+        assessmentContainer.appendChild(section);
+        return;
+    }
+
+    const trackKey = profile.activeCompanyRoadmap;
+    const questions = getAssessmentQuestions(savedPlan.context.targetRole || savedPlan.context.role);
+    const previousAssessment = savedPlan.assessment;
+    if (previousAssessment && Number.isFinite(previousAssessment.percentage)) {
+        const result = document.createElement("p");
+        result.className = "company-assessment-result";
+        result.textContent = "Latest assessment: " + previousAssessment.score + "/" +
+            previousAssessment.total + " (" + previousAssessment.percentage + "%) · " +
+            new Date(previousAssessment.completedAt).toLocaleDateString();
+        section.appendChild(result);
+        const attemptCount = Array.isArray(savedPlan.assessmentAttempts)
+            ? savedPlan.assessmentAttempts.length
+            : 1;
+        const hasPassed = (Array.isArray(savedPlan.assessmentAttempts)
+            ? savedPlan.assessmentAttempts
+            : [previousAssessment]).some(function (attempt) {
+            return attempt && attempt.percentage >= 80;
+        });
+        const eligibility = document.createElement("p");
+        eligibility.className = "company-assessment-result";
+        eligibility.textContent = hasPassed
+            ? "Passed: you are eligible for the course certificate."
+            : "Pass mark: 80%. You can retake the assessment as many times as needed (" +
+                attemptCount + (attemptCount === 1 ? " attempt so far)." : " attempts so far).");
+        section.appendChild(eligibility);
+        const certificate = findCompanyCertificate(trackKey);
+        if (certificate && hasPassed) {
+            const certificateNote = document.createElement("p");
+            certificateNote.textContent = "Your certificate is saved in ASPIRA Certifications.";
+            section.appendChild(certificateNote);
+            const downloadButton = document.createElement("button");
+            downloadButton.type = "button";
+            downloadButton.className = "company-assessment-submit";
+            downloadButton.textContent = "Download certificate again";
+            downloadButton.addEventListener("click", function () {
+                try {
+                    window.ASPIRACertificate.download(certificate);
+                } catch (error) {
+                    console.error("Unable to download company roadmap certificate:", error);
+                    setStatus("The certificate is saved, but could not be downloaded. Please try again.", "error");
+                }
+            });
+            section.appendChild(downloadButton);
+        }
+    }
+
+    const form = document.createElement("form");
+    form.className = "company-assessment";
+    const passNote = document.createElement("p");
+    passNote.className = "company-assessment-result";
+    passNote.textContent =
+        "Pass mark: 80% (at least 4 of 5 correct). If you do not pass, you can retake the assessment as many times as needed.";
+    section.appendChild(passNote);
+    questions.forEach(function (question, questionIndex) {
+        const fieldset = document.createElement("fieldset");
+        fieldset.className = "company-assessment-question";
+        const legend = document.createElement("legend");
+        legend.textContent = (questionIndex + 1) + ". " + question.question;
+        fieldset.appendChild(legend);
+        question.choices.forEach(function (choice, choiceIndex) {
+            const label = document.createElement("label");
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = "company-assessment-" + questionIndex;
+            input.value = String(choiceIndex);
+            input.required = true;
+            const text = document.createElement("span");
+            text.textContent = choice;
+            label.append(input, text);
+            fieldset.appendChild(label);
+        });
+        form.appendChild(fieldset);
+    });
+    const submit = document.createElement("button");
+    submit.type = "submit";
+    submit.className = "company-assessment-submit";
+    submit.textContent = previousAssessment
+        ? "Submit another attempt"
+        : "Submit assessment";
+    form.appendChild(submit);
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) {
+            return;
+        }
+        const score = questions.reduce(function (total, question, questionIndex) {
+            const answer = form.querySelector(
+                'input[name="company-assessment-' + questionIndex + '"]:checked'
+            );
+            return total + (answer && Number(answer.value) === question.answer ? 1 : 0);
+        }, 0);
+        const assessment = {
+            score: score,
+            total: questions.length,
+            percentage: Math.round(score / questions.length * 100),
+            completedAt: new Date().toISOString()
+        };
+        const previousPlanAssessment = savedPlan.assessment;
+        const previousAttempts = Array.isArray(savedPlan.assessmentAttempts)
+            ? savedPlan.assessmentAttempts.slice()
+            : null;
+        const previousCertificates = Array.isArray(profile.certifications)
+            ? profile.certifications.slice()
+            : null;
+        const passed = assessment.percentage >= 80;
+        if (passed && !Array.isArray(profile.certifications)) {
+            profile.certifications = [];
+        }
+        let certificate = passed ? findCompanyCertificate(trackKey) : null;
+        const existingCertificate = certificate;
+        const previousCertificate = certificate ? Object.assign({}, certificate) : null;
+        if (passed && !certificate) {
+            certificate = {
+                name: (savedPlan.context.targetCompany || "Career") + " " +
+                    (savedPlan.context.targetRole || "Roadmap") + " Roadmap Completion",
+                courseTitle: savedPlan.roadmap.title + " · " +
+                    (savedPlan.context.targetCompany || "Career roadmap"),
+                learnerName: profile.user && profile.user.name
+                    ? profile.user.name
+                    : "ASPIRA Student",
+                companyRoadmapKey: trackKey,
+                credentialId: "ASPIRA-" + Date.now().toString(36).toUpperCase(),
+                generatedByASPIRA: true
+            };
+            profile.certifications.push(certificate);
+        }
+        if (certificate) {
+            certificate.learnerName = profile.user && profile.user.name
+                ? profile.user.name
+                : "ASPIRA Student";
+            certificate.assessmentResult = assessment.score + "/" + assessment.total +
+                " (" + assessment.percentage + "%)";
+            certificate.assessmentDate = assessment.completedAt;
+            certificate.issuedAt = assessment.completedAt;
+        }
+        savedPlan.assessment = assessment;
+        if (!Array.isArray(savedPlan.assessmentAttempts)) {
+            savedPlan.assessmentAttempts = [];
+        }
+        savedPlan.assessmentAttempts.push(assessment);
+        try {
+            window.ASPIRAProfileStore.save(profile);
+        } catch (error) {
+            savedPlan.assessment = previousPlanAssessment;
+            savedPlan.assessmentAttempts = previousAttempts || [];
+            if (existingCertificate && previousCertificate) {
+                Object.assign(existingCertificate, previousCertificate);
+            } else if (passed) {
+                profile.certifications = previousCertificates || [];
+            }
+            console.error("Unable to save roadmap assessment and certificate:", error);
+            setStatus("Your assessment could not be saved. Please try again.", "error");
+            return;
+        }
+        renderRoadmap(savedPlan);
+        if (passed && certificate) {
+            try {
+                window.ASPIRACertificate.download(certificate);
+                setStatus("Assessment passed with " + assessment.percentage +
+                    "%. Your certificate was generated and downloaded.", "success");
+            } catch (error) {
+                console.error("Unable to download generated roadmap certificate:", error);
+                setStatus("Assessment passed and certificate saved, but the download failed. Use the certificate page to download it.", "error");
+            }
+        } else {
+            setStatus("Assessment saved: " + assessment.percentage +
+                "%. You need 80% to pass. Retake it as many times as you need.", "error");
+        }
+    });
+    section.appendChild(form);
+    assessmentContainer.appendChild(section);
+}
+
+function isValidRoadmap(roadmap) {
+    const expectedDays = getSelectedStudyDays().map(function (day) {
+        return day.toLowerCase();
+    });
+    const hasValidDailyPlan = roadmap &&
+        typeof roadmap.title === "string" &&
+        roadmap.title.trim() &&
+        Array.isArray(roadmap.phases) &&
+        roadmap.phases.length > 0 &&
+        roadmap.phases.some(function (phase) {
+            return phase && Array.isArray(phase.skills) && phase.skills.length > 0;
+        }) &&
+        roadmap.phases.every(function (phase) {
+            return phase &&
+                typeof phase.title === "string" &&
+                Array.isArray(phase.skills) &&
+                phase.skills.every(function (skill) {
+                    return skill &&
+                        typeof skill.title === "string" &&
+                        typeof skill.description === "string" &&
+                        typeof skill.exercise === "string";
+                });
+        }) &&
+        Array.isArray(roadmap.weeklySchedule) &&
+        roadmap.weeklySchedule.length === expectedDays.length &&
+        roadmap.weeklySchedule.every(function (entry) {
+            return entry &&
+                typeof entry.day === "string" &&
+                expectedDays.includes(entry.day.toLowerCase()) &&
+                typeof entry.focus === "string" &&
+                entry.focus.trim();
+        }) &&
+        new Set(roadmap.weeklySchedule.map(function (entry) {
+            return entry.day.toLowerCase();
+        })).size === expectedDays.length;
+    if (!hasValidDailyPlan) {
+        return false;
+    }
+    return !roadmap.timetable || (
+        Array.isArray(roadmap.timetable) &&
+        roadmap.timetable.every(function (entry) {
+            return entry &&
+                Number.isInteger(entry.week) &&
+                entry.week > 0 &&
+                typeof entry.day === "string" &&
+                typeof entry.startTime === "string" &&
+                typeof entry.endTime === "string" &&
+                entry.durationMinutes === 30 &&
+                typeof entry.topic === "string" &&
+                typeof entry.focus === "string" &&
+                typeof entry.practice === "string";
+        })
+    );
+}
+
+function formatClock(totalMinutes) {
+    const minutesInDay = 24 * 60;
+    const minutes = totalMinutes % minutesInDay;
+    const dayOffset = Math.floor(totalMinutes / minutesInDay);
+    const hour = Math.floor(minutes / 60);
+    const minute = minutes % 60;
+    const suffix = hour >= 12 ? "PM" : "AM";
+    const displayHour = hour % 12 || 12;
+    return String(displayHour).padStart(2, "0") + ":" +
+        String(minute).padStart(2, "0") + " " + suffix +
+        (dayOffset ? " (+1 day)" : "");
+}
+
+function buildOfflineTimetable(phases, context) {
+    const savedDays = typeof context.studyDays === "string"
+        ? context.studyDays
+        : "";
+    const selectedDays = savedDays.split(",").map(function (day) {
+        return day.trim();
+    }).filter(Boolean);
+    if (!selectedDays.length && Array.isArray(context.weeklySchedule)) {
+        context.weeklySchedule.forEach(function (entry) {
+            if (entry && typeof entry.day === "string" && entry.day.trim()) {
+                selectedDays.push(entry.day.trim());
+            }
+        });
+    }
+    if (!selectedDays.length) {
+        selectedDays.push("Monday", "Tuesday", "Wednesday", "Thursday", "Friday");
+    }
+
+    const sessionMinutes = Number(context.sessionMinutes) ||
+        (Number(context.studyHoursPerDay) || 1) * 60;
+    const blocksPerDay = sessionMinutes / 30;
+    const blocksPerWeek = blocksPerDay * Math.max(selectedDays.length, 1);
+    const sessionBlocks = [];
+    phases.forEach(function (phase, phaseIndex) {
+        phase.skills.forEach(function (skill, skillIndex) {
+            const topics = Array.isArray(skill.topics) && skill.topics.length
+                ? skill.topics
+                : [
+                    {
+                        title: "Learn the key ideas",
+                        detail: skill.description,
+                        practice: "Write down three important ideas, define unfamiliar terms, and note one question to investigate."
+                    },
+                    {
+                        title: "Guided practice",
+                        detail: skill.exercise,
+                        practice: "Work through the exercise in small steps and record what worked or where you got stuck."
+                    },
+                    {
+                        title: "Independent application and review",
+                        detail: "Apply " + skill.title + " to a small example of your own.",
+                        practice: "Complete a short independent example, review it with a checklist, and write one improvement for next time."
+                    }
+                ];
+            topics.forEach(function (topic, topicIndex) {
+                for (let half = 0; half < 2; half++) {
+                    sessionBlocks.push({
+                        phase: phase.title,
+                        skill: skill.title,
+                        topic: topic.title,
+                        detail: topic.detail,
+                        practice: half === 0
+                            ? topic.practice
+                            : "Continue: " + topic.practice,
+                        phaseIndex: phaseIndex,
+                        skillIndex: skillIndex,
+                        topicIndex: topicIndex,
+                        part: half + 1
+                    });
+                }
+            });
+        });
+    });
+
+    const sessions = sessionBlocks.map(function (scheduled, blockIndex) {
+        const blockInWeek = blockIndex % blocksPerWeek;
+        const dayIndex = Math.floor(blockInWeek / blocksPerDay);
+        const blockInDay = blockInWeek % blocksPerDay;
+        const day = selectedDays[dayIndex];
+        const dayStartTime = context.sessionTimes && context.sessionTimes[day]
+            ? context.sessionTimes[day]
+            : context.preferredStudyTime || "";
+        const startMinutes = dayStartTime
+            ? Number(dayStartTime.slice(0, 2)) * 60 + Number(dayStartTime.slice(3, 5))
+            : null;
+        const start = startMinutes === null ? null : startMinutes + blockInDay * 30;
+        const end = start === null ? null : start + 30;
+        return {
+            week: Math.floor(blockIndex / blocksPerWeek) + 1,
+            day: day,
+            slotNumber: blockInDay + 1,
+            startTime: start === null ? "Flexible" : formatClock(start),
+            endTime: end === null ? "Flexible" : formatClock(end),
+            durationMinutes: 30,
+            phase: scheduled.phase,
+            skill: scheduled.skill,
+            topic: scheduled.topic + (scheduled.part === 2 ? " (continued)" : ""),
+            focus: scheduled.detail,
+            practice: scheduled.practice,
+            phaseIndex: scheduled.phaseIndex,
+            skillIndex: scheduled.skillIndex,
+            topicIndex: scheduled.topicIndex
+        };
+    });
+    const weeklySchedule = selectedDays.map(function (day) {
+        const firstSession = sessions.find(function (session) {
+            return session.week === 1 && session.day === day;
+        });
+        return {
+            day: day,
+            focus: firstSession
+                ? firstSession.phase + ": " + firstSession.skill
+                : "Rest, review, or catch up"
+        };
+    });
+    return {
+        sessions: sessions,
+        weeklySchedule: weeklySchedule,
+        totalHours: sessionBlocks.length / 2,
+        weeks: Math.max(1, Math.ceil(sessionBlocks.length / blocksPerWeek)),
+        sessionMinutes: sessionMinutes
+    };
+}
+
+function getCompanyFocus(company) {
+    const name = company.trim();
+    const key = name.toLowerCase();
+    const profiles = [
+        {
+            matches: /google|alphabet/,
+            focus: "search, cloud infrastructure, developer platforms, and AI products",
+            project: "Build a small, well-documented service or data-backed feature, then explain its reliability, usability, and responsible data handling."
+        },
+        {
+            matches: /microsoft|linkedin/,
+            focus: "cloud and enterprise software, developer tools, productivity, accessibility, and responsible AI",
+            project: "Build a productivity or collaboration feature with accessible interaction, clear permissions, and a concise technical design."
+        },
+        {
+            matches: /amazon|aws/,
+            focus: "cloud services, e-commerce, logistics, and reliable distributed systems",
+            project: "Build a small service with clear customer needs, failure handling, basic monitoring, and a short operational runbook."
+        },
+        {
+            matches: /apple/,
+            focus: "integrated hardware and software, privacy, accessibility, and polished user experiences",
+            project: "Prototype a focused user experience and document its accessibility, privacy choices, and performance trade-offs."
+        },
+        {
+            matches: /meta|facebook|instagram|whatsapp/,
+            focus: "social and messaging platforms, recommendation systems, AI, and user well-being",
+            project: "Prototype a community or messaging feature and explain how you would measure usefulness while protecting privacy and user well-being."
+        },
+        {
+            matches: /nvidia/,
+            focus: "GPU computing, AI infrastructure, graphics, and performance engineering",
+            project: "Create a small compute or data-processing demo, measure its performance, and explain the hardware or algorithm trade-offs."
+        },
+        {
+            matches: /adobe/,
+            focus: "creative software, digital documents, and cloud collaboration",
+            project: "Prototype a creative or document workflow and document usability, accessibility, and how the workflow supports its users."
+        },
+        {
+            matches: /tata consultancy services|\btcs\b/,
+            focus: "enterprise technology, consulting, and delivery for varied client domains",
+            project: "Build a small business workflow solution and present its requirements, stakeholder trade-offs, testing, and deployment plan."
+        },
+        {
+            matches: /infosys/,
+            focus: "enterprise technology, consulting, and digital transformation delivery",
+            project: "Build a small enterprise workflow prototype and explain requirements, integration points, testing, and rollout risks."
+        },
+        {
+            matches: /salesforce/,
+            focus: "customer relationship management, enterprise cloud workflows, and trusted AI",
+            project: "Prototype a customer or sales workflow with data validation, role-based access, and a clear audit trail."
+        },
+        {
+            matches: /netflix/,
+            focus: "streaming products, content discovery, and reliable media delivery",
+            project: "Prototype a media discovery experience and discuss ranking quality, accessibility, and reliability under different network conditions."
+        },
+        {
+            matches: /ibm/,
+            focus: "enterprise software, hybrid cloud, AI, and consulting",
+            project: "Build a small enterprise integration demo and document its deployment choices, data handling, and operational limits."
+        }
+    ];
+    const profile = profiles.find(function (entry) {
+        return entry.matches.test(key);
+    });
+    if (profile) {
+        return {
+            company: name,
+            focus: profile.focus,
+            project: profile.project
+        };
+    }
+    return {
+        company: name,
+        focus: "the company's own products, customers, and current role description",
+        project: "Choose one product from " + name +
+            ", identify a user problem from public product information, and build a small role-relevant demo. " +
+            "Use the official careers page to check current role requirements."
+    };
+}
+
+function buildOfflineRoadmap(context) {
+    const target = (context.targetRole || context.interest || "your chosen career").trim();
+    const roleKey = target.toLowerCase();
+    const companyFocus = getCompanyFocus(context.targetCompany);
+    let track = {
+        title: target + " starter roadmap",
+        phases: [
+            {
+                title: "Learn the foundations",
+                goal: "Build core knowledge and tools used in " + target + ".",
+                skills: [
+                    ["Core concepts", "Learn the essential terminology and principles for " + target + ".", "Write a one-page concept summary and explain three key ideas in your own words."],
+                    ["Tools and workflow", "Become comfortable with the common tools and a repeatable workflow for this role.", "Set up a small practice workspace and document the steps you used."]
+                ]
+            },
+            {
+                title: "Practice the role",
+                goal: "Apply the fundamentals to realistic, progressively harder tasks.",
+                skills: [
+                    ["Problem solving", "Break a role-relevant problem into smaller tasks and compare possible approaches.", "Complete two small practice tasks and record why you chose each approach."],
+                    ["Quality and feedback", "Check your work against clear requirements, learn from feedback, and improve it.", "Review one piece of work with a checklist, then revise it based on feedback."]
+                ]
+            },
+            {
+                title: "Build a portfolio project",
+                goal: "Demonstrate your learning with an original, finished project.",
+                skills: [
+                    ["Plan a focused project", "Choose a manageable problem and define the users, scope, and success criteria.", "Write a short project brief with three measurable acceptance criteria."],
+                    ["Build and test", "Create the project in small steps and check that it meets its stated requirements.", "Finish a small end-to-end project and test it with a real user or realistic examples."]
+                ]
+            },
+            {
+                title: "Prepare for applications",
+                goal: "Present evidence of your skills and prepare for role-related interviews.",
+                skills: [
+                    ["Portfolio and communication", "Explain your decisions, results, and what you would improve next.", "Create a concise project case study with a demo, evidence, and lessons learned."],
+                    ["Role interview practice", "Practice explaining fundamentals and solving sample role-related questions.", "Answer three practice questions aloud and review your clarity and reasoning."]
+                ]
+            }
+        ]
+    };
+
+    if (/software|developer|programmer|frontend|front-end|backend|back-end|full.?stack|web|mobile/.test(roleKey)) {
+        track = {
+            title: "Software Engineering roadmap",
+            phases: [
+                {
+                    title: "Programming foundations",
+                    goal: "Build reliable coding and problem-solving habits.",
+                    skills: [
+                        ["Programming fundamentals", "Practice variables, control flow, functions, data structures, and debugging in one language.", "Write a command-line program that validates and summarizes a small dataset."],
+                        ["Git and command line", "Use the terminal and Git to manage changes and explain your work.", "Create a repository, make focused commits, and document how to run your program."]
+                    ]
+                },
+                {
+                    title: "Core engineering",
+                    goal: "Learn how applications are structured, tested, and connected to data.",
+                    skills: [
+                        ["Data structures and algorithms", "Study common data structures, complexity, and how to select an approach.", "Solve and explain several beginner problems; test edge cases."],
+                        ["APIs, databases, and testing", "Build a small API backed by a database and verify behavior with automated tests.", "Add create/read/update/delete operations and tests for success and invalid input."]
+                    ]
+                },
+                {
+                    title: "Build and ship",
+                    goal: "Deliver a useful, maintainable project from requirements to deployment.",
+                    skills: [
+                        ["Application architecture", "Separate interface, business logic, and persistence with clear boundaries.", "Design and implement a small application with documented data flow."],
+                        ["Deployment and reliability", "Deploy the project and check errors, configuration, accessibility, and basic security.", "Publish a working demo and add setup instructions plus a short test checklist."]
+                    ]
+                },
+                {
+                    title: "Prepare for applications",
+                    goal: "Present your engineering work and prepare for interviews.",
+                    skills: [
+                        ["Project portfolio", "Describe the problem, your technical choices, trade-offs, and results.", "Publish a project README with screenshots, tests, and lessons learned."],
+                        ["Interview practice", "Practice explaining code and solving role-related problems step by step.", "Complete a timed practice problem and explain your reasoning aloud."]
+                    ]
+                }
+            ]
+        };
+    } else if (/data scientist|data science|data analyst|business analyst|analytics|machine learning|machine-learning|ml engineer|artificial intelligence|\bai\b/.test(roleKey)) {
+        track = {
+            title: "Data and analytics roadmap",
+            phases: [
+                {
+                    title: "Data foundations",
+                    goal: "Build the programming, querying, and statistical foundations for data work.",
+                    skills: [
+                        ["Python for data", "Practice Python, notebooks, tabular data, and reproducible analysis.", "Load a public dataset, check its quality, and summarize its columns."],
+                        ["SQL and data modeling", "Query related tables and understand keys, joins, and aggregation.", "Write queries that join tables and answer five clearly stated questions."]
+                    ]
+                },
+                {
+                    title: "Analyze responsibly",
+                    goal: "Use sound methods to find and communicate useful patterns.",
+                    skills: [
+                        ["Statistics and uncertainty", "Review distributions, sampling, confidence, and the limits of conclusions.", "Compare two groups and explain uncertainty without overstating causation."],
+                        ["Exploration and visualization", "Clean data, investigate patterns, and select charts that fit the question.", "Create a small analysis with three clear visualizations and written takeaways."]
+                    ]
+                },
+                {
+                    title: "Build an evidence-based project",
+                    goal: "Complete a reproducible project that answers a practical question.",
+                    skills: [
+                        ["Modeling or deeper analysis", "Choose a method suited to the question and establish a simple baseline.", "Compare your result with a baseline and report appropriate evaluation measures."],
+                        ["Reproducible workflow", "Organize data, code, assumptions, and limitations so another person can review them.", "Publish a notebook or report with reproducible steps and documented limitations."]
+                    ]
+                },
+                {
+                    title: "Present your findings",
+                    goal: "Communicate analysis clearly to both technical and non-technical audiences.",
+                    skills: [
+                        ["Data storytelling", "Connect the original question, evidence, recommendation, and caveats.", "Present your findings in a short report or slide deck."],
+                        ["Interview practice", "Practice SQL, statistics, and explaining analytical decisions.", "Answer sample questions and explain one project decision using evidence."]
+                    ]
+                }
+            ]
+        };
+    } else if (/ux|ui|product design|designer|visual design/.test(roleKey)) {
+        track = {
+            title: "Product design roadmap",
+            phases: [
+                {
+                    title: "Understand people and problems",
+                    goal: "Ground design choices in user needs and accessibility.",
+                    skills: [
+                        ["User research", "Practice ethical interviews, observation, and synthesis without leading users.", "Interview a few willing participants and summarize patterns without personal identifiers."],
+                        ["Problem framing", "Turn research into a specific, evidence-backed user problem.", "Write a problem statement and identify assumptions to validate."]
+                    ]
+                },
+                {
+                    title: "Design usable experiences",
+                    goal: "Create clear, accessible flows before polishing visual details.",
+                    skills: [
+                        ["User flows and wireframes", "Map key tasks and sketch low-fidelity screens for the main journey.", "Create a user flow and wireframe for one focused task."],
+                        ["Interaction and accessibility", "Apply readable hierarchy, keyboard access, contrast, and clear interface feedback.", "Audit a prototype against basic accessibility and usability checks."]
+                    ]
+                },
+                {
+                    title: "Prototype and iterate",
+                    goal: "Test a prototype, learn from observed behavior, and improve it.",
+                    skills: [
+                        ["Interactive prototyping", "Build a prototype that supports the core user task.", "Create a clickable prototype and write down its key design decisions."],
+                        ["Usability testing", "Observe users completing tasks and distinguish evidence from assumptions.", "Run a small usability test, list findings, and revise the prototype."]
+                    ]
+                },
+                {
+                    title: "Present your work",
+                    goal: "Show how research and iteration informed the final design.",
+                    skills: [
+                        ["Design case study", "Explain the problem, process, iterations, and outcomes clearly.", "Publish a case study that includes what changed after testing."],
+                        ["Portfolio and interview practice", "Present your contribution honestly and discuss trade-offs and next steps.", "Practice a concise case-study walkthrough and answer follow-up questions."]
+                    ]
+                }
+            ]
+        };
+    } else if (/cyber|security|soc analyst|penetration/.test(roleKey)) {
+        track = {
+            title: "Defensive cybersecurity roadmap",
+            phases: [
+                {
+                    title: "Systems and networking",
+                    goal: "Understand the systems defenders monitor and protect.",
+                    skills: [
+                        ["Networking fundamentals", "Learn addressing, DNS, HTTP, ports, and how traffic is routed.", "Draw and explain the request path for a browser visiting a website."],
+                        ["Operating systems and logs", "Practice basic system administration and read logs in a lab you own or are authorized to use.", "Review sample system logs and summarize a normal event sequence."]
+                    ]
+                },
+                {
+                    title: "Security fundamentals",
+                    goal: "Apply defensive principles to identity, systems, and risk.",
+                    skills: [
+                        ["Identity and secure configuration", "Study least privilege, authentication, patching, backups, and secure defaults.", "Harden a local practice environment and document each change."],
+                        ["Threat modeling and risk", "Identify assets, trust boundaries, likely threats, and proportionate mitigations.", "Create a simple threat model for a sample application you control."]
+                    ]
+                },
+                {
+                    title: "Practice defensive analysis",
+                    goal: "Use intentionally vulnerable labs or sample data in authorized environments only.",
+                    skills: [
+                        ["Incident triage", "Practice organizing alerts, evidence, and timelines using sample logs.", "Analyze a provided training scenario and write a concise incident timeline."],
+                        ["Vulnerability management", "Learn how to prioritize findings and recommend safe remediation.", "Review a deliberately vulnerable training app and document fixes, not real targets."]
+                    ]
+                },
+                {
+                    title: "Report and prepare",
+                    goal: "Communicate defensive findings accurately and responsibly.",
+                    skills: [
+                        ["Security reporting", "Write clear evidence, impact, and remediation steps for an authorized lab.", "Produce a short report with reproducible evidence and prioritized fixes."],
+                        ["Interview and portfolio practice", "Explain security concepts, decisions, and responsible testing boundaries.", "Walk through a lab report and explain how you validated the remediation."]
+                    ]
+                }
+            ]
+        };
+    } else if (/cloud|devops|site reliability|platform engineer/.test(roleKey)) {
+        track = {
+            title: "Cloud and platform engineering roadmap",
+            phases: [
+                {
+                    title: "Infrastructure foundations",
+                    goal: "Understand the operating systems and networks that applications depend on.",
+                    skills: [
+                        ["Linux and command line", "Practice files, processes, permissions, and shell workflows in a local environment.", "Run a small service locally and document its dependencies and logs."],
+                        ["Networking and web services", "Learn DNS, HTTP, routing, ports, and secure service communication.", "Trace a sample web request and diagram its network path."]
+                    ]
+                },
+                {
+                    title: "Cloud and automation",
+                    goal: "Learn deployment building blocks while considering access and cost.",
+                    skills: [
+                        ["Cloud fundamentals", "Study compute, storage, identity, networking, and cost controls on a chosen platform.", "Deploy a small test service and document the resources and permissions used."],
+                        ["Automation and infrastructure", "Use version control and repeatable configuration for a small environment.", "Automate setup of a test environment and describe how to remove it safely."]
+                    ]
+                },
+                {
+                    title: "Operate a service",
+                    goal: "Improve reliability and visibility for a deployed application.",
+                    skills: [
+                        ["Containers and deployment", "Package a small application and practice a repeatable deployment process.", "Containerize a sample app and document its run and test commands."],
+                        ["Monitoring and reliability", "Use logs, metrics, and health checks to understand service behavior.", "Add a health check and create a brief incident response runbook."]
+                    ]
+                },
+                {
+                    title: "Document and prepare",
+                    goal: "Show operational thinking and practice explaining trade-offs.",
+                    skills: [
+                        ["Cloud project portfolio", "Describe architecture, access controls, reliability, and cost considerations.", "Publish a diagram and deployment guide with no credentials or secrets."],
+                        ["Interview practice", "Practice troubleshooting scenarios and explaining operational decisions.", "Diagnose a sample service failure and explain your investigation steps."]
+                    ]
+                }
+            ]
+        };
+    } else if (/mechanical|cad\/?cam|manufactur|automotive|civil|structural|bim|autocad|electrical|power systems|renewable|electric vehicle|\bev\b|plc|embedded|electronics|vlsi|robotics|iot/.test(roleKey)) {
+        const engineeringDomain = /mechanical|cad\/?cam|manufactur|automotive/.test(roleKey)
+            ? "mechanical and manufacturing"
+            : /civil|structural|bim|autocad/.test(roleKey)
+                ? "civil and construction"
+                : /electrical|power systems|renewable|electric vehicle|\bev\b|plc/.test(roleKey)
+                    ? "electrical and energy systems"
+                    : "electronics and embedded systems";
+        track = {
+            title: engineeringDomain.charAt(0).toUpperCase() + engineeringDomain.slice(1) + " roadmap",
+            phases: [
+                {
+                    title: "Engineering foundations",
+                    goal: "Build the principles and technical vocabulary used in " + engineeringDomain + ".",
+                    skills: [
+                        ["Core engineering principles", "Connect mathematics, science, safety, and design fundamentals to problems in " + engineeringDomain + ".", "Explain one real product or structure using a labeled sketch and identify the principles it relies on."],
+                        ["Standards, materials, and constraints", "Compare materials, tolerances, operating limits, safety requirements, and applicable standards for a design.", "Create a short requirements checklist for a small design and explain the constraints behind each requirement."]
+                    ]
+                },
+                {
+                    title: "Tools and design workflow",
+                    goal: "Use field-relevant tools to move from requirements toward a reviewable design.",
+                    skills: [
+                        ["Technical drawing and modeling", "Practice reading and producing clear drawings, diagrams, or models appropriate to " + engineeringDomain + ".", "Create a labeled drawing or model for a small component or system and note its key dimensions."],
+                        ["Engineering analysis", "Estimate loads, energy, capacity, or performance with transparent assumptions and suitable calculations.", "Work through a small calculation, show units, and check whether the result is physically reasonable."]
+                    ]
+                },
+                {
+                    title: "Testing and practical application",
+                    goal: "Validate a design safely and use evidence to improve it.",
+                    skills: [
+                        ["Testing and quality", "Plan checks that compare measured or simulated results against requirements.", "Write a test plan for a prototype with expected results, safety notes, and a clear pass criterion."],
+                        ["Project and technical documentation", "Record design choices, revisions, risks, and results so another person can review the work.", "Prepare a concise project report with a diagram, assumptions, test results, and one proposed improvement."]
+                    ]
+                }
+            ]
+        };
+    } else if (/business|finance|account|commerce|marketing|human resources|\bhr\b|sales|operations|management|economist|consultant/.test(roleKey)) {
+        const businessDomain = /finance|account|commerce/.test(roleKey)
+            ? "finance and accounting"
+            : /marketing|sales/.test(roleKey)
+                ? "marketing and customer growth"
+                : /human resources|\bhr\b/.test(roleKey)
+                    ? "human resources"
+                    : "business analysis and operations";
+        track = {
+            title: businessDomain.charAt(0).toUpperCase() + businessDomain.slice(1) + " roadmap",
+            phases: [
+                {
+                    title: "Business foundations",
+                    goal: "Understand the people, processes, and measures central to " + businessDomain + ".",
+                    skills: [
+                        ["Core concepts and terminology", "Learn the key terms, workflows, and decision-making principles used in " + businessDomain + ".", "Choose a familiar organization and map one process from its goal to its measurable outcome."],
+                        ["Research and professional communication", "Gather reliable information, distinguish evidence from assumptions, and present concise findings.", "Write a one-page brief with a clear question, two credible sources, and a recommendation."]
+                    ]
+                },
+                {
+                    title: "Tools, data, and analysis",
+                    goal: "Use practical tools to organize information and support sound decisions.",
+                    skills: [
+                        ["Spreadsheets and business tools", "Organize records, use formulas, and keep a clear audit trail in common workplace tools.", "Build a small, clearly labeled worksheet with a formula and a check for missing or inconsistent entries."],
+                        ["Metrics and decision analysis", "Select measures that reflect the goal, interpret trends carefully, and explain limitations.", "Compare two options using a small table of costs, benefits, assumptions, and risks."]
+                    ]
+                },
+                {
+                    title: "Applied project and career preparation",
+                    goal: "Demonstrate practical judgment with an evidence-based case study.",
+                    skills: [
+                        ["Role-based case study", "Apply " + businessDomain + " methods to a realistic, clearly scoped business question.", "Create a short case study that states the problem, analysis, recommendation, and expected measure of success."],
+                        ["Portfolio and interview practice", "Explain your contribution, reasoning, and trade-offs with accurate supporting evidence.", "Present your case study in three minutes and prepare answers about assumptions and next steps."]
+                    ]
+                }
+            ]
+        };
+    }
+
+    track.phases.splice(Math.max(0, track.phases.length - 1), 0, {
+        title: "Company focus: " + companyFocus.company,
+        goal: "Apply your " + target + " learning to " + companyFocus.focus +
+            ". This is general product-domain preparation, not company hiring criteria.",
+        skills: [
+            [
+                companyFocus.company + " product and user research",
+                "Explore " + companyFocus.focus +
+                    ". Identify who uses the products, what needs they serve, and how your target role contributes. This is general background, not a verified hiring requirement.",
+                "Review public product pages and the company's official careers page. Write a one-page brief with three product observations and two role requirements from a current job listing."
+            ],
+            [
+                "Build a " + companyFocus.company + "-focused " + target + " project",
+                companyFocus.project,
+                "Create a small working demo related to " + companyFocus.company +
+                    "'s product area. Document your role-relevant decisions and compare them with one current official job listing."
+            ]
+        ]
+    });
+
+    const learned = context.completedSkills.split(",").map(function (skill) {
+        return skill.trim().toLowerCase();
+    }).filter(Boolean);
+    track.phases.forEach(function (phase) {
+        phase.skills = phase.skills.map(function (skill) {
+            const title = skill[0];
+            return {
+                title: title,
+                description: skill[1],
+                exercise: skill[2],
+                topics: [
+                    {
+                        title: "Learn the key ideas",
+                        detail: skill[1],
+                        definition: title + " is a practical capability used in the " + target + " role.",
+                        explanation: skill[1],
+                        structure: /software|developer|programmer|frontend|backend|web|mobile/.test(roleKey)
+                            ? "Problem → inputs → steps or code → test the output."
+                            : /data|analytics|machine learning|artificial intelligence|\bai\b/.test(roleKey)
+                                ? "Question → relevant evidence → analysis → check assumptions → communicate a finding."
+                                : /ux|ui|design/.test(roleKey)
+                                    ? "User need → design idea → prototype → observe → refine."
+                                    : /cyber|security/.test(roleKey)
+                                        ? "Authorized scope → assets and risks → safe checks → evidence → mitigation."
+                                        : /cloud|devops|platform/.test(roleKey)
+                                            ? "Requirement → service or infrastructure choice → secure setup → monitor and review."
+                                            : /mechanical|cad|manufactur|automotive|civil|structural|bim|autocad|electrical|power|renewable|embedded|electronics|vlsi|robotics|iot/.test(roleKey)
+                                                ? "Requirement → constraints and standards → design → calculation or model → safe test."
+                                                : "Goal → requirements → planned steps → check the result against evidence.",
+                        example: skill[2],
+                        practice: "Write down three important ideas, define unfamiliar terms, and note one question to investigate."
+                    },
+                    {
+                        title: "Guided practice",
+                        detail: skill[2],
+                        definition: "Guided practice applies " + title + " through a worked, role-relevant exercise.",
+                        explanation: skill[2],
+                        structure: "Read the task → list what is known → work through one step at a time → review the result.",
+                        example: skill[2],
+                        practice: "Work through the exercise in small steps and record what worked or where you got stuck."
+                    },
+                    {
+                        title: "Independent application and review",
+                        detail: "Apply " + title + " to a small example of your own, then check it against the phase goal.",
+                        definition: "Independent application means using " + title + " without a step-by-step template.",
+                        explanation: "Choose a small problem related to " + target + ", explain your approach, and compare the result with the phase goal.",
+                        structure: "Choose a problem → state your assumptions → apply the skill → validate → record one improvement.",
+                        example: "Complete a short independent example, review it with a checklist, and write one improvement for next time.",
+                        practice: "Complete a short independent example, review it with a checklist, and write one improvement for next time."
+                    }
+                ]
+            };
+        });
+    });
+
+    const timetablePlan = buildOfflineTimetable(track.phases, context);
+    const learnedMatches = [];
+    track.phases.forEach(function (phase, phaseIndex) {
+        phase.skills.forEach(function (skill, skillIndex) {
+            if (learned.includes(skill.title.toLowerCase())) {
+                learnedMatches.push("phase-" + phaseIndex + "-skill-" + skillIndex);
+            }
+        });
+    });
+
+    return {
+        title: track.title,
+        summary: "Offline starter plan for " + target +
+            (context.interest ? " with an interest in " + context.interest : "") +
+            " at " + context.targetCompany +
+            ". It includes a " + companyFocus.company + "-focused preparation phase about " +
+            companyFocus.focus + ". This is not current or official company hiring guidance. " +
+            (learned.length
+                ? "Your recorded skills were considered: " + context.completedSkills + "."
+                : "Mark each learning topic complete as you finish it.") +
+            " Check current official job listings for the target role.",
+        duration: "About " + timetablePlan.weeks + " weeks (" +
+            timetablePlan.totalHours + " planned study hours)",
+        phases: track.phases,
+        weeklySchedule: timetablePlan.weeklySchedule,
+        timetable: timetablePlan.sessions,
+        completed: learnedMatches
+    };
+}
+
+function renderRoadmap(savedPlan) {
+    const roadmap = savedPlan.roadmap;
+    if (!Array.isArray(savedPlan.completed)) {
+        savedPlan.completed = [];
+    }
+    const completed = savedPlan.completed;
+    let migratedCompletions = false;
+    const target = savedPlan.context.targetCompany || savedPlan.context.company || "Your target";
+    const role = savedPlan.context.targetRole || savedPlan.context.role;
+    document.getElementById("roadmapTitle").textContent =
+        target + (role ? " — " + role : "") + ": " + roadmap.title;
+    document.getElementById("roadmapIntro").textContent =
+        roadmap.summary || "Check off each learning topic as you complete it.";
+    roadmapContainer.replaceChildren();
+
+    const allTopics = [];
+    roadmap.phases.forEach(function (phase, phaseIndex) {
+        const phaseCard = document.createElement("section");
+        phaseCard.className = "company-phase";
+        const heading = document.createElement("h2");
+        heading.textContent = phase.title;
+        phaseCard.appendChild(heading);
+        if (phase.goal) {
+            const goal = document.createElement("p");
+            goal.textContent = phase.goal;
+            phaseCard.appendChild(goal);
+        }
+        const grid = document.createElement("div");
+        grid.className = "company-skills";
+        phase.skills.forEach(function (skill, skillIndex) {
+            const skillId = "phase-" + phaseIndex + "-skill-" + skillIndex;
+            const topics = Array.isArray(skill.topics) && skill.topics.length
+                ? skill.topics
+                : [{
+                    title: "Complete the learning step",
+                    detail: skill.description,
+                    practice: skill.exercise
+                }];
+            if (completed.includes(skillId)) {
+                topics.forEach(function (topic, topicIndex) {
+                    const topicId = skillId + "-topic-" + topicIndex;
+                    if (!completed.includes(topicId)) {
+                        completed.push(topicId);
+                        migratedCompletions = true;
+                    }
+                });
+            }
+            const card = document.createElement("article");
+            const skillTopicIds = topics.map(function (_topic, topicIndex) {
+                const topicId = skillId + "-topic-" + topicIndex;
+                allTopics.push({ id: topicId, title: skill.title });
+                return topicId;
+            });
+            const isSkillDone = skillTopicIds.every(function (topicId) {
+                return completed.includes(topicId);
+            });
+            card.className = "company-skill" + (isSkillDone ? " is-done" : "");
+            const content = document.createElement("div");
+            const title = document.createElement("h3");
+            title.textContent = skill.title;
+            const description = document.createElement("p");
+            description.textContent = skill.description;
+            const exercise = document.createElement("small");
+            exercise.textContent = "Practice: " + skill.exercise;
+            content.append(title, description, exercise);
+            const topicList = document.createElement("ul");
+            topicList.className = "company-skill-topics";
+            topics.forEach(function (topic, topicIndex) {
+                const topicId = skillTopicIds[topicIndex];
+                const topicItem = document.createElement("li");
+                const topicLabel = document.createElement("label");
+                topicLabel.className = "company-topic";
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = completed.includes(topicId);
+                checkbox.setAttribute("aria-label", "Mark " + topic.title +
+                    " for " + skill.title + " complete");
+                const topicContent = document.createElement("span");
+                const topicTitle = document.createElement("strong");
+                topicTitle.textContent = topic.title + " · 1 hour";
+                const topicDetail = document.createElement("span");
+                topicDetail.textContent = topic.detail;
+                topicContent.append(topicTitle, topicDetail);
+                const learningDetails = document.createElement("span");
+                learningDetails.className = "company-topic-learning";
+                [
+                    ["Easy definition", topic.definition || topic.title + " is a learning step for the " + role + " role."],
+                    ["Explanation", topic.explanation || topic.detail],
+                    ["Structure / syntax", topic.structure || "Goal → identify requirements → work through the steps → check the result."],
+                    ["Example", topic.example || topic.practice || skill.exercise]
+                ].forEach(function (field) {
+                    const row = document.createElement("span");
+                    const label = document.createElement("strong");
+                    label.textContent = field[0] + ": ";
+                    row.append(label, document.createTextNode(field[1]));
+                    learningDetails.appendChild(row);
+                });
+                topicContent.appendChild(learningDetails);
+                if (topic.practice) {
+                    const topicPractice = document.createElement("span");
+                    topicPractice.textContent = "Practice: " + topic.practice;
+                    topicContent.appendChild(topicPractice);
+                }
+                topicLabel.append(checkbox, topicContent);
+                topicItem.appendChild(topicLabel);
+                const videoLink = document.createElement("a");
+                const videoSearch = new URL("https://www.youtube.com/results");
+                videoSearch.searchParams.set(
+                    "search_query",
+                    [topic.title, skill.title, role, "tutorial lesson"].filter(Boolean).join(" ")
+                );
+                videoLink.href = videoSearch.href;
+                videoLink.target = "_blank";
+                videoLink.rel = "noopener noreferrer";
+                videoLink.className = "company-video-link";
+                videoLink.textContent = "Find a video lesson for this topic ↗";
+                topicItem.appendChild(videoLink);
+                topicList.appendChild(topicItem);
+                checkbox.addEventListener("change", function () {
+                    const previous = savedPlan.completed.slice();
+                    const previousSkills = JSON.stringify(profile.skills || []);
+                    savedPlan.completed = checkbox.checked
+                        ? savedPlan.completed.concat(topicId)
+                        : savedPlan.completed.filter(function (completedId) {
+                            return completedId !== topicId;
+                        });
+                    const earnedSkillsUpdated = syncCompletedRoadmapSkills(savedPlan);
+                    try {
+                        window.ASPIRAProfileStore.save(profile);
+                    } catch (error) {
+                        savedPlan.completed = previous;
+                        profile.skills = JSON.parse(previousSkills);
+                        checkbox.checked = !checkbox.checked;
+                        console.error("Unable to save roadmap topic completion:", error);
+                        setStatus("Progress could not be saved. Please try again.", "error");
+                        return;
+                    }
+                    card.classList.toggle("is-done", skillTopicIds.every(function (id) {
+                        return savedPlan.completed.includes(id);
+                    }));
+                    updateProgress(allTopics, savedPlan.completed);
+                    renderFinalAssessment(savedPlan, allTopics, assessmentContainer);
+                    setStatus(earnedSkillsUpdated
+                        ? "Topic completion saved and earned concepts added to your Skills portfolio."
+                        : "Topic completion saved on this device.", "success");
+                });
+            });
+            content.appendChild(topicList);
+            card.appendChild(content);
+
+            if (skill.resourceUrl && skill.resourceTitle) {
+                try {
+                    const resource = new URL(skill.resourceUrl, window.location.href);
+                    if (resource.protocol === "https:" || resource.protocol === "http:") {
+                        const link = document.createElement("a");
+                        link.href = resource.href;
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                        link.textContent = skill.resourceTitle + " ↗";
+                        card.appendChild(link);
+                    }
+                } catch (error) {
+                    console.warn("Skipping invalid roadmap resource URL:", error);
+                }
+            }
+
+            grid.appendChild(card);
+        });
+        phaseCard.appendChild(grid);
+        roadmapContainer.appendChild(phaseCard);
+    });
+    const previousSkills = JSON.stringify(profile.skills || []);
+    const earnedSkillsUpdated = syncCompletedRoadmapSkills(savedPlan);
+    if (migratedCompletions || earnedSkillsUpdated) {
+        try {
+            window.ASPIRAProfileStore.save(profile);
+        } catch (error) {
+            profile.skills = JSON.parse(previousSkills);
+            console.error("Unable to migrate saved roadmap completion:", error);
+            setStatus("Roadmap progress or earned skills could not be saved.", "error");
+        }
+    }
+
+    if (roadmap.duration) {
+        const duration = document.createElement("p");
+        duration.className = "company-disclaimer";
+        duration.textContent = "Suggested pace: " + roadmap.duration;
+        roadmapContainer.appendChild(duration);
+    }
+
+    const timetable = Array.isArray(roadmap.timetable) && roadmap.timetable.length
+        ? roadmap.timetable
+        : buildOfflineTimetable(roadmap.phases, Object.assign({}, savedPlan.context, {
+            studyDays: savedPlan.context.studyDays || getSelectedStudyDays().join(", ")
+        })).sessions;
+    const scheduleSection = document.createElement("section");
+    scheduleSection.className = "company-phase";
+    const scheduleTitle = document.createElement("h2");
+    scheduleTitle.textContent = "Detailed weekly timetable";
+    const scheduleIntro = document.createElement("p");
+    const sessionMinutes = Number(savedPlan.context.sessionMinutes) ||
+        (Number(savedPlan.context.studyHoursPerDay) || 1) * 60;
+    const studyTimes = savedPlan.context.sessionTimes || {};
+    const selectedDayNames = (savedPlan.context.studyDays || "")
+        .split(",").map(function (day) { return day.trim(); }).filter(Boolean);
+    const dailyStartTimes = selectedDayNames.map(function (day) {
+        return day + ": " + (studyTimes[day] || savedPlan.context.preferredStudyTime || "Flexible");
+    });
+    scheduleIntro.textContent =
+        "Each session is " + sessionMinutes + " minutes, shown as 30-minute learning blocks. " +
+        (dailyStartTimes.length
+            ? "Your selected start times: " + dailyStartTimes.join("; ") + "."
+            : "Choose the start time for each selected study day.");
+    const weeklyPlans = document.createElement("div");
+    weeklyPlans.className = "weekly-plans";
+    const weekNumbers = Array.from(new Set(timetable.map(function (entry) {
+        return entry.week;
+    })));
+    weekNumbers.forEach(function (weekNumber, weekIndex) {
+        const weekSessions = timetable.filter(function (entry) {
+            return entry.week === weekNumber;
+        });
+        const weekDetails = document.createElement("details");
+        weekDetails.className = "weekly-plan";
+        weekDetails.open = weekIndex === 0;
+        const weekSummary = document.createElement("summary");
+        weekSummary.textContent = "Week " + weekNumber + " · " +
+            (weekSessions.length * 30 / 60) + " study hours";
+        const tableWrap = document.createElement("div");
+        tableWrap.className = "weekly-schedule-wrap";
+        const schedule = document.createElement("table");
+        schedule.className = "weekly-schedule";
+        const scheduleHead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+        ["Day", "Time", "Length", "Topic and skill", "Learning focus", "Practice / result"].forEach(function (label) {
+            const heading = document.createElement("th");
+            heading.scope = "col";
+            heading.textContent = label;
+            headerRow.appendChild(heading);
+        });
+        scheduleHead.appendChild(headerRow);
+        const scheduleBody = document.createElement("tbody");
+        weekSessions.forEach(function (entry) {
+            const row = document.createElement("tr");
+            const time = entry.startTime === "Flexible"
+                ? "Flexible · block " + entry.slotNumber
+                : entry.startTime + "–" + entry.endTime;
+            const values = [
+                entry.day,
+                time,
+                "30 minutes",
+                entry.topic,
+                entry.focus,
+                entry.practice
+            ];
+            values.forEach(function (value, index) {
+                const cell = document.createElement("td");
+                if (index === 3) {
+                    const topic = document.createElement("strong");
+                    topic.textContent = value;
+                    const phase = document.createElement("span");
+                    phase.textContent = entry.phase + " · " + entry.skill;
+                    cell.append(topic, phase);
+                } else {
+                    cell.textContent = value;
+                }
+                row.appendChild(cell);
+            });
+            scheduleBody.appendChild(row);
+        });
+        schedule.append(scheduleHead, scheduleBody);
+        tableWrap.appendChild(schedule);
+        weekDetails.append(weekSummary, tableWrap);
+        weeklyPlans.appendChild(weekDetails);
+    });
+    scheduleSection.append(scheduleTitle, scheduleIntro, weeklyPlans);
+    roadmapContainer.appendChild(scheduleSection);
+    const assessmentContainer = document.createElement("div");
+    roadmapContainer.appendChild(assessmentContainer);
+    updateProgress(allTopics, completed);
+    renderFinalAssessment(savedPlan, allTopics, assessmentContainer);
+}
+
+async function generateRoadmap() {
+    const studyDays = getSelectedStudyDays();
+    const context = {
+        interest: interestInput.value.trim(),
+        targetCompany: companyInput.value.trim(),
+        targetRole: roleInput.value.trim(),
+        studyDays: studyDays.join(", "),
+        sessionMinutes: sessionMinutesInput.value,
+        sessionTimes: getStudyTimes(),
+        preparationDays: Number(preparationDaysInput.value),
+        targetCompletionDate: targetCompletionDateInput.value,
+        remindersEnabled: studyReminderInput.checked,
+        completedSkills: getCompletedSkillTitles().join(", ")
+    };
+    if (!context.targetCompany) {
+        setStatus("Choose or enter your dream company first.", "error");
+        companyInput.focus();
+        return;
+    }
+    if (!context.targetRole) {
+        setStatus("Enter the role you want to pursue so the roadmap can focus on the right skills.", "error");
+        roleInput.focus();
+        return;
+    }
+    if (!context.preparationDays || context.preparationDays < 7) {
+        setStatus("Set a preparation duration of at least 7 days.", "error");
+        preparationDaysInput.focus();
+        return;
+    }
+    if (!context.targetCompletionDate) {
+        setStatus("Set a target completion date.", "error");
+        targetCompletionDateInput.focus();
+        return;
+    }
+    if (!studyDays.length) {
+        setStatus("Choose at least one study day for your timetable.", "error");
+        document.querySelector('input[name="studyDay"]').focus();
+        return;
+    }
+    const missingTime = studyDays.find(function (day) {
+        return !context.sessionTimes[day];
+    });
+    if (missingTime) {
+        setStatus("Choose a start time for your " + missingTime + " session.", "error");
+        const timeInput = studyTimesContainer.querySelector(
+            'input[data-study-day="' + missingTime + '"]'
+        );
+        if (timeInput) {
+            timeInput.focus();
+        }
+        return;
+    }
+    if (!["30", "60", "90", "120", "180", "240", "300", "360"].includes(context.sessionMinutes)) {
+        setStatus("Choose valid daily study hours.", "error");
+        sessionMinutesInput.focus();
+        return;
+    }
+    if (context.remindersEnabled &&
+        typeof window.Notification === "function" &&
+        window.Notification.permission === "default") {
+        try {
+            await window.Notification.requestPermission();
+        } catch (error) {
+            console.warn("Browser notification permission was not granted:", error);
+        }
+    }
+    generateButton.disabled = true;
+    setStatus("Building your offline roadmap and timetable…");
+    try {
+        const result = {
+            roadmap: buildOfflineRoadmap(context)
+        };
+        if (!result || !isValidRoadmap(result.roadmap)) {
+            throw new Error("The offline roadmap could not be built from these preferences.");
+        }
+        const trackKey = getTrackKey(context);
+        if (!profile.generatedCompanyRoadmaps ||
+            typeof profile.generatedCompanyRoadmaps !== "object" ||
+            Array.isArray(profile.generatedCompanyRoadmaps)) {
+            profile.generatedCompanyRoadmaps = {};
+        }
+        const previousPlan = profile.generatedCompanyRoadmaps[trackKey];
+        const previousActiveTrack = profile.activeCompanyRoadmap;
+        const previousDreamCompany = profile.dreamCompany;
+        const previousStudyPreferences = profile.roadmapStudyPreferences;
+        const sameRoadmap = previousPlan &&
+            previousPlan.roadmap &&
+            Array.isArray(previousPlan.roadmap.phases) &&
+            JSON.stringify(previousPlan.roadmap.phases) ===
+                JSON.stringify(result.roadmap.phases);
+        const savedPlan = {
+            context: context,
+            roadmap: result.roadmap,
+            completed: sameRoadmap && Array.isArray(previousPlan.completed)
+                ? previousPlan.completed
+                : result.roadmap.completed,
+            assessment: sameRoadmap && previousPlan.assessment
+                ? previousPlan.assessment
+                : null,
+            createdAt: new Date().toISOString()
+        };
+        profile.generatedCompanyRoadmaps[trackKey] = savedPlan;
+        profile.activeCompanyRoadmap = trackKey;
+        profile.dreamCompany = context.targetCompany;
+        if (!Array.isArray(profile.dreamCompanies)) {
+            profile.dreamCompanies = [];
+        }
+        if (!profile.dreamCompanies.includes(context.targetCompany)) {
+            profile.dreamCompanies.push(context.targetCompany);
+        }
+        profile.roadmapPreparation = {
+            durationDays: context.preparationDays,
+            targetDate: context.targetCompletionDate
+        };
+        profile.roadmapStudyPreferences = {
+            studyDays: studyDays,
+            sessionMinutes: context.sessionMinutes,
+            sessionTimes: context.sessionTimes,
+            remindersEnabled: context.remindersEnabled
+        };
+        try {
+            window.ASPIRAProfileStore.save(profile);
+        } catch (error) {
+            if (previousPlan) {
+                profile.generatedCompanyRoadmaps[trackKey] = previousPlan;
+            } else {
+                delete profile.generatedCompanyRoadmaps[trackKey];
+            }
+            profile.activeCompanyRoadmap = previousActiveTrack;
+            profile.dreamCompany = previousDreamCompany;
+            profile.roadmapStudyPreferences = previousStudyPreferences;
+            console.error("Unable to save generated roadmap:", error);
+            setStatus("The roadmap was generated, but could not be saved to your profile.", "error");
+            return;
+        }
+        renderRoadmap(savedPlan);
+        renderCareerAnalysis();
+        scheduleNextReminder(context);
+        updateReminderStatus(context);
+        const reminderMessage = context.remindersEnabled &&
+            (typeof window.Notification !== "function" || window.Notification.permission !== "granted")
+            ? " The timetable is saved, but browser notifications are unavailable or permission was not granted."
+            : "";
+        setStatus("Your role-based roadmap and timetable were saved. Check off each learning topic to update your progress; verify current requirements in company job listings." + reminderMessage, "success");
+    } catch (error) {
+        console.error("Unable to generate or save offline roadmap:", error);
+        setStatus(error.message || "Could not generate the roadmap. Please try again.", "error");
+    } finally {
+        generateButton.disabled = false;
+    }
+}
+
+function restoreRoadmap() {
+    const roadmaps = profile.generatedCompanyRoadmaps;
+    const trackKey = profile.activeCompanyRoadmap;
+    const savedPlan = roadmaps && trackKey && roadmaps[trackKey];
+    if (savedPlan && savedPlan.context && typeof savedPlan.context === "object") {
+        interestInput.value = "";
+        companyInput.value = savedPlan.context.targetCompany || savedPlan.context.company || "";
+        roleInput.value = savedPlan.context.targetRole || savedPlan.context.role || "";
+        updateRoleSuggestions();
+        sessionMinutesInput.value = savedPlan.context.sessionMinutes ||
+            (Number(savedPlan.context.studyHoursPerDay || 1) * 60);
+        studyReminderInput.checked = savedPlan.context.remindersEnabled === true;
+        const savedDays = (savedPlan.context.studyDays || "Monday, Tuesday, Wednesday, Thursday, Friday")
+            .split(",")
+            .map(function (day) { return day.trim(); });
+        document.querySelectorAll('input[name="studyDay"]').forEach(function (input) {
+            input.checked = savedDays.includes(input.value);
+        });
+        const savedTimes = Object.assign({}, savedPlan.context.sessionTimes || {});
+        if (savedPlan.context.preferredStudyTime && savedPlan.context.preferredStudyTime !== "Flexible") {
+            savedDays.forEach(function (day) {
+                if (!savedTimes[day]) {
+                    savedTimes[day] = savedPlan.context.preferredStudyTime;
+                }
+            });
+        }
+        renderStudyTimes(savedTimes);
+        scheduleNextReminder(savedPlan.context);
+        updateReminderStatus(savedPlan.context);
+        if (isValidRoadmap(savedPlan.roadmap)) {
+            renderRoadmap(savedPlan);
+            return;
+        }
+    }
+
+    progressLabel.textContent = "0%";
+    progressFill.style.width = "0%";
+    progressTrack.setAttribute("aria-valuenow", "0");
+
+    const params = new URLSearchParams(window.location.search);
+    const studyPreferences = profile.roadmapStudyPreferences || {};
+    interestInput.value = params.get("interest") || "";
+    companyInput.value = params.get("targetCompany") || profile.dreamCompany || "";
+    roleInput.value = params.get("targetRole") || "";
+    updateRoleSuggestions();
+    sessionMinutesInput.value = params.get("sessionMinutes") ||
+        studyPreferences.sessionMinutes ||
+        (Number(studyPreferences.studyHoursPerDay || 1) * 60);
+    studyReminderInput.checked = studyPreferences.remindersEnabled === true;
+    const savedDaysValue = params.get("studyDays") || studyPreferences.studyDays || [];
+    const savedDays = (Array.isArray(savedDaysValue)
+        ? savedDaysValue
+        : savedDaysValue.toString().split(",")).map(function (day) { return day.trim(); });
+    document.querySelectorAll('input[name="studyDay"]').forEach(function (input) {
+        input.checked = savedDays.includes(input.value);
+    });
+    renderStudyTimes(studyPreferences.sessionTimes || {});
+    updateReminderStatus({ remindersEnabled: studyReminderInput.checked });
+    scheduleNextReminder({
+        remindersEnabled: studyReminderInput.checked,
+        studyDays: Array.isArray(savedDays) ? savedDays.join(", ") : "",
+        sessionTimes: studyPreferences.sessionTimes || {},
+        targetCompany: profile.dreamCompany || "",
+        targetRole: roleInput.value
+    });
+}
+
+companyInput.addEventListener("input", updateRoleSuggestions);
+companyInput.addEventListener("change", updateRoleSuggestions);
+companySearchInput.addEventListener("input", renderCompanyDirectory);
+roleSearchInput.addEventListener("input", renderRoleDirectory);
+document.getElementById("generateCareerRoadmap").addEventListener("click", function () {
+    if (!selectedCareerCompany || !selectedCareerRole) {
+        setStatus("Select both a company and role before generating your roadmap.", "error");
+        return;
+    }
+    document.querySelectorAll('input[name="studyDay"]').forEach(function (input) {
+        input.checked = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].includes(input.value);
+    });
+    renderStudyTimes();
+    studyTimesContainer.querySelectorAll("input[data-study-day]").forEach(function (input) {
+        input.value = "18:00";
+    });
+    sessionMinutesInput.value = "60";
+    if (!preparationDaysInput.value) preparationDaysInput.value = "90";
+    if (!targetCompletionDateInput.value) {
+        targetCompletionDateInput.value = toDateInputValue(
+            new Date(Date.now() + (Number(preparationDaysInput.value) * 86400000))
+        );
+    }
+    generateRoadmap();
+});
+document.getElementById("changeCareerGoal").addEventListener("click", function () {
+    selectedCareerRole = "";
+    roleInput.value = "";
+    analysisElement.hidden = true;
+    roleStepElement.hidden = true;
+    companySearchInput.focus();
+    document.getElementById("companyStep").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+document.querySelectorAll('input[name="studyDay"]').forEach(function (input) {
+    input.addEventListener("change", function () {
+        renderStudyTimes();
+    });
+});
+generateButton.addEventListener("click", generateRoadmap);
+restoreRoadmap();
+renderCompanyDirectory();
+const initialCareerCompany = profile.dreamCompany || companyInput.value;
+const initialCareerRole = profile.dreamRole ||
+    (profile.generatedCompanyRoadmaps && profile.activeCompanyRoadmap &&
+        profile.generatedCompanyRoadmaps[profile.activeCompanyRoadmap] &&
+        profile.generatedCompanyRoadmaps[profile.activeCompanyRoadmap].context &&
+        (profile.generatedCompanyRoadmaps[profile.activeCompanyRoadmap].context.targetRole ||
+            profile.generatedCompanyRoadmaps[profile.activeCompanyRoadmap].context.role)) ||
+    roleInput.value;
+if (companyDirectory.some(function (entry) {
+    return entry[0].toLowerCase() === String(initialCareerCompany || "").toLowerCase();
+})) {
+    chooseCareerCompany(companyDirectory.find(function (entry) {
+        return entry[0].toLowerCase() === String(initialCareerCompany).toLowerCase();
+    })[0]);
+    if (initialCareerRole) chooseCareerRole(initialCareerRole);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | ASPIRA</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <style>
+        .page-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header .primary-btn {
+            flex: 0 0 auto;
+            margin-left: auto;
+        }
+
+        .page-header p {
+            opacity: .6;
+        }
+
+        .primary-btn {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 11px;
+            color: white;
+            background: linear-gradient(135deg,#4b2cff,#2378ff);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .project-form {
+            display: none;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.08);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field {
+            margin-bottom: 5px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            opacity: .7;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,.1);
+            background: rgba(255,255,255,.05);
+            color: white;
+            font-family: inherit;
+        }
+
+        .field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .save-btn {
+            margin-top: 20px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #4b2cff;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 20px;
+        }
+
+        .project-card {
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.08);
+        }
+
+        .project-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(75,44,255,.18);
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .project-card h3 {
+            margin: 0 0 8px;
+        }
+
+        .description {
+            opacity: .65;
+            line-height: 1.6;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 17px 0;
+        }
+
+        .tech {
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.07);
+            font-size: 12px;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .github-btn {
+            padding: 9px 14px;
+            border-radius: 9px;
+            background: rgba(75,44,255,.18);
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .delete-btn {
+            padding: 9px 14px;
+            border-radius: 9px;
+            border: none;
+            background: rgba(255,70,70,.1);
+            color: #ff7777;
+            cursor: pointer;
+        }
+
+        .empty {
+            padding: 60px;
+            text-align: center;
+            opacity: .6;
+            border: 1px dashed rgba(255,255,255,.15);
+            border-radius: 18px;
+        }
+
+        @media(max-width:800px) {
+            .projects-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .page-header .primary-btn {
+                align-self: flex-end;
+                margin-left: 0;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="aspira.css">
+</head>
+
+<body>
+
+<div class="app-page">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">ASPIRA</div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="skills.html">Skills</a>
+            <a href="certifications.html">Certifications</a>
+            <a class="active" href="projects.html">Projects</a>
+            <a href="activities.html">Activities</a>
+            <a href="interests.html">Interests</a>
+            <a href="Carrer-goals.html">Career Goal</a>
+            <a href="company-roadmaps.html">Company Roadmaps</a>
+            <a href="progress.html">Progress</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+    </aside>
+
+    <main class="app-main">
+
+        <div class="page-container">
+
+            <div class="page-header">
+                <div>
+                    <h1>My Projects</h1>
+                    <p>Showcase the problems you solved and the things you built.</p>
+                </div>
+
+                <button class="primary-btn" onclick="toggleForm()">
+                    + Add Project
+                </button>
+            </div>
+
+            <div class="project-form" id="projectForm">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Project Name</label>
+                        <input id="projectName"
+                               placeholder="e.g. AI FoodBridge">
+                    </div>
+
+                    <div class="field">
+                        <label>Technologies</label>
+                        <input id="projectTech"
+                               placeholder="Python, HTML, JavaScript">
+                    </div>
+
+                    <div class="field">
+                        <label>Project Category</label>
+                        <select id="projectCategory">
+                            <option>Web Development</option>
+                            <option>Artificial Intelligence</option>
+                            <option>Data Science</option>
+                            <option>Mobile App</option>
+                            <option>Cloud Computing</option>
+                            <option>Cybersecurity</option>
+                            <option>AR/VR</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Completion Date</label>
+                        <input type="date" id="projectDate">
+                    </div>
+
+                    <div class="field full">
+                        <label>Problem Statement</label>
+                        <textarea id="projectProblem"
+                                  placeholder="What real-world problem does this project solve?"></textarea>
+                    </div>
+
+                    <div class="field full">
+                        <label>Project Description</label>
+                        <textarea id="projectDescription"
+                                  placeholder="Explain what you built and how it works."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label>Your Contribution</label>
+                        <input id="projectContribution"
+                               placeholder="e.g. Frontend development">
+                    </div>
+
+                    <div class="field">
+                        <label>GitHub Repository URL</label>
+                        <input type="url" id="projectLink" placeholder="https://github.com/...">
+                    </div>
+
+                    <div class="field">
+                        <label>Live Project URL</label>
+                        <input type="url" id="projectLiveLink" placeholder="https://your-project.example.com">
+                    </div>
+
+                    <div class="field full">
+                        <label>Project Thumbnail (optional)</label>
+                        <input type="file" id="projectImage" accept="image/*">
+                    </div>
+
+                </div>
+
+                <button class="save-btn" onclick="addProject()">
+                    Save Project
+                </button>
+
+            </div>
+
+            <div class="projects-grid" id="projectsGrid"></div>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="app-shell.js"></script>
+<script>
+
+let data = window.ASPIRAProfileStore.load();
+
+if (!Array.isArray(data.projects)) {
+    data.projects = [];
+}
+
+function saveData() {
+    window.ASPIRAProfileStore.save(data);
+}
+
+function toggleForm() {
+    const form = document.getElementById("projectForm");
+
+    form.style.display =
+        form.style.display === "block"
+        ? "none"
+        : "block";
+}
+
+let editingProjectIndex = -1;
+
+function addProject() {
+
+    const name =
+        document.getElementById("projectName").value.trim();
+
+    const tech =
+        document.getElementById("projectTech").value.trim();
+
+    const problem =
+        document.getElementById("projectProblem").value.trim();
+
+    const description =
+        document.getElementById("projectDescription").value.trim();
+
+    const contribution =
+        document.getElementById("projectContribution").value.trim();
+
+    const link =
+        document.getElementById("projectLink").value.trim();
+    const liveLink =
+        document.getElementById("projectLiveLink").value.trim();
+    const category =
+        document.getElementById("projectCategory").value;
+    const completionDate =
+        document.getElementById("projectDate").value;
+    const imageFile =
+        document.getElementById("projectImage").files[0];
+
+    if (!name || !problem) {
+        alert("Please enter project name and problem statement.");
+        return;
+    }
+
+    const project = {
+        name,
+        technologies: tech
+            ? tech.split(",").map(x => x.trim())
+            : [],
+        problem,
+        description,
+        contribution,
+        link,
+        liveLink,
+        category,
+        completionDate,
+        image: editingProjectIndex >= 0
+            ? data.projects[editingProjectIndex].image || ""
+            : ""
+    };
+
+    const saveProject = function () {
+        if (editingProjectIndex >= 0) {
+            data.projects[editingProjectIndex] = project;
+        } else {
+            data.projects.push(project);
+        }
+        try {
+            saveData();
+            resetProjectForm();
+            renderProjects();
+        } catch (error) {
+            console.error("Unable to save project:", error);
+            alert("Unable to save this project. Please try again.");
+        }
+    };
+
+    if (imageFile) {
+        if (imageFile.size > 2 * 1024 * 1024) {
+            alert("The project image must be 2 MB or smaller.");
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+            project.image = typeof reader.result === "string" ? reader.result : "";
+            saveProject();
+        };
+        reader.onerror = function () {
+            alert("Unable to read the project image.");
+        };
+        reader.readAsDataURL(imageFile);
+    } else {
+        saveProject();
+    }
+}
+
+function resetProjectForm() {
+    editingProjectIndex = -1;
+    ["projectName", "projectTech", "projectProblem", "projectDescription",
+        "projectContribution", "projectLink", "projectLiveLink", "projectDate"].forEach(function (id) {
+        document.getElementById(id).value = "";
+    });
+    document.getElementById("projectCategory").selectedIndex = 0;
+    document.getElementById("projectImage").value = "";
+    document.querySelector("#projectForm .save-btn").textContent = "Save Project";
+}
+
+function editProject(index) {
+    const project = data.projects[index];
+    if (!project) return;
+    editingProjectIndex = index;
+    document.getElementById("projectName").value = project.name || "";
+    document.getElementById("projectTech").value = (project.technologies || []).join(", ");
+    document.getElementById("projectProblem").value = project.problem || "";
+    document.getElementById("projectDescription").value = project.description || "";
+    document.getElementById("projectContribution").value = project.contribution || "";
+    document.getElementById("projectLink").value = project.link || "";
+    document.getElementById("projectLiveLink").value = project.liveLink || "";
+    document.getElementById("projectDate").value = project.completionDate || "";
+    document.getElementById("projectCategory").value = project.category || "Other";
+    document.querySelector("#projectForm .save-btn").textContent = "Update Project";
+    document.getElementById("projectForm").style.display = "block";
+}
+
+function deleteProject(index) {
+
+    if (confirm("Remove this project?")) {
+        data.projects.splice(index, 1);
+        saveData();
+        renderProjects();
+    }
+}
+
+function renderProjects() {
+
+    const grid = document.getElementById("projectsGrid");
+
+    if (data.projects.length === 0) {
+
+        grid.innerHTML = `
+            <div class="empty">
+                <h3>No projects added yet</h3>
+                <p>
+                    Add projects to show your practical experience.
+                </p>
+            </div>
+        `;
+
+        return;
+    }
+
+    grid.innerHTML = data.projects.map((project,index) => {
+
+        const technologies =
+            project.technologies || [];
+
+        return `
+            <div class="project-card">
+
+                ${project.image
+                    ? `<img src="${escapeAttribute(project.image)}" alt="${escapeHTML(project.name)} thumbnail" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:10px;">`
+                    : `<div class="project-icon">🚀</div>`}
+
+                <h3>
+                    ${escapeHTML(project.name)}
+                </h3>
+                ${project.category ? `<p class="description"><strong>${escapeHTML(project.category)}</strong>${project.completionDate ? " · " + escapeHTML(new Date(project.completionDate).toLocaleDateString()) : ""}</p>` : ""}
+
+                <p class="description">
+                    ${escapeHTML(project.description || project.problem)}
+                </p>
+
+                <div class="tech-list">
+                    ${
+                        technologies.map(tech =>
+                            `<span class="tech">
+                                ${escapeHTML(tech)}
+                            </span>`
+                        ).join("")
+                    }
+                </div>
+
+                ${
+                    project.contribution
+                    ?
+                    `<p>
+                        <strong>Contribution:</strong>
+                        ${escapeHTML(project.contribution)}
+                    </p>`
+                    : ""
+                }
+
+                <div class="project-actions">
+
+                    ${project.liveLink
+                        ? `<a class="github-btn" href="${escapeAttribute(project.liveLink)}" target="_blank" rel="noopener">View Live</a>`
+                        : ""}
+
+                    ${
+                        project.link
+                        ?
+                        `<a
+                            class="github-btn"
+                            href="${escapeAttribute(project.link)}"
+                            target="_blank"
+                            rel="noopener">
+                            GitHub
+                        </a>`
+                        : ""
+                    }
+
+                    <button
+                        class="delete-btn"
+                        onclick="editProject(${index})">
+                        Edit
+                    </button>
+
+                    <button
+                        class="delete-btn"
+                        onclick="deleteProject(${index})">
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+}
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+}
+
+function escapeAttribute(value) {
+
+    return String(value)
+        .replace(/"/g,"%22")
+        .replace(/</g,"%3C")
+        .replace(/>/g,"%3E");
+}
+
+renderProjects();
+
+</script>
+
+</body>
+</html>

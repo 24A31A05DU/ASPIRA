@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses | ASPIRA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="aspira.css">
+    <style>
+        .courses-page {
+            max-width: 1500px;
+        }
+
+        .courses-hero {
+            margin-bottom: 24px;
+            padding: clamp(24px, 4vw, 38px);
+            border: 1px solid #dedffd;
+            border-radius: 22px;
+            background: linear-gradient(120deg, #eff1ff, #f8f4ff 65%, #f1edff);
+        }
+
+        .courses-hero .eyebrow {
+            color: #5b58c7;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .12em;
+        }
+
+        .courses-hero h1 {
+            margin-top: 7px;
+            font-size: clamp(1.9rem, 4vw, 2.5rem);
+            letter-spacing: -.05em;
+        }
+
+        .courses-hero p {
+            max-width: 700px;
+            margin-top: 9px;
+            color: #606b84;
+            line-height: 1.65;
+        }
+
+        .course-nav-links,
+        .course-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .course-nav-links a {
+            color: #514bd0;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .course-status-group {
+            margin-top: 26px;
+        }
+
+        .course-status-group h2 {
+            font-size: 19px;
+        }
+
+        .course-status-group > p {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .course-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+            gap: 15px;
+            margin-top: 13px;
+        }
+
+        .course-card,
+        .course-empty,
+        .course-view,
+        .course-module,
+        .skill-review {
+            padding: clamp(18px, 3vw, 24px);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .course-card h3 {
+            margin-top: 10px;
+            font-size: 17px;
+        }
+
+        .course-card p,
+        .course-empty {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .course-card .course-card-meta {
+            margin-top: 9px;
+            color: #514bd0;
+            font-weight: 700;
+        }
+
+        .course-progress-track {
+            height: 8px;
+            margin-top: 13px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #eeeff8;
+        }
+
+        .course-progress-track span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #5862df, #9a65e8);
+        }
+
+        .course-button {
+            min-height: 40px;
+            padding: 9px 14px;
+            border: 0;
+            border-radius: 10px;
+            color: #fff;
+            background: linear-gradient(120deg, #4a56d8, #8159e9);
+            font: inherit;
+            font-size: 13px;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        .course-button.secondary {
+            color: #4c51b8;
+            background: #eff0ff;
+        }
+
+        .course-button:disabled {
+            cursor: not-allowed;
+            opacity: .55;
+        }
+
+        .course-view {
+            margin-top: 18px;
+        }
+
+        .course-view[hidden],
+        .course-dashboard[hidden],
+        .skill-review[hidden] {
+            display: none;
+        }
+
+        .course-view-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .course-view-header h2 {
+            margin-top: 8px;
+            font-size: clamp(1.35rem, 3vw, 1.8rem);
+        }
+
+        .course-view-header p {
+            max-width: 720px;
+            margin-top: 8px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .course-view-meta {
+            margin-top: 12px;
+            color: #514bd0;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .course-progress-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 18px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .course-progress-summary strong {
+            color: #514bd0;
+            font-size: 20px;
+        }
+
+        .course-objectives {
+            margin: 18px 0;
+            padding: 17px;
+            border-radius: 13px;
+            background: #f7f7ff;
+        }
+
+        .course-objectives h3 {
+            font-size: 15px;
+        }
+
+        .course-objectives ul {
+            margin: 9px 0 0;
+            padding-left: 20px;
+            color: #59647e;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .course-modules {
+            display: grid;
+            gap: 14px;
+        }
+
+        .learning-workspace {
+            display: grid;
+            grid-template-columns: minmax(195px, 225px) minmax(205px, 245px) minmax(0, 1fr);
+            align-items: start;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .learning-sidebar,
+        .lesson-column,
+        .course-completion-summary {
+            min-width: 0;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .learning-sidebar {
+            position: sticky;
+            top: 16px;
+            max-height: calc(100vh - 32px);
+            overflow: auto;
+        }
+
+        .learning-sidebar summary {
+            padding: 15px;
+            color: #343e86;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            list-style-position: inside;
+        }
+
+        .learning-nav {
+            display: grid;
+            gap: 5px;
+            padding: 0 9px 10px;
+        }
+
+        .learning-nav-item {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            color: #48556d;
+            background: transparent;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .learning-nav-item:hover,
+        .learning-nav-item.is-active {
+            border-color: #e0defb;
+            color: #3e429c;
+            background: #f3f2ff;
+        }
+
+        .learning-nav-item:disabled {
+            color: #8b93a5;
+            cursor: not-allowed;
+            opacity: .7;
+        }
+
+        .module-nav-item {
+            display: grid;
+            grid-template-columns: 28px minmax(0, 1fr);
+            gap: 8px;
+            align-items: start;
+        }
+
+        .module-nav-number {
+            display: grid;
+            width: 26px;
+            height: 26px;
+            place-items: center;
+            border-radius: 8px;
+            color: #514bd0;
+            background: #eeedff;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .module-nav-title {
+            display: block;
+            font-size: 12px;
+            font-weight: 750;
+            line-height: 1.4;
+        }
+
+        .module-nav-state,
+        .topic-nav-state {
+            display: block;
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 10px;
+        }
+
+        .module-nav-progress {
+            height: 5px;
+            margin-top: 7px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #ececf4;
+        }
+
+        .module-nav-progress span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #5862df, #9a65e8);
+        }
+
+        .topic-nav-item {
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        .topic-nav-number {
+            margin-right: 5px;
+            color: #514bd0;
+            font-weight: 800;
+        }
+
+        .lesson-column {
+            padding: clamp(16px, 2.4vw, 25px);
+        }
+
+        .lesson-content {
+            min-height: 240px;
+        }
+
+        .lesson-kicker {
+            margin-bottom: 7px;
+            color: #6861c5;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .lesson-content h3 {
+            margin: 0;
+            color: #27349e;
+            font-size: clamp(19px, 2.5vw, 25px);
+        }
+
+        .lesson-section {
+            margin-top: 19px;
+        }
+
+        .lesson-section h4 {
+            color: #343e86;
+            font-size: 14px;
+        }
+
+        .lesson-section p {
+            margin-top: 7px;
+            color: #526078;
+            font-size: 13px;
+            line-height: 1.75;
+            white-space: pre-line;
+        }
+
+        .lesson-code {
+            margin-top: 10px;
+            overflow-x: auto;
+            padding: 14px;
+            border: 1px solid #e4e3fb;
+            border-radius: 11px;
+            color: #302f58;
+            background: #f6f5ff;
+            font: 12px/1.65 Consolas, "Courier New", monospace;
+            white-space: pre;
+        }
+
+        .code-practice-editor {
+            display: block;
+            width: 100%;
+            min-height: 170px;
+            margin-top: 10px;
+            padding: 13px;
+            border: 1px solid #e4e3fb;
+            border-radius: 11px;
+            color: #302f58;
+            background: #f6f5ff;
+            font: 12px/1.65 Consolas, "Courier New", monospace;
+            resize: vertical;
+        }
+
+        .code-runner {
+            margin-top: 15px;
+            padding: 14px;
+            border: 1px solid #e4e3fb;
+            border-radius: 12px;
+            background: #fbfaff;
+        }
+
+        .code-runner h5 {
+            margin: 0;
+            color: #343e86;
+            font-size: 13px;
+        }
+
+        .code-runner-output {
+            min-height: 42px;
+            margin-top: 10px;
+            padding: 10px;
+            overflow-x: auto;
+            border-radius: 9px;
+            color: #e8eaf6;
+            background: #25283a;
+            font: 12px/1.6 Consolas, "Courier New", monospace;
+            white-space: pre-wrap;
+        }
+
+        .code-runner-status {
+            margin-top: 8px;
+            color: var(--text-secondary);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .code-runner-note {
+            margin-top: 7px;
+            color: var(--text-secondary);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .lesson-assessment {
+            margin-top: 20px;
+            padding: 16px;
+            border: 1px solid #e0defb;
+            border-radius: 13px;
+            background: #fbfaff;
+        }
+
+        .lesson-assessment h4 {
+            color: #343e86;
+            font-size: 15px;
+        }
+
+        .lesson-assessment > p {
+            margin-top: 7px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .lesson-assessment form {
+            margin-top: 13px;
+        }
+
+        .lesson-assessment .course-button {
+            margin-top: 14px;
+        }
+
+        .lesson-step-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .lesson-step-navigation .course-button {
+            flex: 1;
+        }
+
+        .lesson-read-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin-top: 16px;
+            color: #343e86;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .lesson-read-label input {
+            margin-top: 3px;
+            accent-color: #4a56d8;
+        }
+
+        .quiz-result {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 10px;
+            color: #375d49;
+            background: #f0f7f2;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .quiz-result.is-failed {
+            color: #7a4d28;
+            background: #fff8ee;
+        }
+
+        .quiz-review {
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #e2e8e4;
+            border-radius: 9px;
+            background: #fff;
+        }
+
+        .quiz-review li {
+            margin: 8px 0 0 18px;
+        }
+
+        .module-completion-summary,
+        .course-completion-summary {
+            margin-top: 15px;
+            padding: 16px;
+            border: 1px solid #d5eadc;
+            border-radius: 13px;
+            background: #f4fbf7;
+        }
+
+        .module-completion-summary h4,
+        .course-completion-summary h3 {
+            color: #16794c;
+        }
+
+        .module-completion-summary p,
+        .course-completion-summary p {
+            margin-top: 7px;
+            color: #526078;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .course-completion-summary[hidden] {
+            display: none;
+        }
+
+        .course-module {
+            padding: 0;
+            overflow: hidden;
+            box-shadow: none;
+        }
+
+        .course-module-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 17px 19px;
+            background: #f7f7ff;
+        }
+
+        .course-module-header h3 {
+            font-size: 16px;
+        }
+
+        .course-module-header p {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .course-module-state {
+            flex: 0 0 auto;
+            padding: 5px 8px;
+            border-radius: 99px;
+            color: #5c5b88;
+            background: #ececff;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .course-module-state.is-complete {
+            color: #16794c;
+            background: #eaf7ef;
+        }
+
+        .course-topic {
+            margin: 15px;
+            padding: 17px;
+            border: 1px solid #e6e8f2;
+            border-radius: 13px;
+        }
+
+        .course-topic h4 {
+            color: #27349e;
+            font-size: 15px;
+        }
+
+        .course-topic p {
+            margin-top: 9px;
+            color: #526078;
+            font-size: 13px;
+            line-height: 1.75;
+            white-space: pre-line;
+        }
+
+        .course-topic .topic-label {
+            color: #343e86;
+            font-weight: 750;
+        }
+
+        .topic-complete-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin-top: 13px;
+            color: #343e86;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .topic-complete-label input {
+            margin-top: 3px;
+            accent-color: #4a56d8;
+        }
+
+        .course-locked {
+            padding: 17px 19px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .module-quiz {
+            margin: 15px;
+            padding: 17px;
+            border: 1px solid #dfe1fb;
+            border-radius: 13px;
+            background: #fbfbff;
+        }
+
+        .module-quiz h4 {
+            color: #343e86;
+            font-size: 15px;
+        }
+
+        .module-quiz > p {
+            margin-top: 6px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .quiz-question {
+            margin-top: 13px;
+            padding: 13px;
+            border: 1px solid #e5e7f1;
+            border-radius: 11px;
+        }
+
+        .quiz-question legend {
+            padding: 0 4px;
+            color: #343e86;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .quiz-question label {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 9px;
+            color: #58647c;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .quiz-question input {
+            margin-top: 2px;
+            accent-color: #4a56d8;
+        }
+
+        .quiz-feedback {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #f0f7f2;
+            color: #375d49;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .quiz-feedback.is-failed {
+            color: #7a4d28;
+            background: #fff8ee;
+        }
+
+        .quiz-feedback li {
+            margin-top: 6px;
+        }
+
+        .skill-review {
+            margin-top: 20px;
+            border-color: #d3eadc;
+            background: linear-gradient(120deg, #f4fbf7, #fff);
+        }
+
+        .skill-review h3 {
+            color: #16794c;
+            font-size: 17px;
+        }
+
+        .skill-review > p {
+            margin-top: 7px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .skill-review-list {
+            display: grid;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .skill-review-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 10px 12px;
+            border: 1px solid #e1eee5;
+            border-radius: 10px;
+            background: #fff;
+            color: #43566b;
+            font-size: 13px;
+        }
+
+        .skill-review-item input {
+            margin-top: 3px;
+            accent-color: #258052;
+        }
+
+        .skill-review-status,
+        .course-status {
+            min-height: 1.5em;
+            margin-top: 12px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        @media (max-width: 680px) {
+            .course-view-header {
+                flex-direction: column;
+            }
+
+            .course-view-header > .course-button {
+                width: 100%;
+            }
+
+            .course-module-header {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 1080px) {
+            .learning-workspace {
+                grid-template-columns: minmax(165px, 205px) minmax(185px, 220px) minmax(0, 1fr);
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .learning-workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .learning-sidebar {
+                position: static;
+                max-height: none;
+                overflow: visible;
+            }
+
+            .learning-sidebar:not([open]) .learning-nav {
+                display: none;
+            }
+
+            .learning-sidebar summary {
+                padding: 13px 15px;
+            }
+
+            .lesson-step-navigation {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-page">
+    <aside class="sidebar">
+        <nav class="sidebar-nav" aria-label="Main navigation"></nav>
+    </aside>
+    <main class="app-main courses-page">
+        <header class="courses-hero">
+            <span class="eyebrow">LEARN WITH PURPOSE</span>
+            <h1 id="pageTitle">My Learning</h1>
+            <p id="pageIntro">Your enrolled courses, lesson progress and assessments are saved to your ASPIRA account.</p>
+            <div class="course-nav-links" id="courseNavigation">
+                <a href="interests.html">Explore courses</a>
+                <a href="courses.html">My Learning</a>
+            </div>
+        </header>
+
+        <section class="course-dashboard" id="courseDashboard" aria-label="Enrolled courses">
+            <section class="course-status-group" aria-labelledby="enrolledTitle">
+                <h2 id="enrolledTitle">Enrolled</h2>
+                <p>Courses you have enrolled in but have not started yet.</p>
+                <div class="course-card-grid" id="enrolledCourses"></div>
+            </section>
+            <section class="course-status-group" aria-labelledby="inProgressTitle">
+                <h2 id="inProgressTitle">In Progress</h2>
+                <p>Continue lessons and subtopic quizzes where you left off.</p>
+                <div class="course-card-grid" id="inProgressCourses"></div>
+            </section>
+            <section class="course-status-group" aria-labelledby="completedTitle">
+                <h2 id="completedTitle">Completed</h2>
+                <p>Review completed courses and their saved learning record.</p>
+                <div class="course-card-grid" id="completedCourses"></div>
+            </section>
+        </section>
+
+        <section class="course-view" id="courseView" aria-labelledby="courseTitle" hidden>
+            <div class="course-view-header">
+                <div>
+                    <span class="course-category" id="courseDomain"></span>
+                    <h2 id="courseTitle"></h2>
+                    <p id="courseDescription"></p>
+                </div>
+                <button class="course-button" id="courseEnrollButton" type="button" hidden>Enroll in course</button>
+            </div>
+            <p class="course-view-meta" id="coursePrerequisite"></p>
+            <div class="course-progress-summary">
+                <span id="courseProgressText"></span>
+                <strong id="courseProgressPercent">0%</strong>
+            </div>
+            <div class="course-progress-track" id="courseProgressTrack" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="courseProgressFill"></span>
+            </div>
+            <p class="course-view-meta" id="courseProgressDetail"></p>
+            <section class="course-objectives" aria-labelledby="courseObjectivesTitle">
+                <h3 id="courseObjectivesTitle">Learning objectives</h3>
+                <ul id="courseObjectives"></ul>
+            </section>
+            <div class="learning-workspace" id="learningWorkspace">
+                <details class="learning-sidebar" id="moduleSidebar" open>
+                    <summary id="moduleSidebarSummary">Course modules</summary>
+                    <nav class="learning-nav" id="moduleNavigation" aria-label="Course modules"></nav>
+                </details>
+                <details class="learning-sidebar" id="topicSidebar" open>
+                    <summary id="topicSidebarSummary">Subtopics</summary>
+                    <nav class="learning-nav" id="topicNavigation" aria-label="Module subtopics"></nav>
+                </details>
+                <div class="lesson-column">
+                    <div class="lesson-content" id="lessonContent" aria-live="polite"></div>
+                    <section class="lesson-assessment" id="moduleAssessment" aria-live="polite"></section>
+                    <div class="lesson-step-navigation">
+                        <button class="course-button secondary" type="button" id="previousTopicButton">Previous</button>
+                        <button class="course-button secondary" type="button" id="nextTopicButton">Next</button>
+                    </div>
+                    <p class="course-status" id="courseStatus" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+            <section class="course-completion-summary" id="courseCompletionSummary" hidden></section>
+            <section class="skill-review" id="skillReview" aria-labelledby="skillReviewTitle" hidden>
+                <h3 id="skillReviewTitle">Review concepts for your Skills portfolio</h3>
+                <p>Choose the concepts you are ready to add. Only completed course topics are included, and matching skills or topics will not be duplicated.</p>
+                <div class="skill-review-list" id="skillReviewList"></div>
+                <p class="skill-review-status" id="skillReviewStatus" role="status" aria-live="polite"></p>
+                <div class="course-actions">
+                    <button class="course-button" type="button" id="saveSkillsReview">Add selected concepts to Skills</button>
+                    <a href="skills.html">Open Skills</a>
+                </div>
+            </section>
+        </section>
+    </main>
+</div>
+<script src="app-shell.js"></script>
+<script src="learning-catalog.js"></script>
+<script>
+"use strict";
+
+let profile = window.ASPIRAProfileStore.load();
+const catalog = window.ASPIRALearningCatalog;
+const params = new URLSearchParams(window.location.search);
+const requestedCourseId = params.get("courseId");
+const requestedDomain = params.get("domain") || "";
+const pageCourse = requestedCourseId
+    ? catalog.getDomain(requestedDomain || "Software Development").courses.find(function (item) {
+        return item.id === requestedCourseId;
+    }) || (catalog.findCourse(requestedCourseId) || {}).course
+    : null;
+const pageDomain = requestedDomain || (requestedCourseId
+    ? (catalog.findCourse(requestedCourseId) || {}).domain || "Learning"
+    : "");
+const courseDashboard = document.getElementById("courseDashboard");
+const courseView = document.getElementById("courseView");
+const courseStatus = document.getElementById("courseStatus");
+const moduleSidebar = document.getElementById("moduleSidebar");
+const topicSidebar = document.getElementById("topicSidebar");
+const moduleNavigation = document.getElementById("moduleNavigation");
+const topicNavigation = document.getElementById("topicNavigation");
+const lessonContent = document.getElementById("lessonContent");
+const moduleAssessment = document.getElementById("moduleAssessment");
+const courseCompletionSummary = document.getElementById("courseCompletionSummary");
+const skillReview = document.getElementById("skillReview");
+const skillReviewList = document.getElementById("skillReviewList");
+const skillReviewStatus = document.getElementById("skillReviewStatus");
+let activeCourse = null;
+let activeEnrollment = null;
+let activeModuleIndex = 0;
+let activeTopicId = "";
+let quizOpenTopicId = "";
+let activeQuizTopicId = "";
+let activeQuizQuestionIndex = 0;
+let activeQuizAnswers = [];
+
+function getEnrollments(source) {
+    return Array.isArray(source.courseEnrollments) ? source.courseEnrollments : [];
+}
+
+function findEnrollment(source, courseId) {
+    return getEnrollments(source).find(function (entry) {
+        return entry && entry.courseId === courseId;
+    }) || null;
+}
+
+function cloneProfile() {
+    return JSON.parse(JSON.stringify(profile));
+}
+
+function saveProfile(nextProfile) {
+    window.ASPIRAProfileStore.save(nextProfile);
+    Object.keys(profile).forEach(function (key) { delete profile[key]; });
+    Object.assign(profile, nextProfile);
+}
+
+function allTopics(course) {
+    const topics = [];
+    course.modules.forEach(function (module) {
+        module.topics.forEach(function (topic) {
+            topics.push(topic);
+        });
+    });
+    return topics;
+}
+
+function completedTopicCount(course, enrollment) {
+    return course.modules.reduce(function (total, module) {
+        return total + module.topics.filter(function (topic) {
+            return isTopicComplete(enrollment, topic, module);
+        }).length;
+    }, 0);
+}
+
+function getTopicAttempts(enrollment, topicId) {
+    const attempts = enrollment && enrollment.quizAttempts &&
+        Array.isArray(enrollment.quizAttempts[topicId])
+        ? enrollment.quizAttempts[topicId]
+        : [];
+    return attempts;
+}
+
+function hasPassedLegacyModuleQuiz(enrollment, moduleId) {
+    const attempts = enrollment && enrollment.quizAttempts &&
+        Array.isArray(enrollment.quizAttempts[moduleId])
+        ? enrollment.quizAttempts[moduleId]
+        : [];
+    return attempts.some(function (attempt) {
+        return attempt && attempt.passed === true;
+    });
+}
+
+function hasPassedQuiz(enrollment, topicId, moduleId) {
+    return getTopicAttempts(enrollment, topicId).some(function (attempt) {
+        return attempt && attempt.passed === true;
+    }) || Boolean(moduleId && (
+        hasPassedLegacyModuleQuiz(enrollment, moduleId) ||
+        enrollment && Array.isArray(enrollment.completedModuleIds) &&
+            enrollment.completedModuleIds.includes(moduleId)
+    ));
+}
+
+function isPracticeComplete(enrollment, topicId) {
+    return Boolean(enrollment &&
+        isPracticeTaskComplete(enrollment, topicId, "challenge") &&
+        isPracticeTaskComplete(enrollment, topicId, "independent"));
+}
+
+function isPracticeTaskComplete(enrollment, topicId, kind) {
+    if (!enrollment) return false;
+    if (kind === "challenge") {
+        return Boolean(
+            Array.isArray(enrollment.completedCodeChallengeIds) &&
+                enrollment.completedCodeChallengeIds.includes(topicId) ||
+            Array.isArray(enrollment.completedPracticeChallengeIds) &&
+                enrollment.completedPracticeChallengeIds.includes(topicId)
+        );
+    }
+    return Array.isArray(enrollment.completedIndependentPracticeIds) &&
+        enrollment.completedIndependentPracticeIds.includes(topicId);
+}
+
+function isTopicComplete(enrollment, topic, module) {
+    if (!enrollment ||
+        !Array.isArray(enrollment.completedTopicIds) ||
+        !enrollment.completedTopicIds.includes(topic.id) ||
+        !hasPassedQuiz(enrollment, topic.id, module && module.id)) {
+        return false;
+    }
+    if (enrollment.completedAt) return true;
+    return isPracticeComplete(enrollment, topic.id);
+}
+
+function moduleComplete(module, enrollment) {
+    return module.topics.every(function (topic) {
+        return isTopicComplete(enrollment, topic, module);
+    });
+}
+
+function courseComplete(course, enrollment) {
+    return course.modules.every(function (module) {
+        return moduleComplete(module, enrollment);
+    });
+}
+
+function createCourseCredentialId(profile, issuedAt) {
+    const existingIds = new Set((Array.isArray(profile.certifications)
+        ? profile.certifications
+        : []).map(function (certificate) {
+        return certificate && certificate.credentialId;
+    }).filter(Boolean));
+    const date = new Date(issuedAt);
+    const datePart = date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, "0") +
+        String(date.getDate()).padStart(2, "0");
+
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+        let suffix;
+        if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+            const randomValues = new Uint32Array(1);
+            window.crypto.getRandomValues(randomValues);
+            suffix = randomValues[0].toString(16).toUpperCase().padStart(8, "0");
+        } else {
+            suffix = Math.random().toString(36).slice(2, 10).toUpperCase().padEnd(8, "0");
+        }
+        const credentialId = "ASP-" + datePart + "-" + suffix;
+        if (!existingIds.has(credentialId)) return credentialId;
+    }
+    throw new Error("Unable to create a unique course certificate ID.");
+}
+
+function syncCourseCompletion(nextProfile, enrollment) {
+    activeCourse.modules.forEach(function (module) {
+        if (moduleComplete(module, enrollment)) {
+            if (!Array.isArray(enrollment.completedModuleIds)) {
+                enrollment.completedModuleIds = [];
+            }
+            if (!enrollment.completedModuleIds.includes(module.id)) {
+                enrollment.completedModuleIds.push(module.id);
+            }
+        }
+    });
+    if (!courseComplete(activeCourse, enrollment)) return false;
+
+    enrollment.completedAt = enrollment.completedAt || new Date().toISOString();
+    enrollment.overallScore = quizScoreForTopics(allTopics(activeCourse), enrollment);
+    if (!Array.isArray(nextProfile.completedCourses)) nextProfile.completedCourses = [];
+    if (!nextProfile.completedCourses.some(function (item) {
+        return item && item.courseId === activeCourse.id;
+    })) {
+        nextProfile.completedCourses.push({
+            courseId: activeCourse.id,
+            title: activeCourse.title,
+            completedAt: enrollment.completedAt,
+            overallScore: enrollment.overallScore
+        });
+    }
+    if (!Array.isArray(nextProfile.certifications)) nextProfile.certifications = [];
+    let certificate = nextProfile.certifications.find(function (item) {
+        return item && item.generatedByASPIRA === true &&
+            item.courseCompletionCourseId === activeCourse.id;
+    });
+    if (!certificate) {
+        certificate = {
+            name: activeCourse.title + " Course Completion Certificate",
+            courseTitle: activeCourse.title,
+            learnerName: nextProfile.user && nextProfile.user.name
+                ? nextProfile.user.name
+                : "ASPIRA Student",
+            courseCompletionCourseId: activeCourse.id,
+            credentialId: createCourseCredentialId(nextProfile, enrollment.completedAt),
+            generatedByASPIRA: true
+        };
+        nextProfile.certifications.push(certificate);
+    }
+    certificate.name = activeCourse.title + " Course Completion Certificate";
+    certificate.courseTitle = activeCourse.title;
+    certificate.learnerName = nextProfile.user && nextProfile.user.name
+        ? nextProfile.user.name
+        : "ASPIRA Student";
+    certificate.assessmentResult = enrollment.overallScore + "%";
+    certificate.assessmentDate = enrollment.completedAt;
+    certificate.issuedAt = enrollment.completedAt;
+    return true;
+}
+
+function courseProgress(course, enrollment) {
+    if (!enrollment) return { percent: 0, text: "Not enrolled" };
+    const topics = allTopics(course);
+    const doneTopics = completedTopicCount(course, enrollment);
+    const doneModules = course.modules.filter(function (module) {
+        return moduleComplete(module, enrollment);
+    }).length;
+    const totalUnits = topics.length + course.modules.length;
+    const doneUnits = doneTopics + doneModules;
+    const quizCount = course.modules.reduce(function (total, module) {
+        return total + module.topics.filter(function (topic) {
+            return getTopicAttempts(enrollment, topic.id).length > 0 ||
+                hasPassedLegacyModuleQuiz(enrollment, module.id);
+        }).length;
+    }, 0);
+    const practiceCount = topics.filter(function (topic) {
+        return isPracticeComplete(enrollment, topic.id);
+    }).length;
+    return {
+        percent: totalUnits ? Math.round(doneUnits / totalUnits * 100) : 0,
+        text: doneTopics + " of " + topics.length + " subtopics completed · " +
+            doneModules + " of " + course.modules.length + " modules completed",
+        detail: quizCount + " of " + topics.length + " subtopic quizzes attempted · " +
+            practiceCount + " of " + topics.length + " practice pairs completed · " +
+            (topics.length - doneTopics) + " subtopics remaining",
+        quizCount: quizCount
+    };
+}
+
+function getStatus(course, enrollment) {
+    if (enrollment.completedAt || courseComplete(course, enrollment)) return "completed";
+    const hasStarted = completedTopicCount(course, enrollment) > 0 ||
+        Boolean(enrollment.quizAttempts && Object.keys(enrollment.quizAttempts).length) ||
+        Boolean(enrollment.completedCodeChallengeIds && enrollment.completedCodeChallengeIds.length) ||
+        Boolean(enrollment.completedPracticeChallengeIds && enrollment.completedPracticeChallengeIds.length) ||
+        Boolean(enrollment.completedIndependentPracticeIds && enrollment.completedIndependentPracticeIds.length);
+    return hasStarted ? "in-progress" : "enrolled";
+}
+
+function courseRoute(course, domain) {
+    return "courses.html?courseId=" + encodeURIComponent(course.id) +
+        "&domain=" + encodeURIComponent(domain);
+}
+
+function renderDashboard() {
+    const groups = {
+        enrolled: document.getElementById("enrolledCourses"),
+        "in-progress": document.getElementById("inProgressCourses"),
+        completed: document.getElementById("completedCourses")
+    };
+    Object.keys(groups).forEach(function (key) {
+        groups[key].replaceChildren();
+    });
+    const entries = getEnrollments(profile).map(function (enrollment) {
+        const found = catalog.findCourse(enrollment.courseId);
+        if (!found) return null;
+        return {
+            enrollment: enrollment,
+            course: found.course,
+            domain: enrollment.domain || found.domain
+        };
+    }).filter(Boolean);
+
+    entries.forEach(function (entry) {
+        const state = getStatus(entry.course, entry.enrollment);
+        const progress = courseProgress(entry.course, entry.enrollment);
+        const card = document.createElement("article");
+        card.className = "course-card";
+        const badge = document.createElement("span");
+        badge.className = "course-category";
+        badge.textContent = entry.domain;
+        const title = document.createElement("h3");
+        title.textContent = entry.course.title;
+        const description = document.createElement("p");
+        description.textContent = entry.course.description;
+        const meta = document.createElement("p");
+        meta.className = "course-card-meta";
+        meta.textContent = progress.text + " · " + progress.percent + "%";
+        const track = document.createElement("div");
+        track.className = "course-progress-track";
+        track.setAttribute("role", "progressbar");
+        track.setAttribute("aria-label", entry.course.title + " progress");
+        track.setAttribute("aria-valuemin", "0");
+        track.setAttribute("aria-valuemax", "100");
+        track.setAttribute("aria-valuenow", String(progress.percent));
+        const fill = document.createElement("span");
+        fill.style.width = progress.percent + "%";
+        track.appendChild(fill);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "course-button";
+        button.textContent = state === "completed" ? "Review course" : "Continue learning";
+        button.addEventListener("click", function () {
+            window.location.href = courseRoute(entry.course, entry.domain);
+        });
+        card.append(badge, title, description, meta, track, button);
+        groups[state].appendChild(card);
+    });
+
+    Object.keys(groups).forEach(function (key) {
+        if (!groups[key].children.length) {
+            const empty = document.createElement("p");
+            empty.className = "course-empty";
+            empty.textContent = key === "enrolled"
+                ? "No enrolled courses yet. Browse career paths to find a learning path."
+                : key === "in-progress"
+                    ? "Courses appear here after you begin a lesson, practice, or quiz."
+                    : "Completed courses appear here after every required lesson, practice task, and quiz is passed.";
+            groups[key].appendChild(empty);
+        }
+    });
+}
+
+function hasPrerequisite(course, sourceProfile) {
+    if (!course.prerequisite && !course.prerequisiteSkills.length) return true;
+    const prerequisiteEnrollment = course.prerequisite
+        ? findEnrollment(sourceProfile, course.prerequisite)
+        : null;
+    if (prerequisiteEnrollment && prerequisiteEnrollment.completedAt) return true;
+    const knownSkills = (Array.isArray(sourceProfile.skills) ? sourceProfile.skills : [])
+        .map(function (skill) {
+            return typeof skill === "string"
+                ? skill.trim().toLowerCase()
+                : skill && skill.learned !== false
+                    ? String(skill.name || skill.title || "").trim().toLowerCase()
+                    : "";
+        });
+    return course.prerequisiteSkills.some(function (required) {
+        return knownSkills.includes(required.toLowerCase());
+    });
+}
+
+function enrollInCourse(course, domain) {
+    if (!hasPrerequisite(course, profile)) {
+        courseStatus.textContent = "Complete the foundation course or learn one of its prerequisite skills before enrolling.";
+        return;
+    }
+    const nextProfile = cloneProfile();
+    if (!Array.isArray(nextProfile.courseEnrollments)) {
+        nextProfile.courseEnrollments = [];
+    }
+    if (findEnrollment(nextProfile, course.id)) {
+        renderCourse(course, domain, findEnrollment(nextProfile, course.id));
+        return;
+    }
+    const enrollment = {
+        courseId: course.id,
+        domain: domain,
+        enrolledAt: new Date().toISOString(),
+        completedTopicIds: [],
+        readTopicIds: [],
+        completedModuleIds: [],
+        quizAttempts: {},
+        completedAt: "",
+        skillsReviewedAt: "",
+        activeModuleId: course.modules[0].id,
+        activeTopicId: course.modules[0].topics[0].id
+    };
+    nextProfile.courseEnrollments.push(enrollment);
+    try {
+        saveProfile(nextProfile);
+        courseStatus.textContent = "Enrolled. Your course progress will be saved as you learn.";
+        renderCourse(course, domain, findEnrollment(profile, course.id));
+    } catch (error) {
+        console.error("Unable to save course enrollment:", error);
+        courseStatus.textContent = "Could not save your enrollment. Please try again.";
+    }
+}
+
+function needsCodePractice(topic) {
+    const programmingPaths = [
+        "Software Development", "Full Stack Development", "Web Development",
+        "Artificial Intelligence", "Machine Learning", "Data Science",
+        "Cloud Computing", "Cybersecurity", "Data Structures and Algorithms",
+        "Mobile App Development", "DevOps Engineering", "Embedded Systems",
+        "VLSI Design", "IoT Development", "Robotics", "Digital Electronics",
+        "Python Programming", "B.Sc Computer Science", "BCA", "Data Analytics"
+    ];
+    const path = catalog.careerPaths.find(function (item) {
+        return item.courseId === activeCourse.id;
+    });
+    return Boolean(topic.lessonSections &&
+        topic.lessonSections.some(function (section) { return Boolean(section.code); })) ||
+        Boolean(path && programmingPaths.includes(path.title));
+}
+
+function runJavaScriptInIsolatedFrame(code) {
+    return new Promise(function (resolve) {
+        const requestId = "run-" + Date.now().toString(36) + "-" +
+            Math.random().toString(36).slice(2, 8);
+        const frame = document.createElement("iframe");
+        frame.setAttribute("sandbox", "allow-scripts");
+        frame.title = "Isolated JavaScript code runner";
+        frame.hidden = true;
+        const runnerScript = [
+            "window.addEventListener('message', async function(event) {",
+            "  const request = event.data;",
+            "  if (!request || request.type !== 'aspira-run' || typeof request.code !== 'string') return;",
+            "  const output = [];",
+            "  const write = function() { output.push(Array.from(arguments).map(function(value) {",
+            "    if (typeof value === 'string') return value;",
+            "    try { return JSON.stringify(value); } catch (_error) { return String(value); }",
+            "  }).join(' ')); };",
+            "  const safeConsole = { log: write, info: write, warn: write, error: write };",
+            "  try {",
+            "    const execute = new Function('console', 'return (async function(){\\n' + request.code + '\\n}).call(null);');",
+            "    const result = await execute(safeConsole);",
+            "    if (result !== undefined) output.push('Returned: ' + (typeof result === 'string' ? result : JSON.stringify(result)));",
+            "    window.parent.postMessage({ type: 'aspira-result', id: request.id, ok: true, output: output.join('\\n') || 'Code ran successfully. No output was produced.' }, '*');",
+            "  } catch (error) {",
+            "    window.parent.postMessage({ type: 'aspira-result', id: request.id, ok: false, output: error && error.stack ? error.stack : String(error) }, '*');",
+            "  }",
+            "});"
+        ].join("");
+        frame.srcdoc = "<!doctype html><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'\"><script>" +
+            runnerScript + "<\/script>";
+        let finished = false;
+        let timer = null;
+        function finish(result) {
+            if (finished) return;
+            finished = true;
+            window.clearTimeout(timer);
+            window.removeEventListener("message", onMessage);
+            frame.remove();
+            resolve(result);
+        }
+        function onMessage(event) {
+            if (event.source !== frame.contentWindow || !event.data ||
+                event.data.type !== "aspira-result" || event.data.id !== requestId) {
+                return;
+            }
+            finish({ ok: event.data.ok === true, output: String(event.data.output || "") });
+        }
+        window.addEventListener("message", onMessage);
+        frame.addEventListener("load", function () {
+            if (!frame.contentWindow) {
+                finish({ ok: false, output: "The isolated code runner could not start." });
+                return;
+            }
+            frame.contentWindow.postMessage({
+                type: "aspira-run",
+                id: requestId,
+                code: code
+            }, "*");
+        }, { once: true });
+        timer = window.setTimeout(function () {
+            finish({ ok: false, output: "Execution timed out after 2 seconds. Check for an endless loop and try again." });
+        }, 2000);
+        document.body.appendChild(frame);
+    });
+}
+
+function renderCodeRunner(topic, enrollment, preview, kind, title, prompt, draftField, completionField) {
+    const panel = document.createElement("section");
+    panel.className = "code-runner";
+    const heading = document.createElement("h5");
+    heading.textContent = title;
+    const question = document.createElement("p");
+    question.textContent = prompt;
+    const languageNote = document.createElement("p");
+    languageNote.className = "code-runner-note";
+    languageNote.textContent = "JavaScript runner. Code executes in an isolated frame with network access disabled; review the output yourself.";
+    const textarea = document.createElement("textarea");
+    textarea.className = "code-practice-editor";
+    textarea.rows = 8;
+    textarea.maxLength = 20000;
+    textarea.spellcheck = false;
+    textarea.setAttribute("aria-label", title + " editor for " + topic.title);
+    const drafts = enrollment && enrollment[draftField] &&
+        typeof enrollment[draftField] === "object"
+        ? enrollment[draftField]
+        : {};
+    textarea.value = drafts[topic.id] ||
+        (kind === "challenge" && enrollment && enrollment.codeDrafts &&
+            enrollment.codeDrafts[topic.id]) ||
+        "// Write your JavaScript solution here.\nconsole.log(\"Check your result\");";
+
+    const output = document.createElement("pre");
+    output.className = "code-runner-output";
+    output.setAttribute("aria-live", "polite");
+    output.textContent = "Run your code to see its output.";
+    const status = document.createElement("p");
+    status.className = "code-runner-status";
+    const alreadyComplete = Boolean(enrollment &&
+        Array.isArray(enrollment[completionField]) &&
+        enrollment[completionField].includes(topic.id));
+    status.textContent = alreadyComplete
+        ? "This practice requirement is complete and saved."
+        : preview
+            ? "Enroll to save drafts and completion."
+            : "Run your code, review the output, then mark this practice complete.";
+
+    const actions = document.createElement("div");
+    actions.className = "course-actions";
+    const runButton = document.createElement("button");
+    runButton.type = "button";
+    runButton.className = "course-button secondary";
+    runButton.textContent = "Run JavaScript";
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.className = "course-button secondary";
+    saveButton.textContent = "Save draft";
+    saveButton.disabled = preview || !enrollment;
+    const completeButton = document.createElement("button");
+    completeButton.type = "button";
+    completeButton.className = "course-button";
+    completeButton.textContent = alreadyComplete ? "Practice completed" : "Mark practice complete";
+    completeButton.disabled = alreadyComplete || preview || !enrollment;
+
+    let successfulRun = false;
+    runButton.addEventListener("click", async function () {
+        if (!textarea.value.trim() || !textarea.value.replace(/\/\/[^\n]*/g, "").trim()) {
+            status.textContent = "Write a JavaScript solution before running it.";
+            return;
+        }
+        runButton.disabled = true;
+        successfulRun = false;
+        status.textContent = "Running in the isolated JavaScript frame…";
+        const result = await runJavaScriptInIsolatedFrame(textarea.value);
+        output.textContent = result.output;
+        successfulRun = result.ok;
+        status.textContent = result.ok
+            ? "Execution succeeded. Review the output before recording your work."
+            : "Execution failed. Review the error, update your code, and run it again.";
+        completeButton.disabled = !successfulRun || preview || alreadyComplete;
+        runButton.disabled = false;
+    });
+
+    saveButton.addEventListener("click", function () {
+        const nextProfile = cloneProfile();
+        const savedEnrollment = findEnrollment(nextProfile, activeCourse.id);
+        if (!savedEnrollment) return;
+        if (!savedEnrollment[draftField] || typeof savedEnrollment[draftField] !== "object") {
+            savedEnrollment[draftField] = {};
+        }
+        savedEnrollment[draftField][topic.id] = textarea.value;
+        if (kind === "challenge") {
+            if (!savedEnrollment.codeDrafts || typeof savedEnrollment.codeDrafts !== "object") {
+                savedEnrollment.codeDrafts = {};
+            }
+            savedEnrollment.codeDrafts[topic.id] = textarea.value;
+        }
+        try {
+            saveProfile(nextProfile);
+            activeEnrollment = findEnrollment(profile, activeCourse.id);
+            status.textContent = "Practice draft saved to your student account.";
+        } catch (error) {
+            console.error("Unable to save code practice draft:", error);
+            status.textContent = "Could not save this practice draft. Please try again.";
+        }
+    });
+
+    completeButton.addEventListener("click", function () {
+        if (!successfulRun || !activeCourse) return;
+        const nextProfile = cloneProfile();
+        const savedEnrollment = findEnrollment(nextProfile, activeCourse.id);
+        if (!savedEnrollment) return;
+        if (!Array.isArray(savedEnrollment[completionField])) {
+            savedEnrollment[completionField] = [];
+        }
+        if (!savedEnrollment[completionField].includes(topic.id)) {
+            savedEnrollment[completionField].push(topic.id);
+        }
+        const completedCourse = syncCourseCompletion(nextProfile, savedEnrollment);
+        try {
+            saveProfile(nextProfile);
+            activeEnrollment = findEnrollment(profile, activeCourse.id);
+            courseStatus.textContent = completedCourse
+                ? "Course completed. Your learning record and score are saved."
+                : isPracticeComplete(activeEnrollment, topic.id)
+                    ? "Both practice tasks are saved. This topic unlocks when its lesson and quiz are complete."
+                    : "Practice completion saved. Finish the other practice task and pass the quiz to unlock the next topic.";
+            renderCourse(activeCourse, activeEnrollment.domain || pageDomain, activeEnrollment);
+        } catch (error) {
+            console.error("Unable to save practice completion:", error);
+            status.textContent = "Could not save practice completion. Please try again.";
+        }
+    });
+
+    actions.append(runButton, saveButton, completeButton);
+    panel.append(heading, question, languageNote, textarea, actions, output, status);
+    return panel;
+}
+
+function renderCodePractice(topic, enrollment, preview) {
+    if (!needsCodePractice(topic)) {
+        return renderWrittenPractice(topic, enrollment, preview);
+    }
+    const section = document.createElement("section");
+    section.className = "lesson-section code-practice";
+    const heading = document.createElement("h4");
+    heading.textContent = "Required practice";
+    const intro = document.createElement("p");
+    intro.textContent = "Complete both practice tasks, run each solution, and review the result. Both are required alongside the lesson and quiz before the next topic unlocks.";
+    const challenge = renderCodeRunner(
+        topic,
+        enrollment,
+        preview,
+        "challenge",
+        "1. Solve the lesson question",
+        topic.exercise || "Write a short JavaScript example that demonstrates the key idea from this lesson.",
+        "codeChallengeDrafts",
+        "completedCodeChallengeIds"
+    );
+    const independent = renderCodeRunner(
+        topic,
+        enrollment,
+        preview,
+        "independent",
+        "2. Independent practice",
+        "Write a new JavaScript example that applies " + topic.title +
+            " to a different case. Do not copy the lesson example.",
+        "independentPracticeDrafts",
+        "completedIndependentPracticeIds"
+    );
+    section.append(heading, intro, challenge, independent);
+    return section;
+}
+
+function renderWrittenPractice(topic, enrollment, preview) {
+    const section = document.createElement("section");
+    section.className = "lesson-section code-practice";
+    const heading = document.createElement("h4");
+    heading.textContent = "Practice and reflection";
+    const intro = document.createElement("p");
+    intro.textContent = "Write a short answer for both prompts. Your responses are private to your student account, and completing them prepares you for the quiz.";
+    const tasks = [
+        {
+            kind: "challenge",
+            title: "1. Practice question",
+            prompt: topic.exercise || "Explain how you would apply this lesson to a small real-world example.",
+            answerField: "practiceAnswers",
+            completionField: "completedPracticeChallengeIds"
+        },
+        {
+            kind: "independent",
+            title: "2. Additional practice",
+            prompt: "Give a different example of " + topic.title +
+                " and explain the steps or reasoning you would use.",
+            answerField: "independentPracticeAnswers",
+            completionField: "completedIndependentPracticeIds"
+        }
+    ];
+    section.append(heading, intro);
+    tasks.forEach(function (task) {
+        const panel = document.createElement("section");
+        panel.className = "code-runner";
+        const title = document.createElement("h5");
+        title.textContent = task.title;
+        const prompt = document.createElement("p");
+        prompt.textContent = task.prompt;
+        const textarea = document.createElement("textarea");
+        textarea.className = "code-practice-editor";
+        textarea.rows = 5;
+        textarea.maxLength = 5000;
+        textarea.setAttribute("aria-label", task.title + " response for " + topic.title);
+        const savedAnswers = enrollment && enrollment[task.answerField] &&
+            typeof enrollment[task.answerField] === "object"
+            ? enrollment[task.answerField]
+            : {};
+        textarea.value = savedAnswers[topic.id] || "";
+        const alreadyComplete = isPracticeTaskComplete(enrollment, topic.id, task.kind);
+        const actions = document.createElement("div");
+        actions.className = "course-actions";
+        const saveButton = document.createElement("button");
+        saveButton.type = "button";
+        saveButton.className = "course-button secondary";
+        saveButton.textContent = "Save response";
+        saveButton.disabled = preview || !enrollment;
+        const completeButton = document.createElement("button");
+        completeButton.type = "button";
+        completeButton.className = "course-button";
+        completeButton.textContent = alreadyComplete ? "Practice completed" : "Mark response complete";
+        completeButton.disabled = preview || !enrollment || alreadyComplete;
+        const status = document.createElement("p");
+        status.className = "code-runner-status";
+        status.textContent = alreadyComplete
+            ? "This practice response is complete and saved."
+            : preview
+                ? "Enroll to save your response."
+                : "Write your response, then mark it complete.";
+        saveButton.addEventListener("click", function () {
+            const nextProfile = cloneProfile();
+            const savedEnrollment = findEnrollment(nextProfile, activeCourse.id);
+            if (!savedEnrollment) return;
+            if (!savedEnrollment[task.answerField] ||
+                typeof savedEnrollment[task.answerField] !== "object") {
+                savedEnrollment[task.answerField] = {};
+            }
+            savedEnrollment[task.answerField][topic.id] = textarea.value;
+            try {
+                saveProfile(nextProfile);
+                activeEnrollment = findEnrollment(profile, activeCourse.id);
+                status.textContent = "Your response was saved to your student account.";
+            } catch (error) {
+                console.error("Unable to save practice response:", error);
+                status.textContent = "Could not save your response. Please try again.";
+            }
+        });
+        completeButton.addEventListener("click", function () {
+            if (!textarea.value.trim()) {
+                status.textContent = "Write a response before marking this practice complete.";
+                textarea.focus();
+                return;
+            }
+            const nextProfile = cloneProfile();
+            const savedEnrollment = findEnrollment(nextProfile, activeCourse.id);
+            if (!savedEnrollment) return;
+            if (!savedEnrollment[task.answerField] ||
+                typeof savedEnrollment[task.answerField] !== "object") {
+                savedEnrollment[task.answerField] = {};
+            }
+            savedEnrollment[task.answerField][topic.id] = textarea.value;
+            if (!Array.isArray(savedEnrollment[task.completionField])) {
+                savedEnrollment[task.completionField] = [];
+            }
+            if (!savedEnrollment[task.completionField].includes(topic.id)) {
+                savedEnrollment[task.completionField].push(topic.id);
+            }
+            const completedCourse = syncCourseCompletion(nextProfile, savedEnrollment);
+            try {
+                saveProfile(nextProfile);
+                activeEnrollment = findEnrollment(profile, activeCourse.id);
+                courseStatus.textContent = completedCourse
+                    ? "Course completed. Your learning record and score are saved."
+                    : isPracticeComplete(activeEnrollment, topic.id)
+                        ? "Both practice responses are saved. Take the quiz to unlock the next topic."
+                        : "Practice response saved. Complete the other response before taking the quiz.";
+                renderCourse(activeCourse, activeEnrollment.domain || pageDomain, activeEnrollment);
+            } catch (error) {
+                console.error("Unable to save practice completion:", error);
+                status.textContent = "Could not save practice completion. Please try again.";
+            }
+        });
+        actions.append(saveButton, completeButton);
+        panel.append(title, prompt, textarea, actions, status);
+        section.appendChild(panel);
+    });
+    return section;
+}
+
+function renderTopic(topic, moduleIndex, topicIndex, enrollment, preview) {
+    const article = document.createElement("article");
+    article.className = "course-topic";
+    const kicker = document.createElement("p");
+    kicker.className = "lesson-kicker";
+    kicker.textContent = "Subtopic " + (moduleIndex + 1) + "." + (topicIndex + 1);
+    article.appendChild(kicker);
+    const heading = document.createElement("h4");
+    heading.textContent = topic.title;
+    article.appendChild(heading);
+
+    const sections = topic.lessonSections && topic.lessonSections.length
+        ? topic.lessonSections
+        : [
+            { heading: "Lesson", body: topic.content },
+            { heading: "Practical example", body: topic.example },
+            { heading: "Important notes", body: topic.keyPoint },
+            { heading: "Try it", body: topic.exercise }
+        ];
+    sections.forEach(function (section) {
+        const wrapper = document.createElement("section");
+        wrapper.className = "lesson-section";
+        const sectionHeading = document.createElement("h5");
+        sectionHeading.textContent = section.heading;
+        wrapper.appendChild(sectionHeading);
+        const paragraph = document.createElement("p");
+        paragraph.textContent = section.body;
+        wrapper.appendChild(paragraph);
+        if (section.code) {
+            const code = document.createElement("pre");
+            code.className = "lesson-code";
+            const codeText = document.createElement("code");
+            codeText.textContent = section.code;
+            code.appendChild(codeText);
+            wrapper.appendChild(code);
+        }
+        article.appendChild(wrapper);
+    });
+    const codePractice = renderCodePractice(topic, enrollment, preview);
+    if (codePractice) article.appendChild(codePractice);
+
+    if (enrollment && !preview) {
+        const complete = isTopicComplete(enrollment, topic, activeCourse.modules[moduleIndex]);
+        const passedQuiz = hasPassedQuiz(
+                enrollment,
+                topic.id,
+                activeCourse.modules[moduleIndex].id
+        );
+        const practiceComplete = isPracticeComplete(enrollment, topic.id);
+        const read = Array.isArray(enrollment.readTopicIds) &&
+            enrollment.readTopicIds.includes(topic.id);
+        const status = document.createElement("p");
+        status.className = "course-view-meta";
+        status.textContent = complete
+            ? "Lesson, quiz, and both practice tasks completed"
+            : passedQuiz
+                ? practiceComplete
+                    ? "Both practice tasks are complete · lesson and quiz requirements are saved"
+                    : "Quiz passed · complete both practice tasks below to unlock the next topic"
+                : read
+                    ? "Lesson marked complete · finish both practice tasks, then take the mandatory quiz"
+                    : "Read the lesson and complete both practice tasks before taking the mandatory quiz.";
+        article.appendChild(status);
+
+        if (!complete && !read) {
+                const markRead = document.createElement("button");
+                markRead.type = "button";
+                markRead.className = "course-button secondary";
+                markRead.textContent = "Mark learning content complete";
+                markRead.addEventListener("click", function () {
+                    markTopicRead(topic.id);
+                });
+                article.appendChild(markRead);
+        }
+    }
+    return article;
+}
+
+function renderQuizFeedback(topic, attempt) {
+    const feedback = document.createElement("div");
+    feedback.className = "quiz-result" + (attempt.passed ? "" : " is-failed");
+    const result = document.createElement("strong");
+    result.textContent = (attempt.passed ? "Quiz Completed! " : "Quiz not passed. ") +
+        "Your Score: " + attempt.score + "/" + attempt.total +
+        " · Correct: " + attempt.score +
+        " · Incorrect: " + (attempt.total - attempt.score) +
+        " · " + (Number.isFinite(attempt.percentage)
+            ? attempt.percentage
+            : Math.round(attempt.score / attempt.total * 100)) + "%" +
+        " · Status: " + (attempt.passed ? "Passed" : "Retry");
+    feedback.appendChild(result);
+
+    const review = document.createElement("details");
+    review.className = "quiz-review";
+    const summary = document.createElement("summary");
+    summary.textContent = "Review Answers";
+    review.appendChild(summary);
+    const list = document.createElement("ol");
+    topic.quiz.forEach(function (question, index) {
+        const item = document.createElement("li");
+        const correct = question.options[question.answer];
+        const selected = question.options[attempt.answers[index]];
+        item.textContent = "Your answer: " + (selected || "No answer") +
+                " · Correct answer: " + correct + " · " + question.explanation;
+        list.appendChild(item);
+    });
+    review.appendChild(list);
+    feedback.appendChild(review);
+    return feedback;
+}
+
+function renderTopicQuiz(topic, module, enrollment, preview) {
+    const section = document.createElement("section");
+    section.className = "module-quiz";
+    const heading = document.createElement("h4");
+    heading.textContent = "Mandatory subtopic quiz";
+    const intro = document.createElement("p");
+    intro.textContent = "Answer all " + topic.quiz.length +
+        " questions one at a time. Score at least 80% to pass; complete the lesson and both practice tasks before starting.";
+    section.append(heading, intro);
+    if (preview) {
+        const previewMessage = document.createElement("p");
+        previewMessage.textContent = "Enroll in this path to save lesson completion and take the quiz.";
+        section.appendChild(previewMessage);
+        return section;
+    }
+
+    const attempts = getTopicAttempts(enrollment, topic.id);
+    const completed = isTopicComplete(enrollment, topic, module);
+    if (attempts.length) {
+        section.appendChild(renderQuizFeedback(topic, attempts[attempts.length - 1]));
+    }
+    if (completed) {
+        const passed = document.createElement("p");
+        passed.className = "course-view-meta";
+        passed.textContent = "This subtopic is complete. Its lesson, quiz, and required practice are saved.";
+        section.appendChild(passed);
+        const location = findTopicLocation(activeCourse, topic.id);
+        const nextPosition = location
+            ? getNextTopicPosition(location.moduleIndex, location.topicIndex, enrollment)
+            : null;
+        if (nextPosition) {
+            const continueButton = document.createElement("button");
+            continueButton.type = "button";
+            continueButton.className = "course-button";
+            continueButton.textContent = "Continue to Next";
+            continueButton.addEventListener("click", function () {
+                selectLearningTopic(nextPosition.moduleIndex, nextPosition.topicIndex);
+            });
+            section.appendChild(continueButton);
+        } else {
+            const finished = document.createElement("p");
+            finished.className = "course-view-meta";
+            finished.textContent = "You have completed every required topic in this course.";
+            section.appendChild(finished);
+        }
+        return section;
+    }
+    if (hasPassedQuiz(enrollment, topic.id, module.id)) {
+        const practiceRequired = document.createElement("p");
+        practiceRequired.textContent = "You passed this quiz. Complete both practice tasks above to unlock the next subtopic.";
+        section.appendChild(practiceRequired);
+        return section;
+    }
+
+    const read = Array.isArray(enrollment.readTopicIds) &&
+        enrollment.readTopicIds.includes(topic.id);
+    if (!read) {
+        const locked = document.createElement("p");
+        locked.textContent = "Complete the learning content above to take this subtopic's quiz.";
+        section.appendChild(locked);
+        return section;
+    }
+    if (!isPracticeComplete(enrollment, topic.id)) {
+        const practiceRequired = document.createElement("p");
+        practiceRequired.textContent = "Complete both practice tasks above before starting this quiz.";
+        section.appendChild(practiceRequired);
+        return section;
+    }
+
+    const showForm = quizOpenTopicId === topic.id || attempts.length > 0;
+    if (!showForm) {
+        const takeQuiz = document.createElement("button");
+        takeQuiz.type = "button";
+        takeQuiz.className = "course-button";
+        takeQuiz.textContent = "Start Quiz";
+        takeQuiz.addEventListener("click", function () {
+            quizOpenTopicId = topic.id;
+            activeQuizTopicId = topic.id;
+            activeQuizQuestionIndex = 0;
+            activeQuizAnswers = new Array(topic.quiz.length).fill(-1);
+            renderLearningWorkspace();
+        });
+        section.appendChild(takeQuiz);
+        return section;
+    }
+
+    if (activeQuizTopicId !== topic.id ||
+        activeQuizAnswers.length !== topic.quiz.length) {
+        activeQuizTopicId = topic.id;
+        activeQuizQuestionIndex = 0;
+        activeQuizAnswers = new Array(topic.quiz.length).fill(-1);
+    }
+    const form = document.createElement("form");
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const selected = form.querySelector('input[name="quiz-' + topic.id + "-" +
+            activeQuizQuestionIndex + '"]:checked');
+        if (!selected) return;
+        activeQuizAnswers[activeQuizQuestionIndex] = Number(selected.value);
+        if (activeQuizQuestionIndex < topic.quiz.length - 1) {
+            activeQuizQuestionIndex += 1;
+            renderQuestion();
+            return;
+        }
+        submitTopicQuiz(topic, activeQuizAnswers.slice());
+    });
+
+    function renderQuestion() {
+        form.replaceChildren();
+        const questionIndex = activeQuizQuestionIndex;
+        const progress = document.createElement("p");
+        progress.className = "course-view-meta";
+        progress.textContent = "Question " + (questionIndex + 1) + " of " + topic.quiz.length;
+        const fieldset = document.createElement("fieldset");
+        fieldset.className = "quiz-question";
+        const legend = document.createElement("legend");
+        const question = topic.quiz[questionIndex];
+        legend.textContent = question.question;
+        fieldset.appendChild(legend);
+        question.options.forEach(function (option, optionIndex) {
+            const label = document.createElement("label");
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = "quiz-" + topic.id + "-" + questionIndex;
+            input.value = String(optionIndex);
+            input.required = true;
+            input.checked = activeQuizAnswers[questionIndex] === optionIndex;
+            const text = document.createElement("span");
+            text.textContent = option;
+            label.append(input, text);
+            fieldset.appendChild(label);
+        });
+        form.append(progress, fieldset);
+        const submit = document.createElement("button");
+        submit.type = "submit";
+        submit.className = "course-button";
+        submit.textContent = questionIndex === topic.quiz.length - 1
+            ? attempts.length ? "Submit Retake" : "Submit Quiz"
+            : "Next Question";
+        form.appendChild(submit);
+    }
+
+    renderQuestion();
+    section.appendChild(form);
+    return section;
+}
+
+function getSkillReviewTopics(course, enrollment) {
+    const completedIds = new Set(enrollment.completedTopicIds || []);
+    const bySkill = new Map();
+    allTopics(course).forEach(function (topic) {
+        if (!completedIds.has(topic.id)) return;
+        const key = topic.skill.toLowerCase();
+        const group = bySkill.get(key) || { name: topic.skill, topics: [] };
+        group.topics.push(topic);
+        bySkill.set(key, group);
+    });
+    return Array.from(bySkill.values());
+}
+
+function renderSkillReview(course, enrollment) {
+    skillReviewList.replaceChildren();
+    const groups = getSkillReviewTopics(course, enrollment);
+    const existingSkills = Array.isArray(profile.skills) ? profile.skills : [];
+    groups.forEach(function (group, skillIndex) {
+        group.topics.forEach(function (topic, topicIndex) {
+            const label = document.createElement("label");
+            label.className = "skill-review-item";
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = true;
+            checkbox.dataset.skillName = group.name;
+            checkbox.dataset.topicTitle = topic.title;
+            const knownSkill = existingSkills.find(function (skill) {
+                const name = typeof skill === "string"
+                    ? skill
+                    : skill && (skill.name || skill.title || skill.skill);
+                return typeof name === "string" && name.toLowerCase() === group.name.toLowerCase();
+            });
+            const knownTopic = knownSkill && typeof knownSkill === "object" &&
+                Array.isArray(knownSkill.topics) && knownSkill.topics.some(function (item) {
+                    const title = typeof item === "string" ? item : item && item.title;
+                    return typeof title === "string" && title.toLowerCase() === topic.title.toLowerCase();
+                });
+            const text = document.createElement("span");
+            text.textContent = group.name + " — " + topic.title +
+                (knownTopic ? " (already in Skills)" : "");
+            label.append(checkbox, text);
+            checkbox.id = "review-topic-" + skillIndex + "-" + topicIndex;
+            label.htmlFor = checkbox.id;
+            skillReviewList.appendChild(label);
+        });
+    });
+    skillReview.hidden = !enrollment.completedAt;
+    if (enrollment.skillsReviewedAt) {
+        skillReviewStatus.textContent = "Completed concepts have been reviewed and added to Skills.";
+        document.getElementById("saveSkillsReview").textContent = "Update Skills with selected concepts";
+    } else {
+        skillReviewStatus.textContent = "";
+        document.getElementById("saveSkillsReview").textContent = "Add selected concepts to Skills";
+    }
+}
+
+function isModuleUnlocked(moduleIndex, enrollment, preview) {
+    return preview || !enrollment || moduleIndex === 0 ||
+        moduleComplete(activeCourse.modules[moduleIndex - 1], enrollment);
+}
+
+function isTopicUnlocked(moduleIndex, topicIndex, enrollment, preview) {
+    if (preview || !enrollment) return true;
+    if (!isModuleUnlocked(moduleIndex, enrollment, false)) return false;
+    if (moduleIndex === 0 && topicIndex === 0) return true;
+    if (topicIndex > 0) {
+        const module = activeCourse.modules[moduleIndex];
+        return isTopicComplete(enrollment, module.topics[topicIndex - 1], module);
+    }
+    return moduleComplete(activeCourse.modules[moduleIndex - 1], enrollment);
+}
+
+function findTopicLocation(course, topicId) {
+    for (let moduleIndex = 0; moduleIndex < course.modules.length; moduleIndex++) {
+        const topicIndex = course.modules[moduleIndex].topics.findIndex(function (topic) {
+            return topic.id === topicId;
+        });
+        if (topicIndex >= 0) return { moduleIndex: moduleIndex, topicIndex: topicIndex };
+    }
+    return null;
+}
+
+function persistLearningPosition(moduleIndex, topic) {
+    if (!activeEnrollment) return true;
+    const nextProfile = cloneProfile();
+    const enrollment = findEnrollment(nextProfile, activeCourse.id);
+    if (!enrollment) return false;
+    enrollment.activeModuleId = activeCourse.modules[moduleIndex].id;
+    enrollment.activeTopicId = topic.id;
+    try {
+        saveProfile(nextProfile);
+        activeEnrollment = findEnrollment(profile, activeCourse.id);
+        return true;
+    } catch (error) {
+        console.error("Unable to save current learning position:", error);
+        courseStatus.textContent = "Your current lesson could not be saved. Please try again.";
+        return false;
+    }
+}
+
+function selectLearningTopic(moduleIndex, topicIndex) {
+    const module = activeCourse.modules[moduleIndex];
+    const topic = module && module.topics[topicIndex];
+    if (!topic || !isTopicUnlocked(moduleIndex, topicIndex, activeEnrollment, !activeEnrollment)) return;
+    activeModuleIndex = moduleIndex;
+    activeTopicId = topic.id;
+    quizOpenTopicId = "";
+    if (!persistLearningPosition(moduleIndex, topic)) return;
+    renderLearningWorkspace();
+}
+
+function renderModuleNavigation() {
+    moduleNavigation.replaceChildren();
+    const enrollment = activeEnrollment;
+    const preview = !enrollment;
+    const completedModules = activeCourse.modules.filter(function (module) {
+        return moduleComplete(module, enrollment);
+    }).length;
+    document.getElementById("moduleSidebarSummary").textContent =
+        "Modules · " + completedModules + "/" + activeCourse.modules.length + " complete";
+
+    activeCourse.modules.forEach(function (module, moduleIndex) {
+        const unlocked = isModuleUnlocked(moduleIndex, enrollment, preview);
+        const completed = moduleComplete(module, enrollment);
+        const doneTopics = module.topics.filter(function (topic) {
+            return isTopicComplete(enrollment, topic, module);
+        }).length;
+        const percent = module.topics.length
+            ? Math.round(doneTopics / module.topics.length * 100)
+            : 0;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "learning-nav-item module-nav-item" +
+            (moduleIndex === activeModuleIndex ? " is-active" : "");
+        button.disabled = !unlocked;
+        button.setAttribute("aria-current", moduleIndex === activeModuleIndex ? "step" : "false");
+        const number = document.createElement("span");
+        number.className = "module-nav-number";
+        number.textContent = String(moduleIndex + 1);
+        const content = document.createElement("span");
+        const title = document.createElement("span");
+        title.className = "module-nav-title";
+        title.textContent = module.title;
+        const state = document.createElement("span");
+        state.className = "module-nav-state";
+        state.textContent = !unlocked
+            ? "Locked"
+            : completed
+                ? "Completed"
+                : preview
+                    ? "Preview"
+                    : doneTopics
+                        ? "In progress · " + percent + "%"
+                        : "Available · 0%";
+        const track = document.createElement("span");
+        track.className = "module-nav-progress";
+        track.setAttribute("role", "progressbar");
+        track.setAttribute("aria-label", module.title + " progress");
+        track.setAttribute("aria-valuemin", "0");
+        track.setAttribute("aria-valuemax", "100");
+        track.setAttribute("aria-valuenow", String(percent));
+        const fill = document.createElement("span");
+        fill.style.width = percent + "%";
+        track.appendChild(fill);
+        content.append(title, state, track);
+        button.append(number, content);
+        button.addEventListener("click", function () {
+            const preferred = enrollment && enrollment.activeModuleId === module.id
+                ? module.topics.findIndex(function (topic) { return topic.id === enrollment.activeTopicId; })
+                : -1;
+            let topicIndex = preferred;
+            if (topicIndex < 0) {
+                topicIndex = module.topics.findIndex(function (topic) {
+                    return !isTopicComplete(enrollment, topic, module);
+                });
+            }
+            if (topicIndex < 0) topicIndex = 0;
+            selectLearningTopic(moduleIndex, topicIndex);
+            if (window.matchMedia("(max-width: 820px)").matches) {
+                moduleSidebar.open = false;
+                topicSidebar.open = true;
+            }
+        });
+        moduleNavigation.appendChild(button);
+    });
+}
+
+function renderTopicNavigation() {
+    topicNavigation.replaceChildren();
+    const module = activeCourse.modules[activeModuleIndex];
+    const enrollment = activeEnrollment;
+    const preview = !enrollment;
+    document.getElementById("topicSidebarSummary").textContent =
+        "Module " + (activeModuleIndex + 1) + " subtopics";
+    module.topics.forEach(function (topic, topicIndex) {
+        const unlocked = isTopicUnlocked(activeModuleIndex, topicIndex, enrollment, preview);
+        const completed = isTopicComplete(enrollment, topic, module);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "learning-nav-item topic-nav-item" +
+            (topic.id === activeTopicId ? " is-active" : "");
+        button.disabled = !unlocked;
+        button.setAttribute("aria-current", topic.id === activeTopicId ? "step" : "false");
+        const number = document.createElement("span");
+        number.className = "topic-nav-number";
+        number.textContent = (activeModuleIndex + 1) + "." + (topicIndex + 1);
+        const title = document.createElement("span");
+        title.textContent = topic.title;
+        const state = document.createElement("span");
+        state.className = "topic-nav-state";
+        state.textContent = completed
+            ? "Completed · quiz passed"
+            : !unlocked
+                ? "Locked · finish the previous quiz"
+                : Array.isArray(enrollment && enrollment.readTopicIds) &&
+                    enrollment.readTopicIds.includes(topic.id)
+                    ? "Quiz pending"
+                    : topic.id === activeTopicId
+                        ? "Current topic"
+                        : "Available";
+        button.append(number, title, state);
+        button.addEventListener("click", function () {
+            selectLearningTopic(activeModuleIndex, topicIndex);
+            if (window.matchMedia("(max-width: 820px)").matches) {
+                topicSidebar.open = false;
+            }
+        });
+        topicNavigation.appendChild(button);
+    });
+}
+
+function renderLessonSteps() {
+    const previousButton = document.getElementById("previousTopicButton");
+    const nextButton = document.getElementById("nextTopicButton");
+    const module = activeCourse.modules[activeModuleIndex];
+    const topicIndex = module.topics.findIndex(function (topic) {
+        return topic.id === activeTopicId;
+    });
+    const canPrevious = activeModuleIndex > 0 || topicIndex > 0;
+    previousButton.hidden = !canPrevious;
+    previousButton.onclick = function () {
+        if (topicIndex > 0) {
+            selectLearningTopic(activeModuleIndex, topicIndex - 1);
+        } else if (activeModuleIndex > 0) {
+            const previousModuleIndex = activeModuleIndex - 1;
+            const previousModule = activeCourse.modules[previousModuleIndex];
+            selectLearningTopic(previousModuleIndex, previousModule.topics.length - 1);
+        }
+    };
+
+    const nextPosition = getNextTopicPosition(activeModuleIndex, topicIndex, activeEnrollment);
+    nextButton.hidden = !nextPosition;
+    nextButton.disabled = !nextPosition;
+    nextButton.textContent = nextPosition &&
+        nextPosition.moduleIndex > activeModuleIndex
+        ? "Continue to Next Module"
+        : "Continue to Next Topic";
+    nextButton.onclick = function () {
+        if (nextPosition) {
+            selectLearningTopic(nextPosition.moduleIndex, nextPosition.topicIndex);
+        }
+    };
+}
+
+function getNextTopicPosition(moduleIndex, topicIndex, enrollment) {
+    const module = activeCourse.modules[moduleIndex];
+    if (topicIndex < module.topics.length - 1 &&
+        isTopicComplete(enrollment, module.topics[topicIndex], module)) {
+        return { moduleIndex: moduleIndex, topicIndex: topicIndex + 1 };
+    }
+    if (topicIndex === module.topics.length - 1 &&
+        moduleIndex < activeCourse.modules.length - 1 &&
+        moduleComplete(module, enrollment)) {
+        return { moduleIndex: moduleIndex + 1, topicIndex: 0 };
+    }
+    return null;
+}
+
+function quizScoreForTopics(topics, enrollment) {
+    const results = topics.map(function (topic) {
+        const attempts = getTopicAttempts(enrollment, topic.id);
+        if (!attempts.length) return null;
+        return attempts.reduce(function (best, attempt) {
+            return !best || attempt.score > best.score ? attempt : best;
+        }, null);
+    }).filter(Boolean);
+    if (!results.length) return 0;
+    const points = results.reduce(function (sum, result) {
+        return sum + result.score;
+    }, 0);
+    const possible = results.reduce(function (sum, result) {
+        return sum + result.total;
+    }, 0);
+    return possible ? Math.round(points / possible * 100) : 0;
+}
+
+function renderModuleCompletion(module, moduleIndex) {
+    const summary = document.createElement("section");
+    summary.className = "module-completion-summary";
+    const heading = document.createElement("h4");
+    heading.textContent = "Module " + (moduleIndex + 1) + " complete";
+    const detail = document.createElement("p");
+    detail.textContent = module.topics.length + " subtopic quizzes passed · Best-attempt module score: " +
+        quizScoreForTopics(module.topics, activeEnrollment) + "%";
+    summary.append(heading, detail);
+    if (moduleIndex < activeCourse.modules.length - 1) {
+        const nextStep = document.createElement("p");
+        nextStep.textContent = "All lessons, quizzes, and practice in this module are complete.";
+        const continueButton = document.createElement("button");
+        continueButton.type = "button";
+        continueButton.className = "course-button";
+        continueButton.textContent = "Continue to Next Module";
+        continueButton.addEventListener("click", function () {
+            selectLearningTopic(moduleIndex + 1, 0);
+        });
+        summary.append(nextStep, continueButton);
+    } else {
+        const finished = document.createElement("p");
+        finished.textContent = "All required subtopics and quizzes are complete.";
+        summary.appendChild(finished);
+    }
+    return summary;
+}
+
+function renderLearningWorkspace() {
+    const module = activeCourse.modules[activeModuleIndex];
+    let topicIndex = module.topics.findIndex(function (topic) {
+        return topic.id === activeTopicId;
+    });
+    if (topicIndex < 0) topicIndex = 0;
+    const topic = module.topics[topicIndex];
+    activeTopicId = topic.id;
+    renderModuleNavigation();
+    renderTopicNavigation();
+    lessonContent.replaceChildren(renderTopic(
+        topic,
+        activeModuleIndex,
+        topicIndex,
+        activeEnrollment,
+        !activeEnrollment
+    ));
+    moduleAssessment.replaceChildren(
+        renderTopicQuiz(topic, module, activeEnrollment, !activeEnrollment)
+    );
+    if (activeEnrollment && moduleComplete(module, activeEnrollment)) {
+        moduleAssessment.appendChild(renderModuleCompletion(module, activeModuleIndex));
+    }
+    renderLessonSteps();
+
+    const progress = courseProgress(activeCourse, activeEnrollment);
+    const totalAttempts = activeEnrollment && activeEnrollment.quizAttempts
+        ? Object.keys(activeEnrollment.quizAttempts).reduce(function (total, topicId) {
+            return total + getTopicAttempts(activeEnrollment, topicId).length;
+        }, 0)
+        : 0;
+    document.getElementById("courseProgressText").textContent = activeEnrollment
+        ? progress.text
+        : "Preview all modules and subtopics before enrolling";
+    document.getElementById("courseProgressPercent").textContent = progress.percent + "%";
+    document.getElementById("courseProgressFill").style.width = progress.percent + "%";
+    document.getElementById("courseProgressTrack").setAttribute("aria-valuenow", String(progress.percent));
+    document.getElementById("courseProgressDetail").textContent = activeEnrollment
+        ? "Current learning topic: " + topic.title + " · Quiz attempts: " + totalAttempts +
+            " · " + progress.detail
+        : "Enroll to save your current topic, quiz results, and course progress.";
+}
+
+function renderCourseCompletionSummary(course, enrollment) {
+    courseCompletionSummary.replaceChildren();
+    courseCompletionSummary.hidden = !enrollment || !enrollment.completedAt;
+    if (!courseCompletionSummary.hidden) {
+        const heading = document.createElement("h3");
+        heading.textContent = "Course completed!";
+        const summary = document.createElement("p");
+        summary.textContent = course.title + " · " + course.modules.length +
+            " modules completed · " + allTopics(course).length +
+            " subtopics completed with quizzes and practice · Overall best-attempt score: " +
+            quizScoreForTopics(allTopics(course), enrollment) + "%.";
+        const certificate = document.createElement("p");
+        const certificateRecord = (Array.isArray(profile.certifications) ? profile.certifications : [])
+            .find(function (item) {
+                return item && item.generatedByASPIRA === true &&
+                    item.courseCompletionCourseId === course.id;
+            });
+        certificate.textContent = certificateRecord
+            ? certificateRecord.name + " is ready. Certificate ID: " +
+                (certificateRecord.credentialId || "Available in Participated Certificates") + "."
+            : "Your course completion certificate is available in Participated Certificates.";
+        const certificateLink = document.createElement("a");
+        certificateLink.href = "participated-certificates.html";
+        certificateLink.textContent = "View Participated Certificates";
+        courseCompletionSummary.append(heading, summary, certificate, certificateLink);
+    }
+}
+
+function renderCourse(course, domain, enrollment) {
+    activeCourse = course;
+    activeEnrollment = enrollment;
+    courseDashboard.hidden = true;
+    courseView.hidden = false;
+    document.getElementById("pageTitle").textContent = enrollment ? "My Learning" : "Explore a Course";
+    document.getElementById("pageIntro").textContent = enrollment
+        ? "Your lessons, quiz attempts, practice work, and learning position are saved to your ASPIRA account."
+        : "Preview every module and subtopic. Enroll to save progress, complete required practice, and unlock lessons.";
+    document.getElementById("courseDomain").textContent = domain;
+    document.getElementById("courseTitle").textContent = course.title;
+    document.getElementById("courseDescription").textContent = course.description;
+    const enrollButton = document.getElementById("courseEnrollButton");
+    enrollButton.hidden = Boolean(enrollment);
+    enrollButton.disabled = !hasPrerequisite(course, profile);
+    enrollButton.title = enrollButton.disabled
+        ? "Complete the foundation course or learn a prerequisite skill first."
+        : "";
+    enrollButton.textContent = enrollButton.disabled
+        ? "Prerequisite required"
+        : "Enroll in course";
+    enrollButton.onclick = function () {
+        enrollInCourse(course, domain);
+    };
+    const prerequisiteText = course.prerequisite
+        ? "Prerequisite: complete " + ((catalog.findCourse(course.prerequisite) || {}).course || {}).title +
+            " or already have a relevant skill."
+        : "No prerequisite course. Start with the foundations.";
+    document.getElementById("coursePrerequisite").textContent = prerequisiteText;
+    const objectives = document.getElementById("courseObjectives");
+    objectives.replaceChildren();
+    course.objectives.forEach(function (objective) {
+        const item = document.createElement("li");
+        item.textContent = objective;
+        objectives.appendChild(item);
+    });
+
+    let startingModule = 0;
+    let startingTopic = 0;
+    if (enrollment && enrollment.activeModuleId) {
+        const savedModule = course.modules.findIndex(function (module) {
+            return module.id === enrollment.activeModuleId;
+        });
+        if (savedModule >= 0 && isModuleUnlocked(savedModule, enrollment, false)) {
+            startingModule = savedModule;
+            const savedTopic = course.modules[savedModule].topics.findIndex(function (topic) {
+                return topic.id === enrollment.activeTopicId;
+            });
+            if (savedTopic >= 0 && isTopicUnlocked(savedModule, savedTopic, enrollment, false)) {
+                startingTopic = savedTopic;
+            }
+        }
+    } else if (enrollment) {
+        const nextModule = course.modules.findIndex(function (module, index) {
+            return isModuleUnlocked(index, enrollment, false) && !moduleComplete(module, enrollment);
+        });
+        if (nextModule >= 0) {
+            startingModule = nextModule;
+            const nextTopic = course.modules[nextModule].topics.findIndex(function (topic, index) {
+                return isTopicUnlocked(nextModule, index, enrollment, false) &&
+                    !isTopicComplete(enrollment, topic, course.modules[nextModule]);
+            });
+            startingTopic = Math.max(0, nextTopic);
+        }
+    }
+    activeModuleIndex = startingModule;
+    activeTopicId = course.modules[startingModule].topics[startingTopic].id;
+    quizOpenTopicId = "";
+
+    if (window.matchMedia("(max-width: 820px)").matches) {
+        moduleSidebar.open = false;
+        topicSidebar.open = false;
+    }
+    renderLearningWorkspace();
+    renderCourseCompletionSummary(course, enrollment);
+    if (enrollment && enrollment.completedAt) {
+        renderSkillReview(course, enrollment);
+    } else {
+        skillReview.hidden = true;
+    }
+    window.scrollTo(0, 0);
+}
+
+function markTopicRead(topicId) {
+    if (!activeEnrollment) return;
+    const nextProfile = cloneProfile();
+    const enrollment = findEnrollment(nextProfile, activeCourse.id);
+    if (!enrollment) return;
+    if (!Array.isArray(enrollment.readTopicIds)) enrollment.readTopicIds = [];
+    if (!enrollment.readTopicIds.includes(topicId)) enrollment.readTopicIds.push(topicId);
+    try {
+        saveProfile(nextProfile);
+        activeEnrollment = findEnrollment(profile, activeCourse.id);
+        courseStatus.textContent = "Lesson marked complete. Pass the quiz and finish both practice tasks to unlock the next subtopic.";
+        renderLearningWorkspace();
+    } catch (error) {
+        console.error("Unable to save lesson completion:", error);
+        courseStatus.textContent = "Your lesson completion could not be saved. Please try again.";
+    }
+}
+
+function submitTopicQuiz(topic, answers) {
+    const score = topic.quiz.reduce(function (total, question, index) {
+        return total + (answers[index] === question.answer ? 1 : 0);
+    }, 0);
+    const passed = score >= Math.ceil(topic.quiz.length * 0.8);
+    const nextProfile = cloneProfile();
+    const enrollment = findEnrollment(nextProfile, activeCourse.id);
+    if (!enrollment) return;
+    if (!enrollment.quizAttempts || typeof enrollment.quizAttempts !== "object") {
+        enrollment.quizAttempts = {};
+    }
+    if (!Array.isArray(enrollment.quizAttempts[topic.id])) {
+        enrollment.quizAttempts[topic.id] = [];
+    }
+    enrollment.quizAttempts[topic.id].push({
+        score: score,
+        total: topic.quiz.length,
+        percentage: Math.round(score / topic.quiz.length * 100),
+        passed: passed,
+        answers: answers,
+        completedAt: new Date().toISOString()
+    });
+    if (!Array.isArray(enrollment.readTopicIds)) enrollment.readTopicIds = [];
+    if (!enrollment.readTopicIds.includes(topic.id)) enrollment.readTopicIds.push(topic.id);
+    if (passed) {
+        if (!Array.isArray(enrollment.completedTopicIds)) enrollment.completedTopicIds = [];
+        if (!enrollment.completedTopicIds.includes(topic.id)) {
+            enrollment.completedTopicIds.push(topic.id);
+        }
+    }
+
+    const location = findTopicLocation(activeCourse, topic.id);
+    const module = location && activeCourse.modules[location.moduleIndex];
+    const completed = syncCourseCompletion(nextProfile, enrollment);
+    try {
+        quizOpenTopicId = topic.id;
+        activeQuizTopicId = topic.id;
+        activeQuizQuestionIndex = 0;
+        activeQuizAnswers = new Array(topic.quiz.length).fill(-1);
+        saveProfile(nextProfile);
+        courseStatus.textContent = passed
+            ? completed
+                ? "Course completed. Your learning record and score are saved."
+                : module && moduleComplete(module, enrollment)
+                    ? "Subtopic quiz passed. Module complete; continue to the next module."
+                    : "Subtopic quiz passed. Complete both practice tasks above to unlock the next subtopic."
+            : "Quiz attempt saved. Review the answers and retake the quiz.";
+        renderCourse(activeCourse, enrollment.domain || pageDomain, findEnrollment(profile, activeCourse.id));
+    } catch (error) {
+        console.error("Unable to save subtopic quiz attempt:", error);
+        courseStatus.textContent = "Could not save this quiz attempt. Please try again.";
+    }
+}
+
+function addSelectedSkills() {
+    if (!activeCourse || !activeEnrollment || !activeEnrollment.completedAt) return;
+    const selected = Array.from(skillReviewList.querySelectorAll("input[type=checkbox]:checked"))
+        .map(function (checkbox) {
+            return { skill: checkbox.dataset.skillName, title: checkbox.dataset.topicTitle };
+        });
+    if (!selected.length) {
+        skillReviewStatus.textContent = "Select at least one completed concept to add to Skills.";
+        return;
+    }
+    const nextProfile = cloneProfile();
+    if (!Array.isArray(nextProfile.skills)) nextProfile.skills = [];
+    selected.forEach(function (concept) {
+        let skill = nextProfile.skills.find(function (item) {
+            const name = typeof item === "string" ? item : item && (item.name || item.title || item.skill);
+            return typeof name === "string" && name.toLowerCase() === concept.skill.toLowerCase();
+        });
+        if (typeof skill === "string") {
+            const index = nextProfile.skills.indexOf(skill);
+            skill = { name: skill, title: skill, topics: [] };
+            nextProfile.skills[index] = skill;
+        }
+        if (!skill) {
+            skill = {
+                id: "skill-" + Date.now().toString(36),
+                name: concept.skill,
+                title: concept.skill,
+                learned: true,
+                dateAdded: new Date().toISOString(),
+                topics: []
+            };
+            nextProfile.skills.push(skill);
+        }
+        if (!Array.isArray(skill.topics)) skill.topics = [];
+        const exists = skill.topics.some(function (topic) {
+            const title = typeof topic === "string" ? topic : topic && topic.title;
+            return typeof title === "string" && title.toLowerCase() === concept.title.toLowerCase();
+        });
+        if (!exists) {
+            skill.topics.push({
+                id: "course-topic-" + Date.now().toString(36) + "-" +
+                    Math.random().toString(36).slice(2, 7),
+                title: concept.title,
+                sourceCourseId: activeCourse.id
+            });
+        }
+        skill.learned = true;
+        if (!Array.isArray(skill.sourceCourseIds)) skill.sourceCourseIds = [];
+        if (!skill.sourceCourseIds.includes(activeCourse.id)) {
+            skill.sourceCourseIds.push(activeCourse.id);
+        }
+    });
+    const savedEnrollment = findEnrollment(nextProfile, activeCourse.id);
+    savedEnrollment.skillsReviewedAt = new Date().toISOString();
+    try {
+        saveProfile(nextProfile);
+        activeEnrollment = findEnrollment(profile, activeCourse.id);
+        renderCourse(activeCourse, activeEnrollment.domain || pageDomain, activeEnrollment);
+        skillReviewStatus.textContent = "Selected completed concepts were added to your Skills portfolio.";
+    } catch (error) {
+        console.error("Unable to save reviewed course skills:", error);
+        skillReviewStatus.textContent = "Could not update Skills. Please try again.";
+    }
+}
+
+document.getElementById("saveSkillsReview").addEventListener("click", addSelectedSkills);
+
+if (requestedCourseId && pageCourse) {
+    const enrollment = findEnrollment(profile, pageCourse.id);
+    renderCourse(pageCourse, pageDomain || "Learning", enrollment);
+} else {
+    renderDashboard();
+}
+</script>
+</body>
+</html>

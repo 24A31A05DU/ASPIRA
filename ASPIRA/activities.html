@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Activities | ASPIRA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+
+    <style>
+        .page-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header p {
+            opacity: .6;
+        }
+
+        .primary-btn {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 11px;
+            color: white;
+            background: linear-gradient(135deg,#4b2cff,#2378ff);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .activity-form {
+            display: none;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.08);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            opacity: .7;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,.1);
+            background: rgba(255,255,255,.05);
+            color: white;
+            font-family: inherit;
+        }
+
+        .field select option {
+            color: black;
+        }
+
+        .field textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .save-btn {
+            margin-top: 20px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #4b2cff;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 20px;
+        }
+
+        .activity-card {
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.08);
+        }
+
+        .activity-icon {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .activity-type {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: rgba(75,44,255,.18);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .activity-card h3 {
+            margin: 5px 0;
+        }
+
+        .activity-meta {
+            opacity: .6;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        .activity-description {
+            opacity: .7;
+            line-height: 1.6;
+        }
+
+        .delete-btn {
+            margin-top: 15px;
+            padding: 9px 14px;
+            border-radius: 9px;
+            border: none;
+            background: rgba(255,70,70,.1);
+            color: #ff7777;
+            cursor: pointer;
+        }
+
+        .empty {
+            padding: 60px;
+            text-align: center;
+            opacity: .6;
+            border: 1px dashed rgba(255,255,255,.15);
+            border-radius: 18px;
+        }
+
+        @media(max-width:800px) {
+
+            .activities-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="aspira.css">
+</head>
+
+<body>
+
+<div class="app-page">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            ASPIRA
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="skills.html">Skills</a>
+            <a href="certifications.html">Certifications</a>
+            <a href="projects.html">Projects</a>
+            <a class="active" href="activities.html">Activities</a>
+            <a href="interests.html">Interests</a>
+            <a href="Carrer-goals.html">Career Goal</a>
+            <a href="company-roadmaps.html">Company Roadmaps</a>
+            <a href="progress.html">Progress</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+    </aside>
+
+    <main class="app-main">
+
+        <div class="page-container">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Activities</h1>
+                    <p>
+                        Track experiences beyond academics.
+                    </p>
+                </div>
+
+                <button class="primary-btn" onclick="toggleForm()">
+                    + Add Activity
+                </button>
+
+            </div>
+
+            <div class="activity-form" id="activityForm">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Activity Name</label>
+                        <input
+                            id="activityName"
+                            placeholder="e.g. DIGITwinTHON 2K26">
+                    </div>
+
+                    <div class="field">
+                        <label>Activity Type</label>
+
+                        <select id="activityType">
+
+                            <option>Hackathon</option>
+                            <option>Internship</option>
+                            <option>Workshop</option>
+                            <option>Competition</option>
+                            <option>Club Activity</option>
+                            <option>Paper Presentation</option>
+                            <option>Conference</option>
+                            <option>Volunteering</option>
+                            <option>Other</option>
+
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Organization</label>
+                        <input
+                            id="activityOrg"
+                            placeholder="College / Company / Organization">
+                    </div>
+
+                    <div class="field">
+                        <label>Date</label>
+                        <input
+                            type="date"
+                            id="activityDate">
+                    </div>
+
+                    <div class="field full">
+                        <label>Description</label>
+
+                        <textarea
+                            id="activityDescription"
+                            placeholder="What did you do or learn?"></textarea>
+
+                    </div>
+
+                    <div class="field full">
+                        <label>Proof or Event Link</label>
+                        <input type="url" id="activityProof" placeholder="https://...">
+                    </div>
+
+                </div>
+
+                <button class="save-btn" onclick="addActivity()">
+                    Save Activity
+                </button>
+
+            </div>
+
+            <div class="activities-grid" id="activitiesGrid"></div>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="app-shell.js"></script>
+<script>
+
+let data = window.ASPIRAProfileStore.load();
+
+if (!Array.isArray(data.activities)) {
+    data.activities = [];
+}
+
+function saveData() {
+
+    window.ASPIRAProfileStore.save(data);
+}
+
+function toggleForm() {
+
+    const form =
+        document.getElementById("activityForm");
+
+    form.style.display =
+        form.style.display === "block"
+        ? "none"
+        : "block";
+}
+
+let editingActivityIndex = -1;
+
+function addActivity() {
+
+    const name =
+        document.getElementById("activityName").value.trim();
+
+    const type =
+        document.getElementById("activityType").value;
+
+    const organization =
+        document.getElementById("activityOrg").value.trim();
+
+    const date =
+        document.getElementById("activityDate").value;
+
+    const description =
+        document.getElementById("activityDescription").value.trim();
+    const proof =
+        document.getElementById("activityProof").value.trim();
+
+    if (!name) {
+
+        alert("Please enter activity name.");
+
+        return;
+    }
+
+    const activity = { name, type, organization, date, description, proof };
+    if (editingActivityIndex >= 0) {
+        data.activities[editingActivityIndex] = activity;
+    } else {
+        data.activities.push(activity);
+    }
+
+    saveData();
+    editingActivityIndex = -1;
+
+    document.getElementById("activityName").value = "";
+    document.getElementById("activityOrg").value = "";
+    document.getElementById("activityDate").value = "";
+    document.getElementById("activityDescription").value = "";
+    document.getElementById("activityProof").value = "";
+    document.querySelector("#activityForm .save-btn").textContent = "Save Activity";
+
+    renderActivities();
+}
+
+function editActivity(index) {
+    const activity = data.activities[index];
+    if (!activity) return;
+    editingActivityIndex = index;
+    document.getElementById("activityName").value = activity.name || "";
+    document.getElementById("activityType").value = activity.type || "Other";
+    document.getElementById("activityOrg").value = activity.organization || "";
+    document.getElementById("activityDate").value = activity.date || "";
+    document.getElementById("activityDescription").value = activity.description || "";
+    document.getElementById("activityProof").value = activity.proof || "";
+    document.querySelector("#activityForm .save-btn").textContent = "Update Activity";
+    document.getElementById("activityForm").style.display = "block";
+}
+
+function deleteActivity(index) {
+
+    if (confirm("Remove this activity?")) {
+
+        data.activities.splice(index,1);
+
+        saveData();
+
+        renderActivities();
+    }
+}
+
+function renderActivities() {
+
+    const grid =
+        document.getElementById("activitiesGrid");
+
+    if (data.activities.length === 0) {
+
+        grid.innerHTML = `
+            <div class="empty">
+
+                <h3>No activities added yet</h3>
+
+                <p>
+                    Add hackathons, internships,
+                    workshops and other experiences.
+                </p>
+
+            </div>
+        `;
+
+        return;
+    }
+
+    grid.innerHTML =
+        data.activities.map((activity,index) => {
+
+            const date =
+                activity.date
+                ? new Date(activity.date)
+                    .toLocaleDateString(
+                        "en-IN",
+                        {
+                            day:"2-digit",
+                            month:"short",
+                            year:"numeric"
+                        }
+                    )
+                : "Date not added";
+
+            return `
+
+                <div class="activity-card">
+
+                    <div class="activity-icon">
+                        🌟
+                    </div>
+
+                    <span class="activity-type">
+                        ${escapeHTML(activity.type)}
+                    </span>
+
+                    <h3>
+                        ${escapeHTML(activity.name)}
+                    </h3>
+
+                    <div class="activity-meta">
+                        ${escapeHTML(
+                            activity.organization ||
+                            "Organization not added"
+                        )}
+                    </div>
+
+                    <div class="activity-meta">
+                        ${date}
+                    </div>
+
+                    <p class="activity-description">
+                        ${escapeHTML(
+                            activity.description ||
+                            "No description added."
+                        )}
+                    </p>
+
+                    ${activity.proof
+                        ? `<div class="activity-meta"><a href="${escapeHTML(activity.proof)}" target="_blank" rel="noopener noreferrer">View proof</a></div>`
+                        : ""}
+
+                    <button
+                        class="delete-btn"
+                        onclick="editActivity(${index})">
+                        Edit
+                    </button>
+
+                    <button
+                        class="delete-btn"
+                        onclick="deleteActivity(${index})">
+                        Delete
+                    </button>
+
+                </div>
+
+            `;
+
+        }).join("");
+}
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+}
+
+renderActivities();
+
+</script>
+
+</body>
+</html>

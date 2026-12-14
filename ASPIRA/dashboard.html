@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | ASPIRA</title>
+    <meta name="description" content="Your ASPIRA student growth dashboard.">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="aspira.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         APPLICATION LAYOUT
+    ========================================== -->
+
+    <div class="app-page">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <button
+                class="sidebar-close"
+                id="sidebarClose"
+                type="button"
+                aria-label="Close sidebar"
+                title="Close sidebar"
+            >
+                &times;
+            </button>
+
+            <a href="dashboard.html" class="brand">
+                ASPIRA
+            </a>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+
+                <a href="dashboard.html" class="active" aria-current="page">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="profile.html">
+                    <span>◉</span> Profile
+                </a>
+
+                <a href="skills.html">
+                    <span>✦</span> Skills
+                </a>
+
+                <a href="certifications.html">
+                    <span>▣</span> Certifications
+                </a>
+
+                <a href="projects.html">
+                    <span>◈</span> Projects
+                </a>
+
+                <a href="activities.html">
+                    <span>◇</span> Activities
+                </a>
+
+                <a href="interests.html">
+                    <span>◎</span> Interests
+                </a>
+
+                <a href="Carrer-goals.html">
+                    <span>⌁</span> Career Goal
+                </a>
+
+                <a href="company-roadmaps.html">
+                    <span>▣</span> Company Roadmaps
+                </a>
+
+                <a href="progress.html">
+                    <span>◔</span> Progress
+                </a>
+
+            </nav>
+
+            <a href="settings.html" class="side-bottom">
+                <span>⚙</span> Settings
+            </a>
+
+        </aside>
+
+
+        <!-- =========================================
+             MAIN CONTENT
+        ========================================== -->
+
+        <main class="app-main" id="mainContent">
+
+            <!-- HEADER -->
+
+            <header class="app-header">
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu"
+                    type="button"
+                    aria-label="Open sidebar"
+                    aria-controls="sidebar"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <div>
+                    <span class="eyebrow">
+                        ASPIRA / DASHBOARD
+                    </span>
+
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="header-user">
+
+                    <div class="header-user-info">
+                        <span id="headerName">Srav</span>
+                        <small>Student</small>
+                    </div>
+
+                    <button
+                        class="avatar"
+                        id="avatar"
+                        type="button"
+                        aria-label="User profile"
+                    >
+                        S
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME HERO -->
+
+            <section class="dashboard-welcome">
+
+                <div>
+                    <span class="eyebrow">
+                        YOUR PERSONAL GROWTH SPACE
+                    </span>
+
+                    <h2>
+                        Good evening,
+                        <span id="welcomeName">Srav</span> 👋
+                    </h2>
+
+                    <p>
+                        Keep building evidence of what you can do.
+                        Your next step is closer than you think.
+                    </p>
+                    <div id="dailyReminder" role="status"></div>
+                </div>
+
+                <div class="career-direction">
+
+                    <small>CURRENT CAREER DIRECTION</small>
+
+                    <strong id="careerGoal">Software Engineer</strong>
+
+                    <a href="Carrer-goals.html">
+                        Change direction →
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- STAT CARDS -->
+
+            <section class="dashboard-stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">✦</div>
+                    <div>
+                        <small>Skills Tracked</small>
+                        <strong id="skillsCount">0</strong>
+                        <span class="stat-label">skills</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">◈</div>
+                    <div>
+                        <small>Projects</small>
+                        <strong id="projectsCount">0</strong>
+                        <span class="stat-label">projects</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">▣</div>
+                    <div>
+                        <small>Certifications</small>
+                        <strong id="certificationsCount">0</strong>
+                        <span class="stat-label">certificates</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◇</div>
+                    <div>
+                        <small>Activities</small>
+                        <strong id="activitiesCount">0</strong>
+                        <span class="stat-label">activities</span>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- MAIN DASHBOARD GRID -->
+
+            <section class="dashboard-grid">
+
+                <!-- CAREER READINESS -->
+
+                <div class="dashboard-card readiness-card">
+
+                    <div class="card-header">
+                        <div>
+                            <span class="eyebrow">CAREER READINESS</span>
+                            <h3>Your current position</h3>
+                        </div>
+
+                        <a href="progress.html">View progress →</a>
+                    </div>
+
+                    <div class="readiness-content">
+
+                        <div class="readiness-ring">
+                            <div class="ring-inner">
+                                <strong id="readinessPercent">0%</strong>
+                                <small>readiness</small>
+                            </div>
+                        </div>
+
+                        <div class="readiness-info">
+
+                            <h4>Keep building.</h4>
+
+                            <p>
+                                Your readiness score will improve
+                                as you develop skills, complete roadmap
+                                milestones and build real projects.
+                            </p>
+
+                            <div class="mini-progress">
+
+                                <div>
+                                    <span>Roadmap</span>
+                                    <strong id="roadmapPercent">0%</strong>
+                                </div>
+
+                                <div class="progress-line">
+                                    <i
+                                        id="roadmapProgress"
+                                        style="width: 0%"
+                                    ></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CURRENT FOCUS -->
+
+                <div class="dashboard-card focus-card">
+
+                    <div class="card-header">
+                        <div>
+                            <span class="eyebrow">CURRENT FOCUS</span>
+                            <h3>Your next milestone</h3>
+                        </div>
+
+                        <span class="focus-status">ACTIVE</span>
+                    </div>
+
+                    <div class="focus-content">
+
+                        <div class="focus-number">01</div>
+
+                        <div>
+                            <h4 id="currentFocus">
+                                Programming Foundation
+                            </h4>
+
+                            <p id="focusDescription">
+                                Strengthen your programming fundamentals.
+                            </p>
+
+                            <a
+                                href="company-roadmaps.html"
+                                class="btn btn-primary btn-sm"
+                            >
+                                Continue roadmap →
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INTEREST PROFILE -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+                        <div>
+                            <span class="eyebrow">INTEREST PROFILE</span>
+                            <h3>What interests you</h3>
+                        </div>
+
+                        <a href="interests.html">Reassess →</a>
+                    </div>
+
+                    <div id="interestList" class="interest-list">
+                        <div class="empty">
+                            Complete your interest assessment.
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- 90-DAY MILESTONE -->
+
+                <div class="dashboard-card milestone-card">
+
+                    <div class="card-header">
+                        <div>
+                            <span class="eyebrow">90-DAY MILESTONE</span>
+                            <h3>What you're working toward</h3>
+                        </div>
+
+                        <span class="milestone-icon">🎯</span>
+                    </div>
+
+                    <p id="milestoneText" class="milestone-text">
+                        Set your first 90-day milestone during onboarding.
+                    </p>
+
+                    <a
+                        href="profile.html"
+                        class="btn btn-ghost btn-sm"
+                    >
+                        Update milestone
+                    </a>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <div class="dashboard-card quick-actions-card">
+
+                    <div class="card-header">
+                        <div>
+                            <span class="eyebrow">QUICK ACTIONS</span>
+                            <h3>Keep moving</h3>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <a href="projects.html">
+                            <span>◈</span>
+                            <div>
+                                <strong>Add Project</strong>
+                                <small>Show what you built</small>
+                            </div>
+                        </a>
+
+                        <a href="certifications.html">
+                            <span>▣</span>
+                            <div>
+                                <strong>Add Certificate</strong>
+                                <small>Record your achievement</small>
+                            </div>
+                        </a>
+
+                        <a href="skills.html">
+                            <span>✦</span>
+                            <div>
+                                <strong>Update Skills</strong>
+                                <small>Track what you can do</small>
+                            </div>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="app-footer">
+                <span>ASPIRA</span>
+                <span>Build • Learn • Think • Grow</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script src="app-shell.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            "use strict";
+
+            /* AUTHENTICATION */
+
+            let storedData = {};
+
+            try {
+                storedData = window.ASPIRAProfileStore.load();
+            } catch (error) {
+                console.error("Unable to read ASPIRA account:", error);
+            }
+
+            if (
+                sessionStorage.getItem("pf_auth") !== "1" ||
+                !storedData.user
+            ) {
+                window.location.replace("login.html");
+                return;
+            }
+
+
+            /* USER DETAILS */
+
+            const user = storedData.user || {};
+            const userName = user.name || "Student";
+            const firstName = userName.trim().split(/\s+/)[0];
+
+            document.getElementById("headerName").textContent = userName;
+            document.getElementById("welcomeName").textContent = firstName;
+            document.getElementById("avatar").textContent =
+                firstName.charAt(0).toUpperCase();
+
+            document.getElementById("careerGoal").textContent =
+                storedData.careerGoal || "Discovering my direction";
+
+
+            /* DASHBOARD COUNTS */
+
+            const skills = Array.isArray(storedData.skills)
+                ? storedData.skills : [];
+
+            const projects = Array.isArray(storedData.projects)
+                ? storedData.projects : [];
+
+            const certifications = Array.isArray(storedData.certifications)
+                ? storedData.certifications : [];
+
+            const activities = Array.isArray(storedData.activities)
+                ? storedData.activities : [];
+
+            document.getElementById("skillsCount").textContent =
+                skills.length;
+
+            document.getElementById("projectsCount").textContent =
+                projects.length;
+
+            document.getElementById("certificationsCount").textContent =
+                certifications.length;
+
+            document.getElementById("activitiesCount").textContent =
+                activities.length;
+
+
+            /* ROADMAP PROGRESS */
+
+            const roadmapCatalog = storedData.roadmapTopicCatalog &&
+                typeof storedData.roadmapTopicCatalog === "object"
+                ? storedData.roadmapTopicCatalog
+                : {};
+            const careerGoalKey = typeof storedData.careerGoal === "string" &&
+                storedData.careerGoal.trim()
+                ? storedData.careerGoal.trim().toLowerCase() + "|"
+                : "";
+            const preferredLanguage = storedData.selectedSkillLanguage ||
+                storedData.learningLanguage ||
+                "";
+            const preferredTrack = careerGoalKey && preferredLanguage
+                ? careerGoalKey + preferredLanguage
+                : "";
+            const savedActiveTrack = storedData.activeRoadmapTrack || "";
+            const activeTrack = preferredTrack &&
+                Array.isArray(roadmapCatalog[preferredTrack])
+                ? preferredTrack
+                : savedActiveTrack &&
+                    (!careerGoalKey || savedActiveTrack.indexOf(careerGoalKey) === 0)
+                    ? savedActiveTrack
+                    : "";
+            const topicCatalog = Array.isArray(roadmapCatalog[activeTrack])
+                ? roadmapCatalog[activeTrack]
+                : [];
+            const completedTopicIds = storedData.roadmapProgressByTrack &&
+                Array.isArray(storedData.roadmapProgressByTrack[activeTrack])
+                ? storedData.roadmapProgressByTrack[activeTrack]
+                : [];
+            const roadmapPercentage = topicCatalog.length
+                ? Math.round(topicCatalog.filter(function (topic) {
+                    return topic && completedTopicIds.includes(topic.id);
+                }).length / topicCatalog.length * 100)
+                : 0;
+
+            document.getElementById("roadmapPercent").textContent =
+                roadmapPercentage + "%";
+
+            document.getElementById("roadmapProgress").style.width =
+                roadmapPercentage + "%";
+
+
+            /* CURRENT FOCUS */
+
+            const nextMilestone = topicCatalog.find(function (topic) {
+                return topic && !completedTopicIds.includes(topic.id);
+            });
+
+            if (nextMilestone) {
+                document.getElementById("currentFocus").textContent =
+                    nextMilestone.title || "Next milestone";
+
+                document.getElementById("focusDescription").textContent =
+                    "Study this topic, then record what you learned in your daily check-in.";
+            }
+
+            const today = new Date();
+            const todayKey = today.getFullYear() + "-" +
+                String(today.getMonth() + 1).padStart(2, "0") + "-" +
+                String(today.getDate()).padStart(2, "0");
+            const checkins = Array.isArray(storedData.dailyLearningUpdates)
+                ? storedData.dailyLearningUpdates
+                : [];
+            const checkedInToday = checkins.some(function (entry) {
+                return entry && entry.date === todayKey;
+            });
+            const reminder = document.getElementById("dailyReminder");
+            reminder.replaceChildren();
+            if (storedData.dailyReminderEnabled !== false) {
+                reminder.textContent = checkedInToday
+                    ? "Today's learning update is saved."
+                    : "Daily learning reminder: add today's learning update.";
+                reminder.style.marginTop = "12px";
+                reminder.style.color = checkedInToday ? "#86efac" : "#fcd34d";
+                reminder.style.fontSize = "13px";
+                reminder.style.fontWeight = "600";
+                if (!checkedInToday) {
+                    const checkinLink = document.createElement("a");
+                    checkinLink.href = "progress.html";
+                    checkinLink.textContent = " Log progress →";
+                    checkinLink.style.color = "inherit";
+                    reminder.appendChild(checkinLink);
+                }
+            }
+
+
+            /* CAREER READINESS */
+
+            let readiness = 0;
+
+            const learnedSkillProgress = skills.length
+                ? skills.reduce(function (sum, skill) {
+                    return sum + (skill && skill.selfReported === true &&
+                        typeof skill.progress === "number"
+                        ? Math.max(0, Math.min(100, skill.progress))
+                        : 0);
+                }, 0) / skills.length
+                : 0;
+            readiness += Math.round(learnedSkillProgress * 0.15);
+            if (projects.length > 0) readiness += 20;
+            if (certifications.length > 0) readiness += 10;
+            if (activities.length > 0) readiness += 10;
+
+            readiness += Math.round(roadmapPercentage * 0.45);
+            readiness = Math.min(readiness, 100);
+
+            document.getElementById("readinessPercent").textContent =
+                readiness + "%";
+
+
+            /* INTERESTS */
+
+            const interests = Array.isArray(storedData.interests)
+                ? storedData.interests : [];
+
+            const interestList = document.getElementById("interestList");
+
+            interestList.replaceChildren();
+
+            if (interests.length > 0) {
+
+                interests.slice(0, 5).forEach(function (interest) {
+
+                    const tag = document.createElement("span");
+                    tag.className = "interest-tag";
+
+                    // Use textContent to avoid inserting HTML from user data.
+                    tag.textContent = typeof interest === "string"
+                        ? interest
+                        : interest.name || "Interest";
+
+                    interestList.appendChild(tag);
+
+                });
+
+            } else {
+
+                const emptyMessage = document.createElement("div");
+                emptyMessage.className = "empty";
+                emptyMessage.textContent = "No interests added yet.";
+
+                interestList.appendChild(emptyMessage);
+
+            }
+
+
+            /* 90-DAY MILESTONE */
+
+            if (storedData.milestone) {
+                document.getElementById("milestoneText").textContent =
+                    storedData.milestone;
+            }
+
+
+            /* SIDEBAR OPEN/CLOSE */
+
+            const sidebar = document.getElementById("sidebar");
+            const mobileMenu = document.getElementById("mobileMenu");
+            const sidebarClose = document.getElementById("sidebarClose");
+
+            if (sidebar && mobileMenu) {
+
+                mobileMenu.addEventListener("click", function () {
+                    sidebar.classList.add("is-open");
+                    mobileMenu.setAttribute("aria-expanded", "true");
+                });
+
+                if (sidebarClose) {
+                    sidebarClose.addEventListener("click", function () {
+                        sidebar.classList.remove("is-open");
+                        mobileMenu.setAttribute("aria-expanded", "false");
+                    });
+                }
+
+            }
+
+
+            /* AVATAR SHORTCUT */
+
+            document.getElementById("avatar").addEventListener(
+                "click",
+                function () {
+                    const profileLink = document.querySelector(
+                        '.sidebar-nav a[href="profile.html"]'
+                    );
+
+                    if (profileLink) {
+                        profileLink.click();
+                    } else {
+                        console.error("ASPIRA: Profile navigation link was not found.");
+                    }
+                }
+            );
+
+        });
+    </script>
+
+
+
+</body>
+</html>

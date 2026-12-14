@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Career Goal | ASPIRA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+
+    <style>
+
+        .goal-container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .hero-card {
+            padding: 30px;
+            border-radius: 22px;
+            margin-bottom: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(75,44,255,.16),
+                    rgba(35,120,255,.08)
+                );
+
+            border:
+                1px solid rgba(255,255,255,.08);
+        }
+
+        .hero-card p {
+            opacity: .65;
+            line-height: 1.7;
+        }
+
+        .goal-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .goal-brandmark {
+            display: grid;
+            flex: 0 0 58px;
+            width: 58px;
+            height: 58px;
+            place-items: center;
+            border: 1px solid #dfe3ff;
+            border-radius: 17px;
+            color: var(--primary);
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+            font-size: 30px;
+        }
+
+        .goal-flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 0 0 22px;
+        }
+
+        .goal-flow span {
+            padding: 8px 13px;
+            border: 1px solid var(--border);
+            border-radius: 99px;
+            color: var(--text-secondary);
+            background: #fff;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .goal-flow a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .goal-flow a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .goal-flow .current {
+            color: var(--primary-dark);
+            border-color: #cfd4ff;
+            background: var(--primary-light);
+        }
+
+        .goal-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap: 18px;
+        }
+
+        .goal-card {
+            padding: 23px;
+            border-radius: 18px;
+
+            background:
+                rgba(255,255,255,.04);
+
+            border:
+                1px solid rgba(255,255,255,.08);
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .goal-card.selected {
+            border-color: #5b4bff;
+
+            background:
+                rgba(75,44,255,.14);
+        }
+
+        .goal-card input {
+            display: none;
+        }
+
+        .goal-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .goal-card h3 {
+            margin: 0 0 7px;
+        }
+
+        .goal-card p {
+            opacity: .6;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .custom-goal {
+            margin-top: 25px;
+            padding: 25px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255,255,255,.04);
+
+            border:
+                1px solid rgba(255,255,255,.08);
+        }
+
+        .custom-goal label {
+            display: block;
+            margin-bottom: 9px;
+            opacity: .7;
+        }
+
+        .custom-goal input {
+            width: 100%;
+            box-sizing: border-box;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            border:
+                1px solid rgba(255,255,255,.1);
+
+            background:
+                rgba(255,255,255,.05);
+
+            color: white;
+        }
+
+        .timeline {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns:
+                1fr 1fr;
+            gap: 18px;
+        }
+
+        .timeline-card {
+            padding: 22px;
+            border-radius: 18px;
+
+            background:
+                rgba(255,255,255,.04);
+
+            border:
+                1px solid rgba(255,255,255,.08);
+        }
+
+        .timeline-card label {
+            display: block;
+            margin-bottom: 10px;
+            opacity: .7;
+        }
+
+        .timeline-card select {
+            width: 100%;
+            padding: 13px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(255,255,255,.05);
+
+            color: white;
+
+            border:
+                1px solid rgba(255,255,255,.1);
+        }
+
+        .timeline-card option {
+            color: black;
+        }
+
+        .save-btn {
+            display: block;
+
+            margin: 30px auto 0;
+
+            padding: 14px 30px;
+
+            border: none;
+
+            border-radius: 11px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4b2cff,
+                    #2378ff
+                );
+
+            color: white;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .back-step {
+            display: block;
+            width: fit-content;
+            margin: 14px auto 0;
+            color: var(--primary);
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .back-step:hover {
+            text-decoration: underline;
+        }
+
+        .current-goal {
+            display: none;
+
+            margin-top: 25px;
+
+            padding: 22px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(75,44,255,.12);
+
+            border:
+                1px solid rgba(75,44,255,.25);
+        }
+
+        @media(max-width:800px) {
+
+            .goal-grid,
+            .timeline {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="aspira.css">
+</head>
+
+<body>
+
+<div class="app-page">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            ASPIRA
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="profile.html">
+                Profile
+            </a>
+
+            <a href="skills.html">
+                Skills
+            </a>
+
+            <a href="certifications.html">
+                Certifications
+            </a>
+
+            <a href="projects.html">
+                Projects
+            </a>
+
+            <a href="activities.html">
+                Activities
+            </a>
+
+            <a href="interests.html">
+                Interests
+            </a>
+
+            <a class="active"
+               href="Carrer-goals.html">
+                Career Goal
+            </a>
+
+            <a href="company-roadmaps.html">
+                Company Roadmaps
+            </a>
+
+            <a href="progress.html">
+                Progress
+            </a>
+
+            <a href="settings.html">
+                Settings
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <main class="app-main">
+
+        <div class="goal-container">
+
+            <div class="hero-card">
+
+                <div class="goal-heading">
+                    <span class="goal-brandmark" aria-hidden="true">🎯</span>
+                    <div>
+                        <h1>Define Your Career Direction</h1>
+                        <p class="goal-subtitle">A clear goal helps ASPIRA shape your next steps.</p>
+                    </div>
+                </div>
+
+                <p>
+                    Your career goal helps ASPIRA understand
+                    what skills, projects and experiences you should
+                    focus on next. You can change your goal anytime.
+                </p>
+
+            </div>
+
+            <nav class="goal-flow" aria-label="Career setup progress">
+                <span><a href="interests.html">1. Interests</a></span>
+                <span class="current" aria-current="step">2. Career Goal</span>
+                <span>3. Roadmap</span>
+            </nav>
+
+            <div class="goal-grid">
+
+                <label class="goal-card">
+
+                    <input
+                        type="radio"
+                        name="career"
+                        value="Software Engineer">
+
+                    <div class="goal-icon">
+                        💻
+                    </div>
+
+                    <h3>
+                        Software Engineer
+                    </h3>
+
+                    <p>
+                        Build scalable software,
+                        applications and systems.
+                    </p>
+
+                </label>
+
+
+                <label class="goal-card">
+
+                    <input
+                        type="radio"
+                        name="career"
+                        value="AI/ML Engineer">
+
+                    <div class="goal-icon">
+                        🤖
+                    </div>
+
+                    <h3>
+                        AI / ML Engineer
+                    </h3>
+
+                    <p>
+                        Build intelligent systems
+                        and machine learning solutions.
+                    </p>
+
+                </label>
+
+
+                <label class="goal-card">
+
+                    <input
+                        type="radio"
+                        name="career"
+                        value="Data Scientist">
+
+                    <div class="goal-icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        Data Scientist
+                    </h3>
+
+                    <p>
+                        Analyze data and create
+                        data-driven solutions.
+                    </p>
+
+                </label>
+
+
+                <label class="goal-card">
+
+                    <input
+                        type="radio"
+                        name="career"
+                        value="Cloud Engineer">
+
+                    <div class="goal-icon">
+                        ☁️
+                    </div>
+
+                    <h3>
+                        Cloud Engineer
+                    </h3>
+
+                    <p>
+                        Build and manage cloud-based
+                        infrastructure and systems.
+                    </p>
+
+                </label>
+
+
+                <label class="goal-card">
+
+                    <input
+                        type="radio"
+                        name="career"
+                        value="Cybersecurity Engineer">
+
+                    <div class="goal-icon">
+                        🔐
+                    </div>
+
+                    <h3>
+                        Cybersecurity
+                    </h3>
+
+                    <p>
+                        Protect applications,
+                        networks and digital systems.
+                    </p>
+
+                </label>
+
+
+                <label class="goal-card">
+
+                    <input
+                        type="radio"
+                        name="career"
+                        value="Product Engineer">
+
+                    <div class="goal-icon">
+                        🚀
+                    </div>
+
+                    <h3>
+                        Product Engineer
+                    </h3>
+
+                    <p>
+                        Turn real-world problems into
+                        useful technology products.
+                    </p>
+
+                </label>
+
+            </div>
+
+
+            <div class="custom-goal">
+
+                <label>
+                    Or enter your own career goal
+                </label>
+
+                <input
+                    type="text"
+                    id="customGoal"
+                    placeholder="Example: Full Stack Developer">
+
+            </div>
+
+
+            <div class="timeline">
+
+                <div class="timeline-card">
+
+                    <label>
+                        Target Timeline
+                    </label>
+
+                    <select id="timeline">
+
+                        <option value="6 months">
+                            6 Months
+                        </option>
+
+                        <option value="1 year">
+                            1 Year
+                        </option>
+
+                        <option value="2 years">
+                            2 Years
+                        </option>
+
+                        <option value="3 years">
+                            3 Years
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="timeline-card">
+
+                    <label>
+                        Current Priority
+                    </label>
+
+                    <select id="priority">
+
+                        <option value="Build Skills">
+                            Build Skills
+                        </option>
+
+                        <option value="Build Projects">
+                            Build Projects
+                        </option>
+
+                        <option value="Get Internship">
+                            Get Internship
+                        </option>
+
+                        <option value="Prepare for Placements">
+                            Prepare for Placements
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="save-btn"
+                onclick="saveGoal()">
+
+                Save & Continue to Roadmap
+
+            </button>
+
+            <a class="back-step" href="interests.html">← Back to Interests</a>
+
+            <div
+                class="current-goal"
+                id="currentGoal">
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="app-shell.js"></script>
+<script>
+
+let data = window.ASPIRAProfileStore.load();
+
+
+const cards =
+    document.querySelectorAll(
+        ".goal-card"
+    );
+
+
+const savedGoal =
+    data.careerGoal || "";
+
+
+cards.forEach(card => {
+
+    const radio =
+        card.querySelector("input");
+    const explore = document.createElement("a");
+    explore.href = "career-details.html?role=" + encodeURIComponent(radio.value);
+    explore.textContent = "Explore";
+    explore.style.display = "inline-block";
+    explore.style.marginTop = "10px";
+    explore.style.color = "#4654d9";
+    explore.style.fontWeight = "700";
+    explore.style.textDecoration = "none";
+    explore.addEventListener("click", function (event) {
+        event.stopPropagation();
+    });
+    card.appendChild(explore);
+
+
+    if (
+        radio.value === savedGoal
+    ) {
+
+        radio.checked = true;
+
+        card.classList.add(
+            "selected"
+        );
+
+    }
+
+
+    card.addEventListener(
+        "click",
+        () => {
+
+            cards.forEach(
+                c =>
+                    c.classList.remove(
+                        "selected"
+                    )
+            );
+
+            radio.checked = true;
+
+            card.classList.add(
+                "selected"
+            );
+
+            document.getElementById(
+                "customGoal"
+            ).value = "";
+
+        }
+    );
+
+});
+
+
+document
+    .getElementById("customGoal")
+    .addEventListener(
+        "input",
+        function() {
+
+            if (this.value.trim()) {
+
+                cards.forEach(
+                    c =>
+                        c.classList.remove(
+                            "selected"
+                        )
+                );
+
+                document
+                    .querySelectorAll(
+                        'input[name="career"]'
+                    )
+                    .forEach(
+                        r =>
+                            r.checked = false
+                    );
+            }
+
+        }
+    );
+
+
+function saveGoal() {
+
+    const selected =
+        document.querySelector(
+            'input[name="career"]:checked'
+        );
+
+    const custom =
+        document
+            .getElementById("customGoal")
+            .value
+            .trim();
+
+
+    let goal = "";
+
+
+    if (custom) {
+
+        goal = custom;
+
+    } else if (selected) {
+
+        goal = selected.value;
+
+    } else {
+
+        alert(
+            "Please select or enter a career goal."
+        );
+
+        return;
+
+    }
+
+
+    data.careerGoal = goal;
+
+    data.goalTimeline =
+        document.getElementById(
+            "timeline"
+        ).value;
+
+    data.goalPriority =
+        document.getElementById(
+            "priority"
+        ).value;
+
+
+    window.ASPIRAProfileStore.save(data);
+    window.location.href = "career-details.html?role=" + encodeURIComponent(goal);
+
+}
+
+
+function showCurrentGoal(goal) {
+
+    const box =
+        document.getElementById(
+            "currentGoal"
+        );
+
+    box.style.display = "block";
+
+    box.innerHTML = `
+
+        <strong>
+            Current Career Goal:
+        </strong>
+
+        ${escapeHTML(goal)}
+
+        <br><br>
+
+        <span style="opacity:.65">
+            Timeline:
+            ${escapeHTML(
+                data.goalTimeline || "Not set"
+            )}
+            &nbsp; • &nbsp;
+            Priority:
+            ${escapeHTML(
+                data.goalPriority || "Not set"
+            )}
+        </span>
+
+    `;
+}
+
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+if (savedGoal) {
+
+    showCurrentGoal(
+        savedGoal
+    );
+
+}
+
+</script>
+
+</body>
+</html>

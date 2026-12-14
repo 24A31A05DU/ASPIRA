@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Path | ASPIRA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="aspira.css">
+    <style>
+        .domain-page {
+            max-width: 1080px;
+        }
+
+        .domain-hero {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 24px;
+            padding: clamp(24px, 4vw, 38px);
+            border: 1px solid #dedffd;
+            border-radius: 22px;
+            background: linear-gradient(120deg, #eff1ff, #f8f4ff 65%, #f1edff);
+        }
+
+        .domain-hero .eyebrow {
+            color: #5b58c7;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .12em;
+        }
+
+        .domain-hero h1 {
+            margin-top: 7px;
+            font-size: clamp(1.9rem, 4vw, 2.5rem);
+            letter-spacing: -.05em;
+        }
+
+        .domain-hero p {
+            max-width: 650px;
+            margin-top: 9px;
+            color: #606b84;
+            line-height: 1.65;
+        }
+
+        .domain-action,
+        .domain-course button {
+            min-height: 40px;
+            padding: 9px 14px;
+            border: 0;
+            border-radius: 10px;
+            color: #fff;
+            background: linear-gradient(120deg, #4a56d8, #8159e9);
+            font: inherit;
+            font-size: 13px;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        .domain-courses {
+            display: grid;
+            gap: 16px;
+        }
+
+        .domain-course {
+            padding: clamp(20px, 3vw, 27px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .domain-course-topline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .domain-course h2 {
+            margin-top: 10px;
+            font-size: 20px;
+        }
+
+        .domain-course p {
+            margin-top: 8px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .domain-course-badge {
+            padding: 5px 9px;
+            border-radius: 99px;
+            color: #514bd0;
+            background: #f0f0ff;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .domain-course-badge.is-complete {
+            color: #16794c;
+            background: #edf8f1;
+        }
+
+        .domain-course h3 {
+            margin-top: 16px;
+            font-size: 14px;
+        }
+
+        .domain-course ul {
+            margin: 7px 0 0;
+            padding-left: 20px;
+            color: #56627a;
+            font-size: 13px;
+            line-height: 1.75;
+        }
+
+        .domain-course-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .domain-course-actions span {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .domain-status {
+            min-height: 1.5em;
+            margin-top: 12px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        @media (max-width: 620px) {
+            .domain-hero {
+                flex-direction: column;
+            }
+
+            .domain-hero .domain-action {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-page">
+    <aside class="sidebar">
+        <nav class="sidebar-nav" aria-label="Main navigation"></nav>
+    </aside>
+    <main class="app-main domain-page">
+        <header class="domain-hero">
+            <div>
+                <span class="eyebrow">COURSES / LEARNING PATH</span>
+                <h1 id="domainTitle">Learning Domain</h1>
+                <p id="domainIntro"></p>
+            </div>
+        </header>
+        <section aria-labelledby="domainCoursesTitle">
+            <h2 id="domainCoursesTitle">Courses for this learning path</h2>
+            <p class="domain-status" id="recommendationContext"></p>
+            <div class="domain-courses" id="domainCourses"></div>
+        </section>
+        <p class="domain-status" id="domainStatus" role="status" aria-live="polite"></p>
+    </main>
+</div>
+<script src="app-shell.js"></script>
+<script src="learning-catalog.js"></script>
+<script>
+"use strict";
+
+let profile = window.ASPIRAProfileStore.load();
+const params = new URLSearchParams(window.location.search);
+const domain = (params.get("domain") || "Software Development").trim();
+const catalog = window.ASPIRALearningCatalog;
+const domainInfo = catalog.getDomain(domain);
+const coursesContainer = document.getElementById("domainCourses");
+const statusMessage = document.getElementById("domainStatus");
+const enrollments = Array.isArray(profile.courseEnrollments)
+    ? profile.courseEnrollments
+    : [];
+const completedCourseIds = new Set(enrollments
+    .filter(function (entry) { return entry && entry.completedAt; })
+    .map(function (entry) { return entry.courseId; }));
+const knownSkills = new Set((Array.isArray(profile.skills) ? profile.skills : [])
+    .map(function (skill) {
+        return typeof skill === "string"
+            ? skill.trim().toLowerCase()
+            : skill && typeof skill === "object" && skill.learned !== false
+                ? String(skill.name || skill.title || "").trim().toLowerCase()
+                : "";
+    }).filter(Boolean));
+document.title = domain + " Learning Path | ASPIRA";
+document.getElementById("domainTitle").textContent = domain;
+document.getElementById("domainIntro").textContent = domainInfo.description;
+document.getElementById("recommendationContext").textContent =
+    "Recommendations reflect your existing skills and course progress for this learning domain.";
+
+function saveProfile(nextProfile) {
+    window.ASPIRAProfileStore.save(nextProfile);
+    Object.keys(profile).forEach(function (key) { delete profile[key]; });
+    Object.assign(profile, nextProfile);
+}
+
+function getCourseState(courseId) {
+    return enrollments.find(function (entry) {
+        return entry && entry.courseId === courseId;
+    }) || null;
+}
+
+function getCourseSkills(course) {
+    const names = new Set();
+    course.modules.forEach(function (module) {
+        module.topics.forEach(function (topic) {
+            names.add(topic.skill.toLowerCase());
+        });
+    });
+    return Array.from(names);
+}
+
+function meetsPrerequisite(course) {
+    if (!course.prerequisite && !course.prerequisiteSkills.length) return true;
+    const priorCourseDone = course.prerequisite &&
+        completedCourseIds.has(course.prerequisite);
+    const knownPrerequisite = course.prerequisiteSkills.some(function (skill) {
+        return knownSkills.has(skill.toLowerCase());
+    });
+    return Boolean(priorCourseDone || knownPrerequisite);
+}
+
+function renderCourse(course) {
+    const card = document.createElement("article");
+    card.className = "domain-course";
+    const state = getCourseState(course.id);
+    const knownCoverage = getCourseSkills(course).filter(function (skill) {
+        return knownSkills.has(skill);
+    });
+    const completeCoverage = knownCoverage.length === getCourseSkills(course).length;
+    const eligible = meetsPrerequisite(course);
+    const topline = document.createElement("div");
+    topline.className = "domain-course-topline";
+    const badge = document.createElement("span");
+    badge.className = "domain-course-badge" + (state && state.completedAt ? " is-complete" : "");
+    badge.textContent = state && state.completedAt
+        ? "Completed"
+        : state
+            ? "Enrolled · " + (state.completedTopicIds || []).length + " topics done"
+            : completeCoverage
+                ? "Matches your existing skills"
+                : eligible
+                    ? "Recommended for you"
+                    : "Foundation needed";
+    topline.appendChild(badge);
+    const title = document.createElement("h2");
+    title.textContent = course.title;
+    const description = document.createElement("p");
+    description.textContent = course.description;
+    const objectivesTitle = document.createElement("h3");
+    objectivesTitle.textContent = "What you will learn";
+    const objectives = document.createElement("ul");
+    course.objectives.forEach(function (objective) {
+        const item = document.createElement("li");
+        item.textContent = objective;
+        objectives.appendChild(item);
+    });
+    const structureTitle = document.createElement("h3");
+    structureTitle.textContent = "Learning structure";
+    const structure = document.createElement("ul");
+    course.modules.forEach(function (module) {
+        const moduleItem = document.createElement("li");
+        moduleItem.textContent = module.title + ": " + module.topics.map(function (topic) {
+            return topic.title;
+        }).join(", ");
+        structure.appendChild(moduleItem);
+    });
+    const actions = document.createElement("div");
+    actions.className = "domain-course-actions";
+    const open = document.createElement("button");
+    open.type = "button";
+    open.textContent = state ? "Continue course" : "Explore course";
+    open.addEventListener("click", function () {
+        window.location.href = "courses.html?courseId=" +
+            encodeURIComponent(course.id) + "&domain=" + encodeURIComponent(domain);
+    });
+    actions.appendChild(open);
+    const note = document.createElement("span");
+    note.textContent = state && state.completedAt
+        ? "Revisit lessons and quiz results"
+        : state
+            ? "Your progress is saved in Courses"
+            : completeCoverage
+                ? "You may already know much of this material"
+                : eligible
+                    ? "Read the course before choosing to enroll"
+                    : "Complete the foundation course or a prerequisite skill to enroll";
+    actions.appendChild(note);
+    card.append(topline, title, description, objectivesTitle, objectives, structureTitle, structure, actions);
+    coursesContainer.appendChild(card);
+}
+
+domainInfo.courses.forEach(renderCourse);
+</script>
+</body>
+</html>

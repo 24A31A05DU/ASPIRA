@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills | ASPIRA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="aspira.css">
+    <style>
+        .skills-page .app-header {
+            align-items: flex-end;
+            border: 0;
+        }
+
+        .skills-heading .eyebrow {
+            color: #5b58c7;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .12em;
+        }
+
+        .skills-heading p {
+            max-width: 580px;
+            margin-top: 8px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .skills-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 0 auto 18px;
+        }
+
+        .skills-toolbar h2 {
+            font-size: 18px;
+        }
+
+        .skills-toolbar p {
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .skills-action,
+        .skill-topic-action {
+            min-height: 42px;
+            padding: 10px 15px;
+            border: 0;
+            border-radius: 11px;
+            color: #fff;
+            background: linear-gradient(120deg, #4a56d8, #8159e9);
+            box-shadow: 0 7px 16px rgba(78, 82, 210, .16);
+            font: inherit;
+            font-size: 13px;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+
+        .skill-name-card {
+            min-height: 90px;
+            padding: 20px;
+            border: 1px solid #e3e5fb;
+            border-radius: 16px;
+            color: #343e86;
+            background: linear-gradient(135deg, #fff, #f5f5ff);
+            box-shadow: 0 8px 24px rgba(31, 44, 99, .05);
+            font: inherit;
+            font-size: 17px;
+            font-weight: 750;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .skill-name-card:hover {
+            transform: translateY(-2px);
+            border-color: #c9cafa;
+            box-shadow: 0 12px 24px rgba(54, 59, 135, .1);
+        }
+
+        .skills-empty,
+        .skill-detail,
+        .skill-form {
+            padding: clamp(20px, 3vw, 28px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .94);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .skills-empty {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .skill-form {
+            margin-bottom: 20px;
+        }
+
+        .skill-form h2,
+        .skill-detail h2 {
+            margin-bottom: 6px;
+            font-size: 20px;
+        }
+
+        .skill-form > p,
+        .skill-detail > p {
+            margin-bottom: 18px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .skill-field {
+            display: grid;
+            gap: 7px;
+            margin-top: 14px;
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .skill-field input,
+        .skill-field textarea {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid #dfe3f1;
+            border-radius: 10px;
+            color: var(--text-primary);
+            background: #fff;
+            font: inherit;
+            font-weight: 450;
+        }
+
+        .skill-topics {
+            display: grid;
+            gap: 10px;
+            margin-top: 16px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .skill-topic {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 15px;
+            border: 1px solid #e7e9f4;
+            border-radius: 12px;
+            background: #fbfbff;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .skill-topic-actions {
+            display: flex;
+            flex: 0 0 auto;
+            gap: 7px;
+        }
+
+        .skill-topic-action {
+            min-height: 34px;
+            padding: 7px 10px;
+            color: #4c51b8;
+            background: #eff0ff;
+            box-shadow: none;
+        }
+
+        .skill-form-actions,
+        .skill-detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-form-actions {
+            margin-top: 18px;
+        }
+
+        .skill-secondary-action {
+            min-height: 40px;
+            padding: 9px 13px;
+            border: 1px solid #dfe3f1;
+            border-radius: 10px;
+            color: #536078;
+            background: #fff;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .skill-status {
+            min-height: 1.5em;
+            margin-top: 10px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .skill-inline-edit {
+            flex: 1;
+            min-width: 120px;
+            min-height: 38px;
+            padding: 8px 10px;
+            border: 1px solid #cfd4ff;
+            border-radius: 9px;
+            font: inherit;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .skills-page .app-header,
+            .skills-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .skills-toolbar .skills-action {
+                width: 100%;
+            }
+
+            .skill-topic {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-page skills-page">
+    <aside class="sidebar">
+        <nav class="sidebar-nav" aria-label="Main navigation"></nav>
+    </aside>
+    <main class="app-main">
+        <header class="app-header">
+            <div class="skills-heading">
+                <span class="eyebrow">ASPIRA / PROFILE</span>
+                <h1>My Skills</h1>
+                <p>A clear record of the technologies you have learned and the concepts you can discuss.</p>
+            </div>
+        </header>
+
+        <section id="skillsOverview" aria-labelledby="skillsListTitle">
+            <div class="skills-toolbar">
+                <div>
+                    <h2 id="skillsListTitle">Learned skills</h2>
+                    <p>Open a skill to review its topics and concepts.</p>
+                </div>
+                <button class="skills-action" type="button" id="showSkillForm">＋ Add Skill</button>
+            </div>
+
+            <form class="skill-form" id="skillForm" hidden>
+                <h2>Add a learned skill</h2>
+                <p>Add only a skill you have already learned. Include at least one topic to keep your portfolio specific.</p>
+                <label class="skill-field" for="skillName">
+                    Skill name
+                    <input id="skillName" type="text" maxlength="60" placeholder="e.g. Python" required>
+                </label>
+                <label class="skill-field" for="topicsInput">
+                    Topics or concepts learned (one per line)
+                    <textarea id="topicsInput" rows="6" placeholder="Variables and Data Types&#10;Operators&#10;Conditional Statements&#10;Loops" required></textarea>
+                </label>
+                <p class="skill-status" id="skillFormStatus" role="status" aria-live="polite"></p>
+                <div class="skill-form-actions">
+                    <button class="skills-action" type="submit">Save skill</button>
+                    <button class="skill-secondary-action" type="button" id="cancelSkillForm">Cancel</button>
+                </div>
+            </form>
+
+            <div class="skills-list" id="skillsList"></div>
+            <p class="skill-status" id="skillsStatus" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="skill-detail" id="skillDetail" aria-labelledby="skillDetailTitle" hidden>
+            <div class="skill-detail-header">
+                <button class="skill-secondary-action" type="button" id="backToSkills">← All skills</button>
+            </div>
+            <h2 id="skillDetailTitle"></h2>
+            <p>Topics and concepts recorded for this skill.</p>
+            <label class="skill-field" for="detailTopicsInput">
+                Add learned concepts (one per line)
+                <textarea id="detailTopicsInput" rows="4" placeholder="Functions&#10;Lists and Tuples"></textarea>
+            </label>
+            <button class="skills-action" type="button" id="addDetailTopics">Add concepts</button>
+            <ul class="skill-topics" id="skillTopics"></ul>
+            <p class="skill-status" id="detailStatus" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+</div>
+<script src="app-shell.js"></script>
+<script>
+"use strict";
+
+let profile = window.ASPIRAProfileStore.load();
+const overview = document.getElementById("skillsOverview");
+const skillForm = document.getElementById("skillForm");
+const skillNameInput = document.getElementById("skillName");
+const topicsInput = document.getElementById("topicsInput");
+const skillFormStatus = document.getElementById("skillFormStatus");
+const skillsStatus = document.getElementById("skillsStatus");
+const skillDetail = document.getElementById("skillDetail");
+const skillDetailTitle = document.getElementById("skillDetailTitle");
+const skillTopicsList = document.getElementById("skillTopics");
+const detailTopicsInput = document.getElementById("detailTopicsInput");
+const detailStatus = document.getElementById("detailStatus");
+let activeSkillName = "";
+
+function getSkillName(skill) {
+    if (typeof skill === "string") return skill.trim();
+    return skill && typeof skill === "object"
+        ? String(skill.name || skill.title || skill.skill || "").trim()
+        : "";
+}
+
+function getSkillTopics(skill) {
+    const topics = skill && typeof skill === "object" && Array.isArray(skill.topics)
+        ? skill.topics
+        : [];
+    return topics.map(function (topic) {
+        return typeof topic === "string"
+            ? { title: topic.trim() }
+            : topic && typeof topic.title === "string"
+                ? topic
+                : null;
+    }).filter(function (topic) {
+        return topic && topic.title.trim();
+    });
+}
+
+function updateProfile(update) {
+    const nextProfile = JSON.parse(JSON.stringify(profile));
+    update(nextProfile);
+    window.ASPIRAProfileStore.save(nextProfile);
+    profile = nextProfile;
+}
+
+function renderSkills() {
+    const list = document.getElementById("skillsList");
+    list.replaceChildren();
+    const skills = Array.isArray(profile.skills) ? profile.skills : [];
+    const seenNames = new Set();
+    const visibleSkills = skills.filter(function (skill) {
+        const name = getSkillName(skill);
+        const normalizedName = name.toLowerCase();
+        const status = skill && typeof skill === "object" && typeof skill.status === "string"
+            ? skill.status.toLowerCase()
+            : "";
+        const isExploring = ["learning", "exploring", "in progress"].includes(status);
+        if (!name || !getSkillTopics(skill).length ||
+            (skill && skill.learned === false) ||
+            (isExploring && (!skill || skill.learned !== true)) ||
+            seenNames.has(normalizedName)) {
+            return false;
+        }
+        seenNames.add(normalizedName);
+        return true;
+    });
+
+    if (!visibleSkills.length) {
+        const empty = document.createElement("p");
+        empty.className = "skills-empty";
+        empty.textContent = "No learned skills yet. Add a skill and the topics you have already learned to start your portfolio.";
+        list.appendChild(empty);
+        return;
+    }
+
+    visibleSkills.forEach(function (skill) {
+        const name = getSkillName(skill);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "skill-name-card";
+        card.textContent = name;
+        card.addEventListener("click", function () {
+            openSkill(name);
+        });
+        list.appendChild(card);
+    });
+}
+
+function parseTopicLines(value) {
+    const topics = [];
+    const seen = new Set();
+    value.split(/\r?\n/).forEach(function (line) {
+        const title = line.trim().replace(/^(?:[-*•]\s*)+/, "").trim();
+        const key = title.toLowerCase();
+        if (title && !seen.has(key)) {
+            seen.add(key);
+            topics.push(title);
+        }
+    });
+    return topics;
+}
+
+function makeTopicRecords(titles) {
+    return titles.map(function (title) {
+        return {
+            id: "topic-" + Date.now().toString(36) + "-" +
+                Math.random().toString(36).slice(2, 7),
+            title: title
+        };
+    });
+}
+
+function openSkill(name) {
+    activeSkillName = name;
+    overview.hidden = true;
+    skillDetail.hidden = false;
+    skillDetailTitle.textContent = name;
+    detailStatus.textContent = "";
+    detailTopicsInput.value = "";
+    renderDetailTopics();
+}
+
+function renderDetailTopics() {
+    const skill = (Array.isArray(profile.skills) ? profile.skills : []).find(function (item) {
+        return getSkillName(item).toLowerCase() === activeSkillName.toLowerCase();
+    });
+    skillTopicsList.replaceChildren();
+    if (!skill) {
+        skillDetail.hidden = true;
+        overview.hidden = false;
+        renderSkills();
+        return;
+    }
+    getSkillTopics(skill).forEach(function (topic, index) {
+        const item = document.createElement("li");
+        item.className = "skill-topic";
+        const title = document.createElement("span");
+        title.textContent = topic.title;
+        const actions = document.createElement("div");
+        actions.className = "skill-topic-actions";
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "skill-topic-action";
+        edit.textContent = "Edit";
+        edit.addEventListener("click", function () {
+            const input = document.createElement("input");
+            input.className = "skill-inline-edit";
+            input.type = "text";
+            input.maxLength = 120;
+            input.value = topic.title;
+            input.setAttribute("aria-label", "Edit topic");
+            const save = document.createElement("button");
+            save.type = "button";
+            save.className = "skill-topic-action";
+            save.textContent = "Save";
+            const cancel = document.createElement("button");
+            cancel.type = "button";
+            cancel.className = "skill-topic-action";
+            cancel.textContent = "Cancel";
+            item.replaceChildren(input, actions);
+            actions.replaceChildren(save, cancel);
+            input.focus();
+            save.addEventListener("click", function () {
+                const value = input.value.trim();
+                if (!value) {
+                    detailStatus.textContent = "A topic cannot be empty.";
+                    return;
+                }
+                try {
+                    updateProfile(function (nextProfile) {
+                        const currentSkill = nextProfile.skills.find(function (entry) {
+                            return getSkillName(entry).toLowerCase() === activeSkillName.toLowerCase();
+                        });
+                        const currentTopics = getSkillTopics(currentSkill);
+                        if (currentTopics.some(function (entry, topicIndex) {
+                            return topicIndex !== index &&
+                                entry.title.toLowerCase() === value.toLowerCase();
+                        })) {
+                            throw new Error("That topic already exists for this skill.");
+                        }
+                        currentSkill.topics = currentTopics;
+                        currentSkill.topics[index].title = value;
+                    });
+                    detailStatus.textContent = "Topic updated.";
+                    renderDetailTopics();
+                } catch (error) {
+                    console.error("Unable to update learned topic:", error);
+                    detailStatus.textContent = error.message || "Could not update the topic. Please try again.";
+                }
+            });
+            cancel.addEventListener("click", renderDetailTopics);
+        });
+        actions.appendChild(edit);
+        item.append(title, actions);
+        skillTopicsList.appendChild(item);
+    });
+}
+
+document.getElementById("showSkillForm").addEventListener("click", function () {
+    skillForm.hidden = !skillForm.hidden;
+    if (!skillForm.hidden) skillNameInput.focus();
+});
+document.getElementById("cancelSkillForm").addEventListener("click", function () {
+    skillForm.reset();
+    skillFormStatus.textContent = "";
+    skillForm.hidden = true;
+});
+skillForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const name = skillNameInput.value.trim();
+    if (!name) {
+        skillFormStatus.textContent = "Enter a skill name.";
+        return;
+    }
+    const enteredTopics = parseTopicLines(topicsInput.value);
+    if (!enteredTopics.length) {
+        skillFormStatus.textContent = "Enter at least one learned concept, one per line.";
+        return;
+    }
+    const existingSkill = (Array.isArray(profile.skills) ? profile.skills : []).find(function (skill) {
+        return getSkillName(skill).toLowerCase() === name.toLowerCase();
+    });
+    if (existingSkill && getSkillTopics(existingSkill).length) {
+        skillFormStatus.textContent = "That skill already exists. Open it to add more topics.";
+        return;
+    }
+    try {
+        updateProfile(function (nextProfile) {
+            if (!Array.isArray(nextProfile.skills)) nextProfile.skills = [];
+            const learnedTopics = makeTopicRecords(enteredTopics);
+            const savedSkill = nextProfile.skills.find(function (skill) {
+                return getSkillName(skill).toLowerCase() === name.toLowerCase();
+            });
+            if (savedSkill) {
+                const index = nextProfile.skills.indexOf(savedSkill);
+                const updatedSkill = typeof savedSkill === "string"
+                    ? { name: name, title: name }
+                    : savedSkill;
+                updatedSkill.name = name;
+                updatedSkill.title = name;
+                updatedSkill.learned = true;
+                updatedSkill.topics = learnedTopics;
+                if (!updatedSkill.dateAdded) updatedSkill.dateAdded = new Date().toISOString();
+                nextProfile.skills[index] = updatedSkill;
+            } else {
+                nextProfile.skills.push({
+                    id: "skill-" + Date.now().toString(36),
+                    name: name,
+                    title: name,
+                    learned: true,
+                    dateAdded: new Date().toISOString(),
+                    topics: learnedTopics
+                });
+            }
+        });
+        skillForm.reset();
+        skillFormStatus.textContent = "";
+        skillForm.hidden = true;
+        skillsStatus.textContent = name + " was added to your portfolio.";
+        renderSkills();
+    } catch (error) {
+        console.error("Unable to save learned skill:", error);
+        skillFormStatus.textContent = "Could not save this skill. Please try again.";
+    }
+});
+document.getElementById("backToSkills").addEventListener("click", function () {
+    skillDetail.hidden = true;
+    overview.hidden = false;
+    renderSkills();
+});
+document.getElementById("addDetailTopics").addEventListener("click", function () {
+    const enteredTopics = parseTopicLines(detailTopicsInput.value);
+    if (!enteredTopics.length) {
+        detailStatus.textContent = "Enter at least one concept, one per line.";
+        return;
+    }
+    try {
+        updateProfile(function (nextProfile) {
+            const skill = nextProfile.skills.find(function (item) {
+                return getSkillName(item).toLowerCase() === activeSkillName.toLowerCase();
+            });
+            if (!skill) throw new Error("This skill no longer exists.");
+            skill.topics = getSkillTopics(skill);
+            const existing = new Set(skill.topics.map(function (topic) {
+                return topic.title.toLowerCase();
+            }));
+            const additions = enteredTopics.filter(function (title) {
+                return !existing.has(title.toLowerCase());
+            });
+            if (!additions.length) throw new Error("Those concepts are already listed for this skill.");
+            skill.topics.push.apply(skill.topics, makeTopicRecords(additions));
+        });
+        detailTopicsInput.value = "";
+        detailStatus.textContent = "Learned concepts added.";
+        renderDetailTopics();
+    } catch (error) {
+        console.error("Unable to add learned concepts:", error);
+        detailStatus.textContent = error.message || "Could not add these concepts. Please try again.";
+    }
+});
+detailTopicsInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        if (event.ctrlKey || event.metaKey) {
+            event.preventDefault();
+            document.getElementById("addDetailTopics").click();
+        }
+    }
+});
+renderSkills();
+</script>
+</body>
+</html>

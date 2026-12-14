@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | ASPIRA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        .profile-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        .profile-hero {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 22px;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.08);
+        }
+
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+            background: linear-gradient(135deg,#4b2cff,#2378ff);
+            color: white;
+        }
+
+        .profile-hero h1 {
+            margin: 0 0 7px;
+        }
+
+        .profile-hero p {
+            margin: 4px 0;
+            opacity: .7;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 20px;
+        }
+
+        .profile-card {
+            min-width: 0;
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.08);
+        }
+
+        .profile-card h2 {
+            margin-top: 0;
+            font-size: 19px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            gap: 20px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            opacity: .6;
+        }
+
+        .info-value {
+            font-weight: 600;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .edit-btn {
+            margin-left: auto;
+            flex-shrink: 0;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            background: linear-gradient(135deg,#4b2cff,#2378ff);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        @media(max-width:800px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-hero {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .edit-btn {
+                margin: 10px 0 0;
+            }
+        }
+
+        @media(max-width:480px) {
+            .profile-hero {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .profile-card {
+                padding: 18px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="aspira.css">
+</head>
+
+<body>
+
+    <div class="app-page">
+        <aside class="sidebar" id="sidebar">
+            <button
+                class="sidebar-close"
+                id="sidebarClose"
+                type="button"
+                aria-label="Close sidebar"
+                title="Close sidebar"
+            >
+                &times;
+            </button>
+
+            <a href="dashboard.html" class="brand">
+                ASPIRA
+            </a>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a href="dashboard.html"><span>⌂</span> Dashboard</a>
+                <a href="profile.html" class="active" aria-current="page"><span>◉</span> Profile</a>
+                <a href="skills.html"><span>✦</span> Skills</a>
+                <a href="certifications.html"><span>▣</span> Certifications</a>
+                <a href="projects.html"><span>◈</span> Projects</a>
+                <a href="activities.html"><span>◇</span> Activities</a>
+                <a href="interests.html"><span>◎</span> Interests</a>
+                <a href="Carrer-goals.html"><span>⌁</span> Career Goal</a>
+                <a href="company-roadmaps.html"><span>▣</span> Company Roadmaps</a>
+                <a href="progress.html"><span>◔</span> Progress</a>
+            </nav>
+
+            <a href="settings.html" class="side-bottom"><span>⚙</span> Settings</a>
+        </aside>
+
+        <main class="app-main">
+            <header class="app-header">
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu"
+                    type="button"
+                    aria-label="Open sidebar"
+                    aria-controls="sidebar"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+                <div>
+                    <span class="eyebrow">ASPIRA / PROFILE</span>
+                    <h1>Profile</h1>
+                </div>
+            </header>
+
+            <section class="profile-container">
+
+        <div class="profile-hero">
+            <div class="profile-avatar" id="avatar">S</div>
+
+            <div>
+                <h1 id="profileName">Student</h1>
+                <p id="profileEmail">student@email.com</p>
+                <p id="profileCollege">College</p>
+            </div>
+
+            <a class="edit-btn" href="settings.html">
+                Edit Profile
+            </a>
+        </div>
+
+        <div class="profile-grid">
+
+            <div class="profile-card">
+                <h2>Personal Information</h2>
+
+                <div class="info-row">
+                    <span class="info-label">Full Name</span>
+                    <span class="info-value" id="name">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Email</span>
+                    <span class="info-value" id="email">—</span>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <h2>Academic Information</h2>
+
+                <div class="info-row">
+                    <span class="info-label">College</span>
+                    <span class="info-value" id="college">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Department</span>
+                    <span class="info-value" id="department">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Specialization</span>
+                    <span class="info-value" id="specialization">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Year</span>
+                    <span class="info-value" id="year">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Semester</span>
+                    <span class="info-value" id="semester">—</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">CGPA</span>
+                    <span class="info-value" id="cgpa">—</span>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <h2>Career Direction</h2>
+
+                <div class="info-row">
+                    <span class="info-label">Career Goal</span>
+                    <span class="info-value" id="careerGoal">Not decided</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Interests</span>
+                    <span class="info-value" id="interests">Not added</span>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <h2>Profile Summary</h2>
+                <p id="studentIntroduction" style="opacity:.7;line-height:1.7;">
+                    No introduction added yet.
+                </p>
+
+                <p style="opacity:.7;line-height:1.7;">
+                    Keep your profile updated to receive better roadmap
+                    and skill-gap recommendations.
+                </p>
+            </div>
+
+        </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app-shell.js"></script>
+    <script>
+    (function () {
+        const data = window.ASPIRAProfileStore.load();
+        const user = data.user || {};
+
+        const name = user.name || "Student";
+        const email = user.email || "Not added";
+        const college = user.college || "Not added";
+
+        function setText(id, value) {
+            const element = document.getElementById(id);
+            if (element) element.textContent = value;
+        }
+
+        setText("profileName", name);
+        setText("profileEmail", email);
+        setText("profileCollege", college);
+        setText("avatar", name.charAt(0).toUpperCase());
+        if (user.profilePicture) {
+            const avatar = document.getElementById("avatar");
+            avatar.innerHTML = '<img src="' + user.profilePicture.replace(/"/g, "%22") +
+                '" alt="' + name.replace(/"/g, "&quot;") + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+        }
+        setText("name", name);
+        setText("email", email);
+        setText("college", college);
+        setText("department", user.department || user.dept || "Not added");
+        setText("specialization", user.specialization || "Not added");
+        setText("year", user.year || "Not added");
+        setText("semester", user.semester || data.academic?.semester || "Not added");
+        setText("cgpa", data.academic?.cgpa || user.cgpa || "Not added");
+        setText("careerGoal", data.careerGoal || user.careerGoal || "Not decided");
+        setText("studentIntroduction", user.introduction || "No introduction added yet.");
+
+        const interests = data.interests;
+
+        if (Array.isArray(interests) && interests.length) {
+            setText("interests", interests.join(", "));
+        }
+
+    })();
+    </script>
+
+</body>
+</html>

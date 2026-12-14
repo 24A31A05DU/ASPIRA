@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login | ASPIRA</title>
+
+    <meta
+        name="description"
+        content="Login to your ASPIRA student growth and career intelligence dashboard."
+    >
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="aspira.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- =========================
+         AUTHENTICATION CONTAINER
+    ========================== -->
+
+    <main class="auth-container">
+
+        <!-- =========================
+             BRAND
+        ========================== -->
+
+        <div class="auth-brand">
+
+            <a href="index.html" class="brand">
+                ASPIRA
+            </a>
+
+            <p>
+                Student Growth & Career Intelligence
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             LOGIN CARD
+        ========================== -->
+
+        <section class="auth-card">
+
+            <div class="auth-heading">
+
+                <span class="eyebrow">
+                    WELCOME BACK
+                </span>
+
+                <h1>
+                    Continue your journey.
+                </h1>
+
+                <p class="muted">
+                    Sign in to access your personalized
+                    growth dashboard.
+                </p>
+                <p class="auth-storage-note">
+                    Student accounts are saved in this browser.
+                </p>
+
+            </div>
+
+
+            <!-- =========================
+                 LOGIN FORM
+            ========================== -->
+
+            <form id="loginForm" autocomplete="off">
+
+                <!-- Email -->
+
+                <div class="form-group">
+
+                    <label for="loginEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Password -->
+
+                <div class="form-group">
+
+                    <div class="label-row">
+
+                        <label for="loginPassword">
+                            Password
+                        </label>
+
+                        <a
+                            href="#"
+                            id="forgotPassword"
+                        >
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                            aria-label="Show password"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Submit -->
+
+                <button
+                    type="submit"
+                    class="btn btn-primary auth-submit"
+                >
+                    Sign In
+                    <span>→</span>
+                </button>
+
+            </form>
+
+
+            <!-- Register -->
+
+            <p class="auth-switch">
+
+                Don't have an account?
+
+                <a href="register.html">
+                    Create your account
+                </a>
+
+            </p>
+
+        </section>
+
+
+        <!-- Back -->
+
+        <a
+            href="index.html"
+            class="back-home"
+        >
+            ← Back to ASPIRA
+        </a>
+
+    </main>
+
+    <dialog class="recovery-dialog" id="recoveryDialog" aria-labelledby="recoveryTitle">
+        <form id="recoveryForm">
+            <h2 id="recoveryTitle">Reset your password</h2>
+            <p>Accounts are saved in this browser for this version of ASPIRA, so password reset is not available. Please use the password you chose when you created your account.</p>
+
+            <div class="recovery-actions">
+                <button type="button" id="closeRecovery">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="auth-feedback-dialog" id="loginFeedback" aria-labelledby="loginFeedbackTitle">
+        <div class="auth-feedback-content">
+            <h2 id="loginFeedbackTitle">Create a student account</h2>
+            <p id="loginFeedbackMessage" role="status" aria-live="polite"></p>
+            <div class="auth-feedback-actions">
+                <a class="btn btn-primary" href="register.html">Create account</a>
+                <button class="btn btn-outline" type="button" id="retryLogin">Try login again</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- =========================
+         DECORATIVE BACKGROUND
+    ========================== -->
+
+    <div class="auth-glow glow-one"></div>
+
+    <div class="auth-glow glow-two"></div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="auth.js"></script>
+
+
+    <!-- Password Toggle -->
+    <script>
+
+        const passwordInput =
+            document.getElementById("loginPassword");
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+
+        togglePassword.addEventListener("click", () => {
+
+            const isPassword =
+                passwordInput.type === "password";
+
+            passwordInput.type =
+                isPassword ? "text" : "password";
+
+            togglePassword.textContent =
+                isPassword ? "🙈" : "👁";
+
+        });
+
+
+        const loginForm = document.getElementById("loginForm");
+        const loginFeedback = document.getElementById("loginFeedback");
+        const loginFeedbackTitle = document.getElementById("loginFeedbackTitle");
+        const loginFeedbackMessage = document.getElementById("loginFeedbackMessage");
+
+        loginForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = passwordInput.value;
+            const submitButton = loginForm.querySelector('button[type="submit"]');
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Signing in...";
+
+            try {
+                const result = await window.ASPIRAAuth.signIn(email, password);
+
+                if (result.status === "not-found") {
+                    loginFeedbackTitle.textContent = "No account found";
+                    loginFeedbackMessage.textContent =
+                        "Create a student account first, then sign in with that email and password.";
+                    loginFeedback.showModal();
+                    return;
+                }
+
+                if (result.status === "invalid-password") {
+                    loginFeedbackTitle.textContent = "Sign-in details don't match";
+                    loginFeedbackMessage.textContent =
+                        "Check your password or create an account if you have not registered yet.";
+                    loginFeedback.showModal();
+                    return;
+                }
+
+                window.location.href = "dashboard.html";
+            } catch (error) {
+                console.error("Student sign-in failed:", error);
+                loginFeedbackTitle.textContent = "Unable to sign in";
+                loginFeedbackMessage.textContent =
+                    error instanceof Error
+                        ? error.message
+                        : "Please try again.";
+                loginFeedback.showModal();
+            } finally {
+                submitButton.disabled = false;
+                submitButton.innerHTML = "Sign In <span>→</span>";
+            }
+        });
+
+        document.getElementById("retryLogin").addEventListener("click", () => {
+            loginFeedback.close();
+            document.getElementById("loginEmail").focus();
+        });
+
+        /* Password reset is unavailable for device-stored accounts. */
+
+        const forgotPassword =
+            document.getElementById("forgotPassword");
+
+        const recoveryDialog =
+            document.getElementById("recoveryDialog");
+
+        forgotPassword.addEventListener(
+            "click",
+            (event) => {
+
+                event.preventDefault();
+
+                recoveryDialog.showModal();
+
+            }
+        );
+
+        document.getElementById("closeRecovery").addEventListener(
+            "click",
+            () => recoveryDialog.close()
+        );
+
+    </script>
+
+    <script src="assistant.js"></script>
+
+</body>
+</html>

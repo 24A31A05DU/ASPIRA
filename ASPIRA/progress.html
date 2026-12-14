@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Progress | ASPIRA</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+
+<style>
+.progress-container {
+    max-width:1100px;
+    margin:auto;
+}
+
+.progress-container > .hero {
+    display:block;
+    width:auto;
+    min-height:0;
+    margin:0 auto 18px;
+    padding:18px 24px;
+    border-radius:16px;
+    background:
+        radial-gradient(circle at 90% 15%,rgba(121,88,232,.12),transparent 12rem),
+        linear-gradient(135deg,#fff,#f3f4ff);
+    border:1px solid #e4e6ff;
+    box-shadow:0 8px 24px rgba(31,44,99,.06);
+}
+
+.progress-container > .hero h1 {
+    margin:0;
+    font-size:clamp(1.65rem,3vw,2rem);
+}
+
+.progress-container > .hero p {
+    margin-top:4px;
+    color:#64708a;
+    opacity:1;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.stat {
+    padding:22px;
+    border-radius:18px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.stat-number {
+    font-size:30px;
+    font-weight:800;
+    margin-top:8px;
+}
+
+.stat-label {
+    opacity:.55;
+    font-size:13px;
+}
+
+.section {
+    padding:22px;
+    border-radius:16px;
+    margin-bottom:18px;
+    background:#fff;
+    border:1px solid #e5e9f3;
+    box-shadow:0 8px 24px rgba(31,44,99,.05);
+}
+
+.section h2 {
+    margin-top:0;
+}
+
+.bar-item {
+    margin:20px 0;
+}
+
+.bar-header {
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+}
+
+.bar-track {
+    height:8px;
+    border-radius:10px;
+    background:rgba(255,255,255,.08);
+}
+
+.bar-fill {
+    height:100%;
+    border-radius:10px;
+    background:linear-gradient(90deg,#4b2cff,#2378ff);
+}
+
+.activity-list {
+    display:grid;
+    gap:10px;
+}
+
+.activity-item {
+    padding:15px;
+    border-radius:12px;
+    background:rgba(255,255,255,.04);
+}
+
+.daily-status {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, .12);
+    color: #fcd34d;
+}
+
+.daily-status.complete {
+    background: rgba(34, 197, 94, .12);
+    color: #86efac;
+}
+
+.checkin-form {
+    display: grid;
+    gap: 10px;
+    max-width: 720px;
+}
+
+.checkin-form input[type="date"] {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #dfe4f0;
+    border-radius: 9px;
+    background: #fff;
+    color: #17213d;
+    font: inherit;
+}
+
+.checkin-form label {
+    font-weight: 600;
+}
+
+.checkin-form select,
+.checkin-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 9px;
+    background: var(--bg-secondary);
+    color: var(--text-main);
+    font: inherit;
+}
+
+.checkin-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.checkin-form button {
+    justify-self: start;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #4654d9, #7958e8);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.checkin-form button:hover {
+    background: linear-gradient(135deg, #3543c4, #6947d6);
+    box-shadow: 0 8px 18px rgba(78, 82, 210, .2);
+}
+
+.checkin-feedback {
+    min-height: 1.5em;
+    margin: 0;
+    color: #26734d;
+    font-weight: 600;
+}
+
+.checkin-feedback.error {
+    color: #b4233b;
+}
+
+.checkin-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.checkin-entry {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 15px;
+    border: 1px solid #e5e9f3;
+    border-radius: 12px;
+    background: #fafbff;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.checkin-entry-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.checkin-delete {
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    color: #b4233b;
+    border: 1px solid #f3cbd2;
+    border-radius: 8px;
+    background: #fff3f5;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.checkin-delete:hover {
+    background: #ffe4e9;
+}
+
+@media(max-width:800px) {
+    .stats {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:500px) {
+    .stats {
+        grid-template-columns:1fr;
+    }
+
+    .progress-container > .hero {
+        padding:16px 18px;
+    }
+
+    .section {
+        padding:18px;
+    }
+}
+</style>
+<link rel="stylesheet" href="aspira.css">
+</head>
+
+<body>
+
+<div class="app-page">
+
+<aside class="sidebar">
+
+<div class="sidebar-brand">ASPIRA</div>
+
+<nav>
+<a href="dashboard.html">Dashboard</a>
+<a href="profile.html">Profile</a>
+<a href="skills.html">Skills</a>
+<a href="certifications.html">Certifications</a>
+<a href="projects.html">Projects</a>
+<a href="activities.html">Activities</a>
+<a href="interests.html">Interests</a>
+<a href="Carrer-goals.html">Career Goal</a>
+<a href="company-roadmaps.html">Company Roadmaps</a>
+<a class="active" href="progress.html">Progress</a>
+<a href="settings.html">Settings</a>
+</nav>
+
+</aside>
+
+<main class="app-main">
+
+<div class="progress-container">
+
+<div class="hero">
+
+<h1>My Progress</h1>
+
+<p>
+See how your learning, projects and career preparation
+are progressing over time.
+</p>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<div class="stat-label">Skills</div>
+<div class="stat-number" id="skills">0</div>
+</div>
+
+<div class="stat">
+<div class="stat-label">Projects</div>
+<div class="stat-number" id="projects">0</div>
+</div>
+
+<div class="stat">
+<div class="stat-label">Certifications</div>
+<div class="stat-number" id="certifications">0</div>
+</div>
+
+<div class="stat">
+<div class="stat-label">Activities</div>
+<div class="stat-number" id="activities">0</div>
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Daily learning check-in</h2>
+<div class="daily-status" id="dailyStatus" role="status"></div>
+<p>Choose the date and write what you learned so you can revisit your notes later. Select a roadmap topic only after you have studied it.</p>
+<p id="activeTrackLabel"></p>
+
+<form class="checkin-form" id="dailyCheckinForm">
+<label for="learnedDate">Learning date</label>
+<input id="learnedDate" type="date" required>
+<label for="learnedTopic">Roadmap topic completed (optional)</label>
+<select id="learnedTopic">
+    <option value="">Learning update only — no topic completed</option>
+</select>
+<label for="learnedNote">What did you learn today?</label>
+<textarea id="learnedNote" maxlength="1000" required placeholder="Add a short note about what you studied or practiced today."></textarea>
+<button type="submit">Save learning entry</button>
+<p class="checkin-feedback" id="checkinFeedback" role="status" aria-live="polite"></p>
+</form>
+
+<div class="checkin-list" id="checkinList"></div>
+</div>
+
+<div class="section">
+
+<h2>Growth Overview</h2>
+
+<div class="bar-item">
+
+<div class="bar-header">
+<span>Roadmap Completion</span>
+<strong id="roadmapValue">0%</strong>
+</div>
+
+<div class="bar-track">
+<div class="bar-fill"
+id="roadmapBar"
+style="width:0%">
+</div>
+</div>
+
+</div>
+
+<div class="bar-item">
+
+<div class="bar-header">
+<span>Skill Development</span>
+<strong id="skillValue">0%</strong>
+</div>
+
+<div class="bar-track">
+<div class="bar-fill"
+id="skillBar"
+style="width:0%">
+</div>
+</div>
+
+</div>
+
+<div class="bar-item">
+
+<div class="bar-header">
+<span>Project Experience</span>
+<strong id="projectValue">0%</strong>
+</div>
+
+<div class="bar-track">
+<div class="bar-fill"
+id="projectBar"
+style="width:0%">
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Career Direction</h2>
+
+<p>
+<strong>Target Role:</strong>
+<span id="goal">Not selected</span>
+</p>
+
+<p>
+<strong>Priority:</strong>
+<span id="priority">Not selected</span>
+</p>
+
+<p>
+<strong>Timeline:</strong>
+<span id="timeline">Not selected</span>
+</p>
+
+</div>
+
+<div class="section">
+
+<h2>Recent Growth</h2>
+
+<div class="activity-list" id="growthList"></div>
+
+</div>
+
+</div>
+
+</main>
+</div>
+
+<script src="app-shell.js"></script>
+<script>
+
+const data =
+window.ASPIRAProfileStore.load();
+
+const skills =
+Array.isArray(data.skills)
+? data.skills
+: [];
+
+const projects =
+Array.isArray(data.projects)
+? data.projects
+: [];
+
+const certifications =
+Array.isArray(data.certifications)
+? data.certifications
+: [];
+
+const activities =
+Array.isArray(data.activities)
+? data.activities
+: [];
+
+document.getElementById("skills").textContent =
+skills.length;
+
+document.getElementById("projects").textContent =
+projects.length;
+
+document.getElementById("certifications").textContent =
+certifications.length;
+
+document.getElementById("activities").textContent =
+activities.length;
+
+
+const catalogMap = data.roadmapTopicCatalog &&
+    typeof data.roadmapTopicCatalog === "object"
+    ? data.roadmapTopicCatalog
+    : {};
+const selectedTrack = data.activeRoadmapTrack || "";
+const topicCatalog = Array.isArray(catalogMap[selectedTrack])
+    ? catalogMap[selectedTrack]
+    : [];
+const selectedTrackProgress = selectedTrack &&
+    data.roadmapProgressByTrack &&
+    Array.isArray(data.roadmapProgressByTrack[selectedTrack])
+    ? data.roadmapProgressByTrack[selectedTrack]
+    : [];
+const trackDone = topicCatalog.filter(function (topic) {
+    return topic && selectedTrackProgress.includes(topic.id);
+}).length;
+const roadmap = courseTopicsTotal
+    ? Math.round(courseTopicsCompleted / courseTopicsTotal * 100)
+    : (topicCatalog.length
+        ? Math.round(trackDone / topicCatalog.length * 100)
+        : 0);
+
+const skillProgress =
+skills.length
+    ? Math.round(skills.reduce(function (sum, skill) {
+        const value = skill && typeof skill === "object"
+            ? (typeof skill.courseProgress === "number"
+                ? Math.max(0, Math.min(100, skill.courseProgress))
+                : skill.level === "Advanced" ? 100
+                    : skill.level === "Intermediate" ? 60
+                        : skill.level === "Beginner" ? 30
+                            : 0)
+            : 30;
+        return sum + value;
+    }, 0) / skills.length)
+    : 0;
+
+const projectProgress =
+projects.length > 0 ? 100 : 0;
+
+const coursePlans = data.generatedCompanyRoadmaps &&
+    typeof data.generatedCompanyRoadmaps === "object"
+    ? Object.values(data.generatedCompanyRoadmaps)
+    : [];
+let courseTopicsCompleted = 0;
+let courseTopicsTotal = 0;
+let completedCourses = 0;
+let currentlyLearning = 0;
+coursePlans.forEach(function (plan) {
+    if (!plan || !plan.roadmap || !Array.isArray(plan.roadmap.phases)) return;
+    let total = 0;
+    let completed = 0;
+    plan.roadmap.phases.forEach(function (phase, phaseIndex) {
+        (Array.isArray(phase.skills) ? phase.skills : []).forEach(function (skill, skillIndex) {
+            const skillId = "phase-" + phaseIndex + "-skill-" + skillIndex;
+            const topics = Array.isArray(skill.topics) && skill.topics.length
+                ? skill.topics
+                : [{}];
+            topics.forEach(function (_topic, topicIndex) {
+                total++;
+                const topicId = skillId + "-topic-" + topicIndex;
+                if (Array.isArray(plan.completed) &&
+                    (plan.completed.includes(topicId) || plan.completed.includes(skillId))) {
+                    completed++;
+                }
+            });
+        });
+    });
+    courseTopicsTotal += total;
+    courseTopicsCompleted += completed;
+    if (total > 0 && completed === total) completedCourses++;
+    if (completed > 0 && completed < total) currentlyLearning++;
+});
+
+let companyTasksCompleted = 0;
+let companyTasksTotal = 0;
+coursePlans.forEach(function (plan) {
+    if (!plan || !plan.roadmap || !Array.isArray(plan.roadmap.phases)) return;
+    plan.roadmap.phases.forEach(function (phase, phaseIndex) {
+        (Array.isArray(phase.skills) ? phase.skills : []).forEach(function (skill, skillIndex) {
+            const skillId = "phase-" + phaseIndex + "-skill-" + skillIndex;
+            const topics = Array.isArray(skill.topics) && skill.topics.length ? skill.topics : [{}];
+            topics.forEach(function (_topic, topicIndex) {
+                companyTasksTotal++;
+                const topicId = skillId + "-topic-" + topicIndex;
+                if (Array.isArray(plan.completed) &&
+                    (plan.completed.includes(topicId) || plan.completed.includes(skillId))) {
+                    companyTasksCompleted++;
+                }
+            });
+        });
+    });
+});
+
+const practiceSessions = Array.isArray(data.practiceSessions)
+    ? data.practiceSessions.length
+    : 0;
+
+
+document.getElementById("roadmapValue").textContent =
+roadmap + "%";
+
+document.getElementById("roadmapBar").style.width =
+roadmap + "%";
+
+
+document.getElementById("skillValue").textContent =
+skillProgress + "%";
+
+document.getElementById("skillBar").style.width =
+skillProgress + "%";
+
+
+document.getElementById("projectValue").textContent =
+projectProgress + "%";
+
+document.getElementById("projectBar").style.width =
+projectProgress + "%";
+
+
+document.getElementById("goal").textContent =
+data.careerGoal || "Not selected";
+
+document.getElementById("priority").textContent =
+data.goalPriority || "Not selected";
+
+document.getElementById("timeline").textContent =
+data.goalTimeline || "Not selected";
+
+
+const list =
+document.getElementById("growthList");
+
+const growth = [];
+
+if (skills.length)
+growth.push(`You have added ${skills.length} skill(s).`);
+
+if (projects.length)
+growth.push(`You have built ${projects.length} project(s).`);
+
+if (certifications.length)
+growth.push(`You have earned ${certifications.length} certification(s).`);
+
+if (activities.length)
+growth.push(`You have recorded ${activities.length} experience(s).`);
+
+if (roadmap > 0)
+growth.push(`You have completed ${roadmap}% of your learning courses.`);
+
+if (courseTopicsCompleted > 0)
+growth.push(`You have completed ${courseTopicsCompleted} course topic(s).`);
+
+if (currentlyLearning > 0)
+growth.push(`You are currently learning ${currentlyLearning} course(s).`);
+
+if (completedCourses > 0)
+growth.push(`You have completed ${completedCourses} course(s).`);
+
+if (practiceSessions > 0)
+growth.push(`You have completed ${practiceSessions} English practice session(s).`);
+
+if (companyTasksTotal > 0)
+growth.push(`Company preparation: ${companyTasksCompleted} of ${companyTasksTotal} tasks completed.`);
+
+if (!growth.length)
+growth.push("Start adding your achievements to track your growth.");
+
+list.innerHTML =
+growth.map(item =>
+`<div class="activity-item">${item}</div>`
+).join("");
+
+function localDateKey(date) {
+    return date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, "0") + "-" +
+        String(date.getDate()).padStart(2, "0");
+}
+
+function saveProgressData() {
+    window.ASPIRAProfileStore.save(data);
+}
+
+if (!Array.isArray(data.dailyLearningUpdates)) {
+    data.dailyLearningUpdates = [];
+}
+if (!Array.isArray(data.roadmapProgress)) {
+    data.roadmapProgress = [];
+}
+
+const today = localDateKey(new Date());
+const learnedDateInput = document.getElementById("learnedDate");
+learnedDateInput.value = today;
+learnedDateInput.max = today;
+const completedToday = data.dailyLearningUpdates.some(function (entry) {
+    return entry && entry.date === today;
+});
+const dailyStatus = document.getElementById("dailyStatus");
+dailyStatus.textContent = completedToday
+    ? "Today's learning update is saved. Keep your daily learning streak going!"
+    : "Reminder: you have not logged today's learning yet. Add an update before you finish for the day.";
+dailyStatus.classList.toggle("complete", completedToday);
+
+const topicPicker = document.getElementById("learnedTopic");
+document.getElementById("activeTrackLabel").textContent = selectedTrack
+    ? "Current learning track: " + selectedTrack
+    : "Choose a language on the Roadmap page to add a topic-based check-in.";
+
+topicCatalog.forEach(function (topic) {
+    if (!topic || typeof topic.id !== "string" || typeof topic.title !== "string") return;
+    const option = document.createElement("option");
+    option.value = topic.id;
+    option.textContent = topic.title;
+    option.disabled = data.roadmapProgress.includes(topic.id);
+    if (!option.disabled) topicPicker.appendChild(option);
+});
+
+const currentRoadmapProgress = topicCatalog.length
+    ? Math.round(trackDone / topicCatalog.length * 100)
+    : 0;
+document.getElementById("roadmapValue").textContent = currentRoadmapProgress + "%";
+document.getElementById("roadmapBar").style.width = currentRoadmapProgress + "%";
+
+const checkinForm = document.getElementById("dailyCheckinForm");
+const checkinFeedback = document.getElementById("checkinFeedback");
+const learnedNoteInput = document.getElementById("learnedNote");
+const saveCheckinButton = checkinForm.querySelector('button[type="submit"]');
+
+function renderCheckins() {
+    const checkinList = document.getElementById("checkinList");
+    checkinList.replaceChildren();
+
+    const recentUpdates = data.dailyLearningUpdates
+        .slice()
+        .map(function (entry, index) {
+            return { entry: entry, index: index };
+        })
+        .sort(function (first, second) {
+            return String(second.entry.date || "").localeCompare(String(first.entry.date || "")) ||
+                String(second.entry.createdAt || "").localeCompare(String(first.entry.createdAt || ""));
+        });
+
+    recentUpdates.forEach(function (record) {
+        const item = document.createElement("div");
+        item.className = "checkin-entry";
+        const text = document.createElement("span");
+        text.className = "checkin-entry-text";
+        const entry = record.entry;
+        const title = entry.topicTitle ? entry.topicTitle + " — " : "";
+        text.textContent = entry.date + ": " + title + entry.note;
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "checkin-delete";
+        deleteButton.textContent = "Delete";
+        deleteButton.setAttribute("aria-label", "Delete learning entry from " + entry.date);
+        deleteButton.addEventListener("click", function () {
+            deleteCheckin(record.index);
+        });
+        item.appendChild(text);
+        item.appendChild(deleteButton);
+        checkinList.appendChild(item);
+    });
+}
+
+function updateRoadmapProgressAfterDelete(entry) {
+    if (!entry || !entry.topicId) {
+        return;
+    }
+
+    const trackKey = entry.trackKey || selectedTrack;
+    if (!trackKey) {
+        return;
+    }
+
+    const topicStillLogged = data.dailyLearningUpdates.some(function (update) {
+        return update &&
+            update.topicId === entry.topicId &&
+            (update.trackKey || selectedTrack) === trackKey;
+    });
+    if (topicStillLogged) {
+        return;
+    }
+
+    const progressByTrack = data.roadmapProgressByTrack &&
+        typeof data.roadmapProgressByTrack === "object"
+        ? data.roadmapProgressByTrack
+        : {};
+    const trackProgress = Array.isArray(progressByTrack[trackKey])
+        ? progressByTrack[trackKey]
+        : [];
+    progressByTrack[trackKey] = trackProgress.filter(function (topicId) {
+        return topicId !== entry.topicId;
+    });
+    data.roadmapProgressByTrack = progressByTrack;
+
+    if (trackKey === selectedTrack) {
+        data.roadmapProgress = progressByTrack[trackKey].slice();
+        const completedCount = topicCatalog.filter(function (topic) {
+            return topic && data.roadmapProgress.includes(topic.id);
+        }).length;
+        data.roadmapPercentage = topicCatalog.length
+            ? Math.round(completedCount / topicCatalog.length * 100)
+            : 0;
+        document.getElementById("roadmapValue").textContent =
+            data.roadmapPercentage + "%";
+        document.getElementById("roadmapBar").style.width =
+            data.roadmapPercentage + "%";
+
+        const option = Array.from(topicPicker.options).find(function (item) {
+            return item.value === entry.topicId;
+        });
+        if (option) {
+            option.disabled = false;
+        } else {
+            const topic = topicCatalog.find(function (item) {
+                return item && item.id === entry.topicId;
+            });
+            if (topic) {
+                const newOption = document.createElement("option");
+                newOption.value = topic.id;
+                newOption.textContent = topic.title;
+                topicPicker.appendChild(newOption);
+            }
+        }
+    }
+}
+
+function deleteCheckin(index) {
+    const entry = data.dailyLearningUpdates[index];
+    if (!entry || !window.confirm("Delete this learning entry?")) {
+        return;
+    }
+
+    const savedProgressByTrack = data.roadmapProgressByTrack
+        ? JSON.parse(JSON.stringify(data.roadmapProgressByTrack))
+        : {};
+    const savedRoadmapProgress = data.roadmapProgress.slice();
+    const savedRoadmapPercentage = data.roadmapPercentage;
+    const removed = data.dailyLearningUpdates.splice(index, 1)[0];
+    updateRoadmapProgressAfterDelete(removed);
+
+    try {
+        saveProgressData();
+        renderCheckins();
+        checkinFeedback.classList.remove("error");
+        checkinFeedback.textContent = "Learning entry deleted.";
+        if (removed.date === today &&
+            !data.dailyLearningUpdates.some(function (update) {
+                return update && update.date === today;
+            })) {
+            dailyStatus.textContent =
+                "Reminder: you have not logged today's learning yet. Add an update before you finish for the day.";
+            dailyStatus.classList.remove("complete");
+        }
+    } catch (error) {
+        data.dailyLearningUpdates.splice(index, 0, removed);
+        data.roadmapProgressByTrack = savedProgressByTrack;
+        data.roadmapProgress = savedRoadmapProgress;
+        data.roadmapPercentage = savedRoadmapPercentage;
+        document.getElementById("roadmapValue").textContent =
+            currentRoadmapProgress + "%";
+        document.getElementById("roadmapBar").style.width =
+            currentRoadmapProgress + "%";
+        console.error("Unable to delete learning entry:", error);
+        checkinFeedback.classList.add("error");
+        checkinFeedback.textContent = "Could not delete the learning entry. Please try again.";
+        renderCheckins();
+    }
+}
+
+checkinForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const note = learnedNoteInput.value.trim();
+    const learningDate = learnedDateInput.value;
+    const topicId = topicPicker.value;
+    checkinFeedback.textContent = "";
+    checkinFeedback.classList.remove("error");
+
+    if (!note) {
+        checkinFeedback.textContent = "Write a short note about what you learned.";
+        checkinFeedback.classList.add("error");
+        learnedNoteInput.focus();
+        return;
+    }
+
+    if (!learningDate || learningDate > today) {
+        checkinFeedback.textContent = "Choose a valid learning date that is not in the future.";
+        checkinFeedback.classList.add("error");
+        learnedDateInput.focus();
+        return;
+    }
+
+    if (topicId && !topicCatalog.some(function (topic) {
+        return topic && topic.id === topicId;
+    })) {
+        checkinFeedback.textContent = "Choose a valid topic from your current roadmap.";
+        checkinFeedback.classList.add("error");
+        return;
+    }
+
+    if (topicId && !selectedTrack) {
+        checkinFeedback.textContent = "Choose a programming language on the Roadmap page first.";
+        checkinFeedback.classList.add("error");
+        return;
+    }
+
+    if (topicId && !data.roadmapProgress.includes(topicId)) {
+        data.roadmapProgress.push(topicId);
+        if (selectedTrack && data.roadmapProgressByTrack) {
+            data.roadmapProgressByTrack[selectedTrack] = data.roadmapProgress.slice();
+        }
+    }
+
+    data.dailyLearningUpdates.push({
+        date: learningDate,
+        note: note,
+        topicId: topicId,
+        trackKey: topicId ? selectedTrack : "",
+        topicTitle: topicId
+            ? (topicCatalog.find(function (topic) {
+                return topic && topic.id === topicId;
+            }) || {}).title || ""
+            : "",
+        createdAt: new Date().toISOString()
+    });
+
+    const completedCount = topicCatalog.filter(function (topic) {
+        return topic && data.roadmapProgress.includes(topic.id);
+    }).length;
+    data.roadmapPercentage = topicCatalog.length
+        ? Math.round(completedCount / topicCatalog.length * 100)
+        : 0;
+    saveCheckinButton.disabled = true;
+    saveCheckinButton.textContent = "Saving...";
+    try {
+        saveProgressData();
+        renderCheckins();
+        checkinForm.reset();
+        learnedDateInput.value = today;
+        checkinFeedback.textContent = "Learning entry saved to your student profile.";
+        dailyStatus.textContent = learningDate === today
+            ? "Today's learning update is saved. Keep your daily learning streak going!"
+            : dailyStatus.textContent;
+        if (learningDate === today) {
+            dailyStatus.classList.add("complete");
+        }
+    } catch (error) {
+        console.error("Unable to save learning entry:", error);
+        checkinFeedback.textContent =
+            error instanceof Error ? error.message : "Could not save your learning entry.";
+        checkinFeedback.classList.add("error");
+    } finally {
+        saveCheckinButton.disabled = false;
+        saveCheckinButton.textContent = "Save learning entry";
+    }
+});
+
+renderCheckins();
+
+</script>
+
+</body>
+</html>

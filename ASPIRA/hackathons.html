@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathons | ASPIRA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="aspira.css">
+    <style>
+        .achievement-page {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .achievement-hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 22px;
+            padding: clamp(20px, 4vw, 34px);
+            border: 1px solid #e1e4ff;
+            border-radius: 20px;
+            background: linear-gradient(125deg, #fff, #f3f4ff);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .achievement-hero h1 {
+            margin: 4px 0 8px;
+            color: var(--text-primary);
+        }
+
+        .achievement-hero p {
+            max-width: 650px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .achievement-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .achievement-count {
+            min-width: 76px;
+            padding: 10px 12px;
+            border: 1px solid #dfe3ff;
+            border-radius: 12px;
+            color: var(--primary-dark);
+            background: #fff;
+            text-align: center;
+        }
+
+        .achievement-count strong,
+        .achievement-count span {
+            display: block;
+        }
+
+        .achievement-count strong {
+            font-size: 23px;
+        }
+
+        .achievement-count span {
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .achievement-button {
+            min-height: 42px;
+            padding: 10px 15px;
+            border: 0;
+            border-radius: 10px;
+            color: #fff;
+            background: linear-gradient(120deg, #4a56d8, #8159e9);
+            font: inherit;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        .achievement-form {
+            display: none;
+            margin-bottom: 22px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .achievement-form.is-open {
+            display: block;
+        }
+
+        .achievement-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .achievement-field {
+            display: grid;
+            gap: 6px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .achievement-field input,
+        .achievement-field textarea {
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--text-primary);
+            background: #fff;
+            font: inherit;
+        }
+
+        .achievement-field textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .achievement-field-wide {
+            grid-column: 1 / -1;
+        }
+
+        .achievement-form-actions {
+            display: flex;
+            gap: 9px;
+            margin-top: 15px;
+        }
+
+        .achievement-button-secondary {
+            border: 1px solid #dedfff;
+            color: #4a56d8;
+            background: #f5f4ff;
+        }
+
+        .hackathon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            gap: 16px;
+        }
+
+        .hackathon-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hackathon-certificate-preview {
+            display: grid;
+            width: 100%;
+            aspect-ratio: 1.414 / 1;
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid #e5e8f5;
+            border-radius: 10px;
+            background: linear-gradient(140deg, #f3f4ff, #eceeff 55%, #f5f0ff);
+            color: #514bd0;
+        }
+
+        .hackathon-certificate-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .hackathon-certificate-preview span {
+            font-size: 38px;
+        }
+
+        .hackathon-card h2 {
+            margin: 13px 0 5px;
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        .hackathon-card p {
+            margin-top: 4px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .hackathon-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 13px;
+        }
+
+        .hackathon-card-actions button,
+        .hackathon-card-actions a {
+            padding: 8px 11px;
+            border: 1px solid #dedfff;
+            border-radius: 8px;
+            color: #4a56d8;
+            background: #f5f4ff;
+            font: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .hackathon-card-actions .hackathon-delete {
+            border-color: #f1d8dc;
+            color: #a33a4b;
+            background: #fff6f7;
+        }
+
+        .hackathon-empty {
+            grid-column: 1 / -1;
+            padding: 35px 20px;
+            border: 1px dashed #dfe3ef;
+            border-radius: 15px;
+            color: var(--text-secondary);
+            background: #fff;
+            text-align: center;
+        }
+
+        .hackathon-empty h2 {
+            margin: 8px 0;
+            color: var(--text-primary);
+            font-size: 17px;
+        }
+
+        .certificate-viewer {
+            width: min(940px, calc(100vw - 28px));
+            max-height: 90vh;
+            padding: 0;
+            border: 1px solid #e2e5f1;
+            border-radius: 14px;
+        }
+
+        .certificate-viewer::backdrop {
+            background: rgba(22, 27, 46, .72);
+        }
+
+        .certificate-viewer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+        }
+
+        .certificate-viewer-header h2 {
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        .certificate-viewer-close {
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 9px;
+            color: #343e86;
+            background: #f0efff;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .certificate-viewer-image-frame {
+            max-height: calc(90vh - 60px);
+            overflow: auto;
+            background: #f3f4f8;
+        }
+
+        .certificate-viewer-image {
+            display: block;
+            width: 100%;
+            min-height: 70vh;
+            border: 0;
+            object-fit: contain;
+        }
+
+        @media (max-width: 680px) {
+            .achievement-hero,
+            .achievement-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .achievement-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-field-wide {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-page">
+    <aside class="sidebar">
+        <nav class="sidebar-nav" aria-label="Main navigation"></nav>
+    </aside>
+    <main class="app-main">
+        <div class="achievement-page">
+            <header class="achievement-hero">
+                <div>
+                    <p class="eyebrow">ASPIRA / PARTICIPATION</p>
+                    <h1>Hackathons</h1>
+                    <p>Keep a record of the hackathons you joined, the projects you worked on, and any participation certificate you earned.</p>
+                </div>
+                <div class="achievement-actions">
+                    <div class="achievement-count" aria-live="polite">
+                        <strong id="hackathonCount">0</strong>
+                        <span>hackathons</span>
+                    </div>
+                    <button class="achievement-button" id="toggleHackathonForm" type="button">＋ Add a hackathon</button>
+                </div>
+            </header>
+
+            <form class="achievement-form" id="hackathonForm">
+                <div class="achievement-form-grid">
+                    <label class="achievement-field" for="hackathonName">Hackathon name *
+                        <input id="hackathonName" type="text" maxlength="120" required placeholder="e.g. Campus Innovation Challenge">
+                    </label>
+                    <label class="achievement-field" for="hackathonOrganizer">Organizer
+                        <input id="hackathonOrganizer" type="text" maxlength="120" placeholder="e.g. University or organization">
+                    </label>
+                    <label class="achievement-field" for="hackathonDate">Participation date
+                        <input id="hackathonDate" type="date">
+                    </label>
+                    <label class="achievement-field" for="hackathonRole">Team or role
+                        <input id="hackathonRole" type="text" maxlength="120" placeholder="e.g. Team member, frontend developer">
+                    </label>
+                    <label class="achievement-field achievement-field-wide" for="hackathonProject">Project or outcome
+                        <textarea id="hackathonProject" maxlength="1000" placeholder="What did you build or contribute?"></textarea>
+                    </label>
+                    <label class="achievement-field" for="hackathonCertificate">Participation certificate (image or PDF) *
+                        <input id="hackathonCertificate" type="file" accept="image/*,.pdf" required>
+                    </label>
+                    <label class="achievement-field" for="hackathonVerification">Verification URL
+                        <input id="hackathonVerification" type="url" maxlength="500" placeholder="https://example.com/verify">
+                    </label>
+                </div>
+                <div class="achievement-form-actions">
+                    <button class="achievement-button" type="submit">Save hackathon</button>
+                    <button class="achievement-button achievement-button-secondary" id="cancelHackathonForm" type="button">Cancel</button>
+                </div>
+                <p id="hackathonStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <section class="hackathon-grid" id="hackathonGrid" aria-label="Your hackathons"></section>
+        </div>
+    </main>
+</div>
+
+<dialog class="certificate-viewer" id="hackathonViewer" aria-labelledby="hackathonViewerTitle">
+    <div class="certificate-viewer-header">
+        <h2 id="hackathonViewerTitle">Hackathon certificate</h2>
+        <button class="certificate-viewer-close" type="button" id="closeHackathonViewer" aria-label="Close preview">×</button>
+    </div>
+    <div class="certificate-viewer-image-frame">
+        <img class="certificate-viewer-image" id="hackathonViewerImage" alt="">
+        <iframe class="certificate-viewer-image" id="hackathonViewerPdf" title="Hackathon certificate PDF preview" hidden></iframe>
+    </div>
+</dialog>
+
+<script src="app-shell.js"></script>
+<script>
+"use strict";
+
+const profile = window.ASPIRAProfileStore.load();
+if (!Array.isArray(profile.hackathons)) profile.hackathons = [];
+
+const form = document.getElementById("hackathonForm");
+const status = document.getElementById("hackathonStatus");
+const fileInput = document.getElementById("hackathonCertificate");
+const viewer = document.getElementById("hackathonViewer");
+
+function saveProfile() {
+    window.ASPIRAProfileStore.save(profile);
+}
+
+function closeForm() {
+    form.classList.remove("is-open");
+    form.reset();
+    status.textContent = "";
+}
+
+function createText(tag, className, value) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = value || "";
+    return element;
+}
+
+function safeVerificationUrl(value) {
+    if (!value) return "";
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch (error) {
+        return "";
+    }
+}
+
+function openCertificate(entry) {
+    if (!entry || !entry.certificate) return;
+    document.getElementById("hackathonViewerTitle").textContent =
+        entry.name + " participation certificate";
+    const image = document.getElementById("hackathonViewerImage");
+    const pdf = document.getElementById("hackathonViewerPdf");
+    if (String(entry.certificate).startsWith("data:application/pdf")) {
+        image.hidden = true;
+        pdf.hidden = false;
+        pdf.src = entry.certificate;
+    } else {
+        pdf.hidden = true;
+        pdf.removeAttribute("src");
+        image.hidden = false;
+        image.src = entry.certificate;
+        image.alt = entry.name + " participation certificate";
+    }
+    viewer.showModal();
+}
+
+function removeHackathon(index) {
+    if (!window.confirm("Remove this hackathon record?")) return;
+    const removed = profile.hackathons.splice(index, 1)[0];
+    try {
+        saveProfile();
+        renderHackathons();
+    } catch (error) {
+        profile.hackathons.splice(index, 0, removed);
+        console.error("Unable to remove hackathon record:", error);
+        status.textContent = "Could not remove this record. Please try again.";
+        renderHackathons();
+    }
+}
+
+function renderHackathons() {
+    const grid = document.getElementById("hackathonGrid");
+    grid.replaceChildren();
+    document.getElementById("hackathonCount").textContent =
+        String(profile.hackathons.length);
+    if (!profile.hackathons.length) {
+        const empty = document.createElement("div");
+        empty.className = "hackathon-empty";
+        empty.append(
+            createText("span", "", "🏆"),
+            createText("h2", "", "Your hackathon journey starts here"),
+            createText("p", "", "Add a hackathon you participated in, upload its certificate, and keep your project contribution with your portfolio.")
+        );
+        grid.appendChild(empty);
+        return;
+    }
+    profile.hackathons.forEach(function (entry, index) {
+        const card = document.createElement("article");
+        card.className = "hackathon-card";
+        const certificate = document.createElement("div");
+        certificate.className = "hackathon-certificate-preview";
+        if (entry.certificate && !String(entry.certificate).startsWith("data:application/pdf")) {
+            const image = document.createElement("img");
+            image.src = entry.certificate;
+            image.alt = entry.name + " participation certificate";
+            certificate.appendChild(image);
+        } else {
+            certificate.appendChild(createText("span", "", "🏆"));
+        }
+        card.append(
+            certificate,
+            createText("h2", "", entry.name || "Hackathon"),
+            createText("p", "", entry.organizer || "Organizer not specified"),
+            createText("p", "", entry.participationDate
+                ? new Date(entry.participationDate + "T00:00:00").toLocaleDateString()
+                : "Participation date not specified")
+        );
+        if (entry.teamRole) card.appendChild(createText("p", "", "Team / role: " + entry.teamRole));
+        if (entry.project) card.appendChild(createText("p", "", "Project: " + entry.project));
+        const actions = document.createElement("div");
+        actions.className = "hackathon-card-actions";
+        if (entry.certificate) {
+            const view = document.createElement("button");
+            view.type = "button";
+            view.textContent = "View certificate";
+            view.addEventListener("click", function () { openCertificate(entry); });
+            actions.appendChild(view);
+        }
+        const verificationUrl = safeVerificationUrl(entry.verificationUrl);
+        if (verificationUrl) {
+            const verify = document.createElement("a");
+            verify.href = verificationUrl;
+            verify.target = "_blank";
+            verify.rel = "noopener noreferrer";
+            verify.textContent = "Verify";
+            actions.appendChild(verify);
+        }
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "hackathon-delete";
+        remove.textContent = "Delete";
+        remove.addEventListener("click", function () { removeHackathon(index); });
+        actions.appendChild(remove);
+        card.appendChild(actions);
+        grid.appendChild(card);
+    });
+}
+
+document.getElementById("toggleHackathonForm").addEventListener("click", function () {
+    form.classList.toggle("is-open");
+});
+document.getElementById("cancelHackathonForm").addEventListener("click", closeForm);
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) {
+        status.textContent = "Choose a participation certificate file.";
+        return;
+    }
+    if (!file.type.startsWith("image/") && file.type !== "application/pdf") {
+        status.textContent = "Choose an image or PDF certificate.";
+        return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+        status.textContent = "The certificate must be 2 MB or smaller.";
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = function () {
+        if (typeof reader.result !== "string") {
+            status.textContent = "Unable to read the selected certificate.";
+            return;
+        }
+        const entry = {
+            id: "hackathon-" + Date.now().toString(36),
+            name: document.getElementById("hackathonName").value.trim(),
+            organizer: document.getElementById("hackathonOrganizer").value.trim(),
+            participationDate: document.getElementById("hackathonDate").value,
+            teamRole: document.getElementById("hackathonRole").value.trim(),
+            project: document.getElementById("hackathonProject").value.trim(),
+            certificate: reader.result,
+            verificationUrl: document.getElementById("hackathonVerification").value.trim(),
+            createdAt: new Date().toISOString()
+        };
+        profile.hackathons.push(entry);
+        try {
+            saveProfile();
+            closeForm();
+            renderHackathons();
+        } catch (error) {
+            profile.hackathons.pop();
+            console.error("Unable to save hackathon record:", error);
+            status.textContent = "Could not save this hackathon record. Try a smaller certificate file.";
+        }
+    };
+    reader.onerror = function () {
+        console.error("Unable to read the selected hackathon certificate:", reader.error);
+        status.textContent = "Unable to read the selected certificate.";
+    };
+    reader.readAsDataURL(file);
+});
+
+document.getElementById("closeHackathonViewer").addEventListener("click", function () {
+    viewer.close();
+});
+viewer.addEventListener("click", function (event) {
+    if (event.target === viewer) viewer.close();
+});
+renderHackathons();
+</script>
+</body>
+</html>

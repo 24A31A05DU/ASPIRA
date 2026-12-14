@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | ASPIRA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="aspira.css">
+    <style>
+        .interests-page {
+            max-width: 1080px;
+        }
+
+        .interests-header {
+            margin-bottom: 24px;
+            padding: clamp(24px, 4vw, 38px);
+            border: 1px solid #dedffd;
+            border-radius: 22px;
+            background: linear-gradient(120deg, #eff1ff, #f8f4ff 65%, #f1edff);
+        }
+
+        .interests-header .eyebrow {
+            color: #5b58c7;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .12em;
+        }
+
+        .interests-header h1 {
+            margin-top: 7px;
+            font-size: clamp(1.9rem, 4vw, 2.5rem);
+            letter-spacing: -.05em;
+        }
+
+        .interests-header p {
+            max-width: 620px;
+            margin-top: 9px;
+            color: #606b84;
+            line-height: 1.65;
+        }
+
+        .interest-section-heading {
+            margin: 0 0 14px;
+            font-size: 17px;
+        }
+
+        .path-category {
+            margin-top: 28px;
+        }
+
+        .path-category h2 {
+            margin: 0 0 13px;
+            font-size: 19px;
+        }
+
+        .path-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+            gap: 16px;
+        }
+
+        .path-card {
+            display: flex;
+            min-height: 250px;
+            flex-direction: column;
+            padding: 21px;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            color: var(--text-primary);
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .path-card:hover {
+            border-color: #c9cafa;
+            box-shadow: 0 10px 24px rgba(54, 59, 135, .1);
+        }
+
+        .path-card-icon {
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            border-radius: 13px;
+            background: #f0efff;
+            font-size: 23px;
+        }
+
+        .path-card h3 {
+            margin-top: 14px;
+            color: #343e86;
+            font-size: 16px;
+        }
+
+        .path-card p {
+            margin-top: 9px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .path-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 18px;
+        }
+
+        .path-button {
+            display: inline-flex;
+            min-height: 38px;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 12px;
+            border: 1px solid #e0defb;
+            border-radius: 10px;
+            color: #4c51b8;
+            background: #f0efff;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 750;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .path-button:hover {
+            background: #e8e6ff;
+        }
+
+        .path-button:focus-visible {
+            outline: 3px solid rgba(70, 84, 217, .32);
+            outline-offset: 2px;
+        }
+
+        .path-button:disabled {
+            cursor: default;
+            opacity: .7;
+        }
+
+        .path-enrollment-status {
+            min-height: 1.4em;
+            margin-top: 10px;
+            color: #514bd0;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .interest-status {
+            min-height: 1.5em;
+            margin-top: 12px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .path-card {
+                min-height: 0;
+            }
+
+            .path-card-footer {
+                align-items: stretch;
+            }
+
+            .path-button {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-page">
+    <aside class="sidebar">
+        <nav class="sidebar-nav" aria-label="Main navigation"></nav>
+    </aside>
+    <main class="app-main interests-page">
+        <header class="interests-header">
+            <span class="eyebrow">ASPIRA / PROFILE</span>
+            <h1>Courses by Interest</h1>
+            <p>Explore career paths across disciplines, preview their learning structure, and enroll in courses that match your goals.</p>
+        </header>
+
+        <section aria-labelledby="interestChoicesTitle">
+            <h2 class="interest-section-heading" id="interestChoicesTitle">Explore career learning paths</h2>
+            <div id="careerPathGroups"></div>
+        </section>
+
+        <p class="interest-status" id="interestStatus" role="status" aria-live="polite"></p>
+    </main>
+</div>
+<script src="app-shell.js"></script>
+<script src="learning-catalog.js"></script>
+<script>
+"use strict";
+
+let profile = window.ASPIRAProfileStore.load();
+const learningCatalog = window.ASPIRALearningCatalog;
+const pathGroups = document.getElementById("careerPathGroups");
+const interestStatus = document.getElementById("interestStatus");
+
+function findEnrollment(courseId) {
+    return (Array.isArray(profile.courseEnrollments) ? profile.courseEnrollments : [])
+        .find(function (entry) { return entry && entry.courseId === courseId; }) || null;
+}
+
+function courseRoute(path) {
+    return "courses.html?courseId=" + encodeURIComponent(path.courseId) +
+        "&domain=" + encodeURIComponent(path.domain);
+}
+
+function saveEnrollment(path) {
+    const existing = findEnrollment(path.courseId);
+    if (existing) {
+        window.location.href = courseRoute(path);
+        return;
+    }
+
+    const found = learningCatalog.findCourse(path.courseId);
+    if (!found) {
+        throw new Error("The selected learning path is unavailable.");
+    }
+    const nextProfile = JSON.parse(JSON.stringify(profile));
+    if (!Array.isArray(nextProfile.courseEnrollments)) {
+        nextProfile.courseEnrollments = [];
+    }
+    nextProfile.courseEnrollments.push({
+        courseId: path.courseId,
+        domain: path.domain,
+        enrolledAt: new Date().toISOString(),
+        completedTopicIds: [],
+        completedModuleIds: [],
+        quizAttempts: {},
+        completedAt: "",
+        skillsReviewedAt: "",
+        activeModuleId: found.course.modules[0].id,
+        activeTopicId: found.course.modules[0].topics[0].id
+    });
+
+    try {
+        window.ASPIRAProfileStore.save(nextProfile);
+        profile = nextProfile;
+        interestStatus.textContent = "Enrolled in " + path.title + ". You can continue from My Courses.";
+        renderCareerPaths();
+    } catch (error) {
+        console.error("Unable to save course enrollment:", error);
+        interestStatus.textContent = "Your enrollment could not be saved. Please try again.";
+    }
+}
+
+function renderCareerPaths() {
+    pathGroups.replaceChildren();
+    const groups = new Map();
+    learningCatalog.careerPaths.forEach(function (path) {
+        if (!groups.has(path.category)) groups.set(path.category, []);
+        groups.get(path.category).push(path);
+    });
+
+    groups.forEach(function (paths, category) {
+        const section = document.createElement("section");
+        section.className = "path-category";
+        const heading = document.createElement("h2");
+        heading.textContent = category;
+        const grid = document.createElement("div");
+        grid.className = "path-grid";
+        paths.forEach(function (path) {
+            const card = document.createElement("article");
+            card.className = "path-card";
+            const icon = document.createElement("span");
+            icon.className = "path-card-icon";
+            icon.setAttribute("aria-hidden", "true");
+            icon.textContent = path.icon;
+            const title = document.createElement("h3");
+            title.textContent = path.title;
+            const description = document.createElement("p");
+            description.textContent = path.description;
+            const enrollment = findEnrollment(path.courseId);
+            const enrollmentStatus = document.createElement("p");
+            enrollmentStatus.className = "path-enrollment-status";
+            enrollmentStatus.setAttribute("aria-live", "polite");
+            enrollmentStatus.textContent = enrollment
+                ? enrollment.completedAt
+                    ? "Completed"
+                    : "Enrolled"
+                : "";
+            const footer = document.createElement("div");
+            footer.className = "path-card-footer";
+            const explore = document.createElement("a");
+            explore.className = "path-button";
+            explore.href = courseRoute(path);
+            explore.textContent = "Explore the Path";
+            const enroll = document.createElement("button");
+            enroll.type = "button";
+            enroll.className = "path-button";
+            enroll.textContent = enrollment ? "Continue" : "Enroll";
+            enroll.addEventListener("click", function () {
+                try {
+                    saveEnrollment(path);
+                } catch (error) {
+                    console.error("Unable to open course path:", error);
+                    interestStatus.textContent = "This learning path is unavailable right now.";
+                }
+            });
+            footer.append(explore, enroll);
+            card.append(icon, title, description, enrollmentStatus, footer);
+            grid.appendChild(card);
+        });
+        section.append(heading, grid);
+        pathGroups.appendChild(section);
+    });
+}
+
+renderCareerPaths();
+</script>
+</body>
+</html>

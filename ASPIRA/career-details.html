@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Roadmap | ASPIRA</title>
+    <link rel="stylesheet" href="aspira.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+<div class="app-page">
+    <aside class="sidebar"><nav class="sidebar-nav"></nav></aside>
+    <main class="app-main" style="padding:32px;max-width:1100px;margin:auto;">
+        <a href="Carrer-goals.html" style="color:#4654d9;font-weight:700;text-decoration:none;">← Change career goal</a>
+        <header style="margin:18px 0 28px;">
+            <span class="eyebrow">CAREER DETAILS</span>
+            <h1 id="careerTitle">Career Roadmap</h1>
+            <p id="careerOverview"></p>
+        </header>
+        <section id="careerSections" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;"></section>
+        <a class="primary-btn" href="company-roadmaps.html" style="display:inline-block;margin-top:24px;text-decoration:none;">Explore company roadmaps</a>
+    </main>
+</div>
+<script src="app-shell.js"></script>
+<script>
+const role = new URLSearchParams(location.search).get("role") ||
+    window.ASPIRAProfileStore.load().careerGoal ||
+    "Software Engineer";
+const guides = {
+    "Software Engineer": ["Build scalable software and applications.", ["Data Structures", "Algorithms", "OOP", "DBMS", "Operating Systems", "Git"], "Python, Java or C++", "JavaScript, HTML, CSS, React and Node.js", ["Build a full-stack application", "Complete 30 algorithm problems", "Contribute to open source"], ["DSA", "OOP", "DBMS", "OS", "Networks", "System design basics"]],
+    "AI/ML Engineer": ["Build systems that learn from data and make intelligent predictions.", ["Python", "Statistics", "Machine Learning", "Deep Learning", "Data pipelines"], "Python", "TensorFlow, PyTorch, scikit-learn", ["Build a recommendation engine", "Create a computer vision project"], ["Python", "ML algorithms", "Model evaluation", "Data handling", "Interview case studies"]],
+    "Data Scientist": ["Turn data into useful insights and decisions.", ["Statistics", "Data analysis", "Visualization", "SQL", "Modeling"], "Python or R", "Pandas, NumPy, Power BI or Tableau", ["Analyze a public dataset", "Build an interactive dashboard"], ["Statistics", "SQL", "A/B testing", "Modeling", "Case studies"]],
+    "Cloud Engineer": ["Design, deploy and maintain reliable cloud infrastructure.", ["Linux", "Networking", "Cloud architecture", "Containers", "CI/CD"], "Python or Go", "AWS or Azure, Docker, Kubernetes", ["Deploy a containerized app", "Automate infrastructure"], ["Cloud concepts", "Linux", "Networking", "Security", "Troubleshooting"]],
+    "Cybersecurity Engineer": ["Protect applications, networks and data from threats.", ["Networking", "Linux", "Security fundamentals", "Threat analysis"], "Python", "Wireshark, Burp Suite, SIEM tools", ["Create a vulnerability report in a lab", "Analyze security logs"], ["Security concepts", "Networks", "Linux", "Incident response", "Case studies"]],
+    "Product Engineer": ["Turn customer problems into maintainable products.", ["System design", "Frontend", "Backend", "Product thinking", "Analytics"], "JavaScript or Python", "React, Node.js, databases and Git", ["Ship an MVP", "Run user feedback sessions"], ["System design", "Product trade-offs", "Coding", "Communication"]],
+};
+const guide = guides[role] || ["Build the professional role you selected.", ["Programming", "Problem solving", "Communication", "Domain fundamentals"], "Choose a primary language", "Git and role-specific tools", ["Complete one practical portfolio project"], ["Technical fundamentals", "Behavioral questions", "Portfolio presentation"]];
+document.title = role + " Career | ASPIRA";
+document.getElementById("careerTitle").textContent = role;
+document.getElementById("careerOverview").textContent = guide[0];
+const labels = ["Required skills", "Programming languages", "Frameworks and tools", "Suggested projects", "Interview preparation"];
+const data = [guide[1].join(", "), guide[2], guide[3], guide[4].join(", "), guide[5].join(", ")];
+document.getElementById("careerSections").innerHTML = labels.map(function (label, index) {
+    return "<article style='padding:20px;border:1px solid #e5e8f5;border-radius:16px;background:#fff'><h2 style='font-size:17px'>" +
+        label + "</h2><p style='color:#64708a'>" + data[index] + "</p></article>";
+}).join("");
+</script>
+</body>
+</html>
